@@ -1,0 +1,25 @@
+.icore-heading-container.icore-heading-container > * {
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: var(--icore-heading-fw);
+  font-size: var(--icore-heading-fz);
+  line-height: var(--icore-heading-lh);
+  color: var(--icore-heading-text-color);
+  margin-bottom: 0;
+}
+
+.icore-heading-container.icore-heading-container.icore-heading-align--left {
+  text-align: left;
+}
+
+.icore-heading-container.icore-heading-container.icore-heading-align--right {
+  text-align: right;
+}
+
+.icore-heading-container.icore-heading-container.icore-heading-align--center {
+  text-align: center;
+}
+
+.icore-heading-container.icore-heading-container.icore-heading-align--justify {
+  text-align: justify;
+}

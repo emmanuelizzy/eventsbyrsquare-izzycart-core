@@ -1,0 +1,128 @@
+.smunk-latest-blogpost-wrapper .smunk-blogpost-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+.kessintech-blogpage-anchorlink {
+    display: block;
+}
+.kessintech-blogpage-title--content-postInfo .kessintech-blogpage-anchorlink {
+    color: #FFFFFF;
+    text-decoration: none !important;
+}
+.kessintech-blogpage-title--content-postInfo h1 {
+    color: #FFFFFF;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 54px;
+    margin-bottom: 45px;
+}
+.kessintech-blogpage-title--content-postmeta {
+    margin-bottom: 8px;
+}
+.smunk-latest-blogpost-wrapper .smunk-blogpost-header .kessintech-blogpage-title--content-postInfo .kessintech-blogpage-anchorlink {
+    margin-bottom: 45px;
+}
+.smunk-latest-blogpost-wrapper .smunk-blogpost-header .kessintech-blogpage-title--content-postInfo h1 {
+    margin-bottom: 0;
+}
+
+@media screen and (max-width: 1024px) {
+    .kessintech-blogpage-title--content__inner {
+        margin-left: 50px;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .smunk-latest-blogpost-wrapper .smunk-blogpost-header {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: reverse;
+            -ms-flex-direction: column-reverse;
+                flex-direction: column-reverse;
+        -webkit-box-pack: start;
+            -ms-flex-pack: start;
+                justify-content: flex-start;
+    }
+    .kessintech-blogpage-title--content__inner {
+        margin-left: 0;
+        margin-top: -102px;
+    }
+    .kessintech-blogpage-title--content,
+    .kessintech-blogpage-title--featuredImage-wrap {
+        -webkit-box-flex: 1;
+            -ms-flex: auto;
+                flex: auto;
+        max-width: 100%;
+    }
+    .kessintech-blogpage-title--featuredImage > span {
+        width: 100vw !important;
+        height: 425px !important;
+    }
+}
+
+@media screen and (max-width: 724px) {
+    .kessintech-blogpage-title--content__inner {
+        padding: 0 20px;
+    }
+    .smunk-latest-blogpost-wrapper .smunk-blogpost-header .kessintech-blogpage-title--content-postInfo h1 {
+        font-size: 40px;
+        line-height: 50px;
+    }
+}
+
+
+@media screen and (max-width: 599px) {
+    .smunk-latest-blogpost-wrapper .smunk-blogpost-header .kessintech-blogpage-title--content-postInfo h1 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .kessintech-blogpage-title--content-author .meta-item.author.vcard, .kessintech-blogpage-title--content-author .meta-item.author.vcard * {
+        font-size: 16px;
+    }
+    .kessintech-blogpage-title--content-postmeta {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+            -ms-flex-direction: column;
+                flex-direction: column;
+        -webkit-box-align: start;
+            -ms-flex-align: start;
+                align-items: flex-start;
+        margin-bottom: 15px;
+    }
+    .kessintech-blogpage-title--content-postmeta > *:not(:last-child) {
+        margin-right: 0;
+        margin-bottom: 5px;
+        padding-bottom: 0;
+        position: relative;
+        padding-right: 0;
+    }
+    .kessintech-blogpage-title--content-fancydate {
+        margin-right: 16px;
+    }
+    .kessintech-blogpage-title--content-postmeta > *:not(:last-child):before {
+        content: none !important;
+    }
+    .kessintech-blogpage-title--content-postmeta-category > .meta-item > a,
+    .kessintech-blogpage-title--content-postmeta-readTime {
+        font-size: 12px;
+        line-height: 20px;
+    }
+}
+
+@media screen and (max-width: 375px) {
+    .smunk-latest-blogpost-wrapper .smunk-blogpost-header .kessintech-blogpage-title--content-postInfo h1 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+@media screen and (max-width: 370px) {
+    .kessintech-blogpage-title--content-fancydate {
+        display: none;
+    }
+}

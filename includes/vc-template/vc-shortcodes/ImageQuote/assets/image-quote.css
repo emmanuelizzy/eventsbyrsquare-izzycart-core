@@ -1,0 +1,125 @@
+.image-quote-container {
+  position: relative;
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .image-quote-container {
+    --image-quote-image-w: 100% !important;
+    --image-quote-content-box-w: 100% !important;
+  }
+}
+
+.image-quote__inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.image-quote__image {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.image-quote__image.image-quote__image-align--left {
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+}
+
+.image-quote__image.image-quote__image-align--center {
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.image-quote__image.image-quote__image-align--right {
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+
+.image-quote__image_figure {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.image-quote__image_wrapper {
+  width: 100%;
+  max-width: var(--image-quote-image-w);
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+.image-quote__image_wrapper > img {
+  width: var(--image-quote-image-w);
+  height: var(--image-quote-image-h);
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+
+.image-quote__quote {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  padding: var(--image-quote-content-pt) var(--image-quote-content-pr) var(--image-quote-content-pb) var(--image-quote-content-pl);
+  background: var(--image-quote-content-bg-color);
+  color: var(--image-quote-content-text-color);
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: var(--image-quote-content-fw);
+  font-size: var(--image-quote-content-fz);
+  line-height: var(--image-quote-content-lh);
+  width: var(--image-quote-content-box-w);
+  gap: 40px;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  position: absolute;
+  bottom: 0;
+}
+
+.image-quote__quote.image-quote__quote-align--left {
+  left: 0;
+}
+
+.image-quote__quote.image-quote__quote-align--right {
+  right: 0;
+}
+
+.image-quote__quote.image-quote__quote-align--center {
+  left: calc(50% - var(--image-quote-content-box-w)/2);
+}
+
+@media (max-width: 800px) {
+  .image-quote__quote {
+    position: relative;
+    margin-top: -10vh;
+    gap: 12px;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .image-quote__quote {
+    margin-top: -30vh;
+  }
+}

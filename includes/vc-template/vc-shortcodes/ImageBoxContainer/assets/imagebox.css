@@ -1,0 +1,93 @@
+.rpay-imagebox-container {
+  background: var(--imagebox-bg-color);
+  border-radius: var(--imagebox-border-rad);
+}
+
+@media (max-width: 800px) {
+  .rpay-imagebox-container.rpay-imagebox-container {
+    --imagebox-gap: 38px !important;
+    padding: 40px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .rpay-imagebox-container.rpay-imagebox-container {
+    padding: 24px !important;
+  }
+}
+
+.rpay-imagebox__inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: var(--imagebox-gap);
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .rpay-imagebox__inner {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+
+.rpay-imagebox__inner > .rpay-imagebox__content {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 var(--imagebox-ca_size);
+          flex: 0 0 var(--imagebox-ca_size);
+  max-width: var(--imagebox-ca_size);
+}
+
+@media (max-width: 1024px) {
+  .rpay-imagebox__inner > .rpay-imagebox__content {
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+            flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.rpay-imagebox__inner > .rpay-imagebox__imagewrap {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  max-width: 100%;
+  position: relative;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+.rpay-imagebox__inner > .rpay-imagebox__imagewrap .rpay-imagebox__image {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1025px) {
+  .rpay-imagebox-container.imagebox-content--top .rpay-imagebox__inner, .rpay-imagebox-container.imagebox-content--start .rpay-imagebox__inner {
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+
+@media (min-width: 1025px) {
+  .rpay-imagebox-container.imagebox-content--bottom .rpay-imagebox__inner, .rpay-imagebox-container.imagebox-content--end .rpay-imagebox__inner {
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: flex-end;
+  }
+}
+
+@media (min-width: 1025px) {
+  .rpay-imagebox-container.imagebox-content--center .rpay-imagebox__inner, .rpay-imagebox-container.imagebox-content--middle .rpay-imagebox__inner {
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}

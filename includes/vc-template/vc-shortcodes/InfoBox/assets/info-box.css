@@ -1,0 +1,80 @@
+.icore-info-box-container {
+  border: 1px solid var(--icore-info-box-bdr-color);
+  border-radius: var(--icore-info-box-bdr-radius, 20px);
+  background: var(--icore-info-box-bg-color);
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.icore-info-box-container:hover {
+  background: var(--icore-info-box-bg-hvr-color);
+  border-color: var(--icore-info-box-bdr-hvr-color);
+  -webkit-box-shadow: 0 20px 90px rgba(99, 110, 223, 0.08);
+          box-shadow: 0 20px 90px rgba(99, 110, 223, 0.08);
+}
+
+.icore-info-box-container .icore-info-box__inner {
+  padding: var(--icore-info-box-padding);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+}
+
+@media (min-width: 568px) {
+  .icore-info-box-container .icore-info-box__inner {
+    min-height: var(--icore-info-box-min-h);
+  }
+}
+
+.icore-info-box-container .icore-info-box__iconwrap {
+  margin-bottom: 25px;
+}
+
+.icore-info-box-container .icore-info-box__iconwrap.icore-info-box-icon-type--icon .icore-info-box__iconwrap__icon {
+  color: var(--icore-info-box-icon-color);
+  font-size: var(--icore-info-box-icon-size);
+}
+
+.icore-info-box-container .icore-info-box__title {
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1875;
+  margin-bottom: 15px;
+}
+
+.icore-info-box-container .icore-info-box__title-span {
+  color: var(--icore-info-box-text-color);
+}
+
+.icore-info-box-container .icore-info-box__title__link {
+  text-decoration: none;
+}
+
+.icore-info-box-container .icore-info-box__title__link:hover .icore-info-box__title-span {
+  color: var(--the7-accent-color);
+}
+
+.icore-info-box-container .icore-info-box__desc {
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: inherit;
+  line-height: inherit;
+  margin-bottom: 35px;
+  color: var(--icore-info-box-desc-color);
+}
+
+.icore-info-box-container .icore-info-box__footer {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid var(--icore-info-box-bdr-color);
+}

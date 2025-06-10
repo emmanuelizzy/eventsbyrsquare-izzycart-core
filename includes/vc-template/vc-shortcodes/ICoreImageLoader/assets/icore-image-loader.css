@@ -1,0 +1,36 @@
+.icore-image-loader-container .icore-image-loader__img {
+  display: inline-block;
+  width: auto;
+  height: var(--icore-image-loader-height);
+}
+
+.icore-image-loader__inner.icore_figure {
+  text-align: var(--icore-image-loader-alignment);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.icore-image-loader__image-wrapper {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+.icore-image-loader-container.icore-image-loader-alignment--left .icore-image-loader__inner.icore_figure {
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+}
+
+.icore-image-loader-container.icore-image-loader-alignment--right .icore-image-loader__inner.icore_figure {
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+
+.icore-image-loader-container.icore-image-loader-alignment--center .icore-image-loader__inner.icore_figure {
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}

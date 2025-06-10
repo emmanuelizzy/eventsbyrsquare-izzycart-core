@@ -1,0 +1,18 @@
+.icore-simple-image-container {
+  position: relative;
+}
+
+.icore-simple-image__imagewrap {
+  overflow: hidden;
+  border-radius: var(--icore-si-border-rtl) var(--icore-si-border-rtr) var(--icore-si-border-rbr) var(--icore-si-border-rbl);
+}
+
+.icore-simple-image__imagewrap > .icore-simple-image__img {
+  display: inline-block;
+  max-width: 100%;
+  height: var(--icore-si-card-spacer);
+  -o-object-fit: var(--icore-si-image-bg-size);
+     object-fit: var(--icore-si-image-bg-size);
+  -o-object-position: var(--icore-si-image-bg-pos);
+     object-position: var(--icore-si-image-bg-pos);
+}

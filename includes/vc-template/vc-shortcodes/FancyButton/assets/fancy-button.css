@@ -1,0 +1,263 @@
+.icore-fancy-button-container {
+  position: relative;
+}
+
+.icore-fancy-button-container.icore-fancy-button-align--center {
+  text-align: center;
+}
+
+.icore-fancy-button-container.icore-fancy-button-align--left {
+  text-align: left;
+}
+
+.icore-fancy-button-container.icore-fancy-button-align--right {
+  text-align: right;
+}
+
+.icore-fancy-button-el {
+  display: -ms-inline-grid;
+  display: inline-grid;
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: var(--icore-fancy-button-text-font-wgt);
+  font-size: var(--icore-fancy-button-text-size);
+  line-height: var(--icore-fancy-button-text-line-height);
+  border-radius: var(--icore-fancy-button-border-r);
+  cursor: pointer;
+  text-shadow: none;
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding: var(--icore-fancy-button-pt) var(--icore-fancy-button-pr) var(--icore-fancy-button-pb) var(--icore-fancy-button-pl);
+  fill: #fff;
+  position: relative;
+  text-align: center;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  text-decoration: none;
+  background: var(--icore-fancy-button-bg-color);
+  border: var(--icore-fancy-button-bordr-width) var(--icore-fancy-button-bordr-style) var(--icore-fancy-button-border-color);
+}
+
+.icore-fancy-button-el:focus, .icore-fancy-button-el:hover, .icore-fancy-button-el:visited {
+  color: var(--icore-fancy-button-psuedo-color);
+}
+
+.icore-fancy-button__content-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  gap: var(--icore-fancy-button-icon-gap);
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  text-decoration: inherit;
+  padding-right: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.icore-fancy-button__content-wrapper:before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 15px;
+  bottom: 0;
+  width: 0;
+  height: 100%;
+  background-color: var(--icore-fancy-button-color-scheme);
+  -webkit-transition: all ease 0.4s;
+  transition: all ease 0.4s;
+  border-radius: 15px;
+}
+
+.icore-fancy-button__icon {
+  background: var(--icore-fancy-button-color-scheme);
+  width: 48px;
+  height: 48px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: calc(var(--icore-fancy-button-border-r) - 5px);
+  z-index: 1;
+}
+
+.icore-fancy-button__icon svg {
+  width: 18px;
+  height: auto;
+  color: var(--icore-fancy-button-icon-color);
+  fill: var(--icore-fancy-button-icon-color);
+}
+
+.icore-fancy-button__icon svg:not(:root) {
+  overflow: hidden;
+}
+
+.icore-fancy-button__icon svg .btn-icon__icon {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86), -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.icore-fancy-button__icon svg .btn-icon__icon:first-child {
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button__icon svg .btn-icon__icon:last-child {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+
+.icore-fancy-button__icon-el {
+  width: 24px;
+  height: 24px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  overflow: hidden;
+}
+
+.icore-fancy-button__icon-el-item {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86), -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.icore-fancy-button__icon-el-item i {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.icore-fancy-button__icon-el-item.item-1 {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button__icon-el-item.item-2 {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button__text {
+  display: inline-block;
+  text-decoration: inherit;
+  color: var(--icore-fancy-button-text-color);
+  margin-left: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.icore-fancy-button__text span {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  opacity: 1;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  text-decoration: inherit;
+}
+
+.icore-fancy-button__text:before {
+  content: attr(data-name);
+  top: 50%;
+  position: absolute;
+  -webkit-transform: translateY(calc(-50% + 20px));
+          transform: translateY(calc(-50% + 20px));
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  opacity: 0;
+}
+
+.icore-fancy-button-el:hover {
+  background: var(--icore-fancy-button-bg-hvr-color);
+  border-color: var(--icore-fancy-button-border-hvr-color);
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__content-wrapper:before {
+  width: calc(100% - 15px);
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__icon svg {
+  color: var(--icore-fancy-button-icon-hvr-color);
+  fill: var(--icore-fancy-button-icon-hvr-color);
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__icon svg .btn-icon__icon:first-child {
+  -webkit-transform: translateX(100%);
+          transform: translateX(100%);
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__icon svg .btn-icon__icon:last-child {
+  -webkit-transform: translateX(0);
+          transform: translateX(0);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__icon-el-item.item-1 {
+  -webkit-transform: translateX(0%);
+          transform: translateX(0%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__icon-el-item.item-2 {
+  -webkit-transform: translateX(0%);
+          transform: translateX(0%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__text {
+  color: var(--icore-fancy-button-text-hvr-color);
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__text span {
+  -webkit-transform: translateY(-20px);
+          transform: translateY(-20px);
+  opacity: 0;
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+}
+
+.icore-fancy-button-el:hover .icore-fancy-button__text:before {
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+  opacity: 1;
+}

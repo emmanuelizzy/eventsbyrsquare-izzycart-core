@@ -1,0 +1,105 @@
+.smunk-getstarted-input__inner > .smunk-inline-form {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+.smunk-getstarted-input__inner > .smunk-inline-form .smunk-primary-button.button--white {
+    width: 182px;
+}
+.ui.form.smunk-inline-form > .field {
+    margin: 0;
+}
+.ui.form.smunk-inline-form > .field > .sendmunk-input-control {
+    height: 64px;
+    margin: 0;
+    background: transparent;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #FFFFFF;
+    border-radius: 50px;
+}
+.ui.form.smunk-inline-form > .field:not(.button-wrap) {
+    margin-right: 15px;
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
+}
+.getstarted-input-control::-webkit-input-placeholder {
+    color: #fff !important;
+}
+.getstarted-input-control::-moz-placeholder {
+    color: #fff !important;
+}
+.getstarted-input-control:-ms-input-placeholder {
+    color: #fff !important;
+}
+.getstarted-input-control::-ms-input-placeholder {
+    color: #fff !important;
+}
+.getstarted-input-control::placeholder {
+    color: #fff !important;
+}
+.ui.form.smunk-inline-form > .field > .sendmunk-input-control.getstarted-input-control {
+    border-color: #fff;
+}
+.ui.form .field.field input:-webkit-autofill,
+.ui.form .field.field input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 100px white inset!important;
+    box-shadow: 0 0 0 100px white inset!important;
+    border-color: transparent !important;
+}
+[id^="getStarted-rsp-"] {
+    display: flex;
+    line-height: 1;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+.smunk-getstarted-response {
+    background: grey;
+    padding: 8px 10px;
+    color: #ffffff;
+    width: 100%;
+}
+.smunk-getstarted-response.smunk-getstarted-error-response {
+    background: #e74e33;
+}
+.smunk-getstarted-response.smunk-getstarted-success-response {
+    background: #178a17;
+}
+[id^="getStartedFormBtn-"] {
+    text-transform: uppercase;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    padding: 19px 30px;
+    width: 182px;
+    border-radius: 50px;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 575px) {
+    .smunk-getstarted-input__inner > .smunk-inline-form {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+            -ms-flex-direction: column;
+                flex-direction: column;
+    }
+    .smunk-getstarted-input__inner > .smunk-inline-form > .field {
+        width: 100%;
+    }
+    .ui.form.smunk-inline-form > .field:not(.button-wrap) {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .smunk-getstarted-input__inner > .smunk-inline-form .smunk-primary-button.button--white {
+        width: 100% !important
+    }
+}

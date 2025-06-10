@@ -1,0 +1,210 @@
+.icore-team-card-container {
+  position: relative;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+}
+
+.icore-team-card-container.has-anchorable-action {
+  cursor: pointer;
+}
+
+.icore-team-card-container:after {
+  display: block;
+  content: "";
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+}
+
+.icore-team-card__data {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.icore-team-card__data:before, .icore-team-card__data:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 2;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.icore-team-card__data:before {
+  height: 100%;
+  background: var(--icore-teamcard-overlay-bg-color);
+}
+
+.icore-team-card__data:after {
+  height: 0;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(55.91%, rgba(99, 110, 223, 0)), to(var(--icore-teamcard-scheme-color)));
+  background: linear-gradient(180deg, rgba(99, 110, 223, 0) 55.91%, var(--icore-teamcard-scheme-color) 100%);
+}
+
+.icore-team-card__image {
+  position: relative;
+}
+
+.icore-team-card__image-inner {
+  position: relative;
+  padding-top: 128%;
+  overflow: hidden;
+  background-color: var(--icore-teamcard-image-tint-color);
+}
+
+.icore-team-card__image-inner > .icore-team-card__image-img {
+  border: none;
+  border-radius: 0;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  max-width: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -webkit-transition: width 0.4s, height 0.4s, -webkit-filter 0.4s;
+  transition: width 0.4s, height 0.4s, -webkit-filter 0.4s;
+  transition: width 0.4s, height 0.4s, filter 0.4s;
+  transition: width 0.4s, height 0.4s, filter 0.4s, -webkit-filter 0.4s;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  -webkit-filter: saturate(0);
+          filter: saturate(0);
+}
+
+.icore-team-card__info {
+  position: absolute;
+  bottom: 0;
+  padding: 25px 40px;
+  z-index: 3;
+}
+
+@media (max-width: 500px) {
+  .icore-team-card__info {
+    max-width: 94%;
+  }
+}
+
+.icore-team-card__name {
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(32px, 5.5vmax, 38px);
+  line-height: 1.14286;
+  letter-spacing: -1px;
+  clear: both;
+  margin: 0 0 8px;
+  color: var(--icore-teamcard-name-color);
+}
+
+.icore-team-card__position {
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--icore-teamcard-position-color);
+}
+
+.icore-team-card__button-popup-detail {
+  position: absolute;
+  width: 62px;
+  height: 38px;
+  bottom: 22px;
+  right: 0;
+  padding: 14px 0 0 14px;
+  border-radius: 20px 0 0;
+  background-color: var(--icore-teamcard-clip-color);
+  z-index: 2;
+}
+
+.icore-team-card__button-popup-detail:before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  clip-path: path("M 0 0 Q 0,20 21,21 L -1 21 Z");
+  background-color: var(--icore-teamcard-clip-color);
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  -webkit-transform: rotate(-90deg);
+          transform: rotate(-90deg);
+}
+
+.icore-team-card__button-popup-detail:after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  clip-path: path("M 0 0 Q 0,20 21,21 L -1 21 Z");
+  background-color: var(--icore-teamcard-clip-color);
+  position: absolute;
+  bottom: 0;
+  right: 100%;
+  -webkit-transform: rotate(-90deg);
+          transform: rotate(-90deg);
+}
+
+.icore-team-card__popup-icon:before {
+  content: "\e911";
+  font-family: 'remixicons' !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icore-team-card__popup-icon:before {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: #FFFFFF;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border-radius: 15px;
+  color: #000000;
+  font-size: 14px;
+  bottom: -22px;
+  right: 0;
+  z-index: 3;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  -webkit-box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+          box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+}
+
+.icore-team-card-container:hover .icore-team-card__data:before {
+  opacity: 0;
+}
+
+.icore-team-card-container:hover .icore-team-card__data:after {
+  height: 100%;
+}
+
+.icore-team-card-container:hover .icore-team-card__popup-icon:before {
+  color: #FFFFFF;
+  background: var(--icore-teamcard-scheme-color);
+}
+
+.icore-team-card-container:hover .icore-team-card__image-inner > .icore-team-card__image-img {
+  -webkit-filter: none;
+          filter: none;
+}

@@ -1,0 +1,218 @@
+.icore-fancy-call-button-container {
+  position: relative;
+}
+
+.icore-fancy-call-button-container.icore-fancy-call-button-align--center {
+  text-align: center;
+}
+
+.icore-fancy-call-button-container.icore-fancy-call-button-align--left {
+  text-align: left;
+}
+
+.icore-fancy-call-button-container.icore-fancy-call-button-align--right {
+  text-align: right;
+}
+
+.icore-fancy-call-button-el {
+  display: -ms-inline-grid;
+  display: inline-grid;
+  border-radius: var(--icore-fancy-call-button-border-r);
+  cursor: pointer;
+  text-shadow: none;
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding: var(--icore-fancy-call-button-pt) var(--icore-fancy-call-button-pr) var(--icore-fancy-call-button-pb) var(--icore-fancy-call-button-pl);
+  fill: #fff;
+  position: relative;
+  text-align: center;
+  -webkit-box-shadow: none;
+          box-shadow: none;
+  text-decoration: none;
+  background: var(--icore-fancy-call-button-bg-color);
+  border: var(--icore-fancy-call-button-bordr-width) var(--icore-fancy-call-button-bordr-style) var(--icore-fancy-call-button-border-color);
+}
+
+.icore-fancy-call-button-el:focus, .icore-fancy-call-button-el:hover, .icore-fancy-call-button-el:visited {
+  color: var(--icore-fancy-call-button-psuedo-color);
+}
+
+.icore-fancy-call-button__content-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  gap: var(--icore-fancy-call-button-icon-gap);
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  text-decoration: inherit;
+  padding-right: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.icore-fancy-call-button__details {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  text-align: left;
+  line-height: 1;
+  gap: 2px;
+}
+
+.icore-fancy-call-button__icon {
+  background: var(--icore-fancy-call-button-color-scheme);
+  width: 48px;
+  height: 48px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: calc(var(--icore-fancy-call-button-border-r) - 5px);
+  z-index: 1;
+}
+
+.icore-fancy-call-button__icon svg {
+  width: 18px;
+  height: auto;
+  color: var(--icore-fancy-call-button-icon-color);
+  fill: var(--icore-fancy-call-button-icon-color);
+}
+
+.icore-fancy-call-button__icon svg:not(:root) {
+  overflow: hidden;
+}
+
+.icore-fancy-call-button__icon svg .btn-icon__icon {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86), -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.icore-fancy-call-button__icon svg .btn-icon__icon:first-child {
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-call-button__icon svg .btn-icon__icon:last-child {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0s;
+          transition-delay: 0s;
+}
+
+.icore-fancy-call-button__icon-el {
+  width: 24px;
+  height: 24px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  overflow: hidden;
+}
+
+.icore-fancy-call-button__icon-el-item {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86), -webkit-transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.icore-fancy-call-button__icon-el-item i {
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.icore-fancy-call-button__icon-el-item.item-1 {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-call-button__icon-el-item.item-2 {
+  -webkit-transform: translateX(-100%);
+          transform: translateX(-100%);
+  -webkit-transition-delay: 0.1s;
+          transition-delay: 0.1s;
+}
+
+.icore-fancy-call-button__text {
+  display: inline-block;
+  text-decoration: inherit;
+  color: var(--icore-fancy-call-button-text-color);
+  position: relative;
+  overflow: hidden;
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: var(--icore-fancy-call-button-text-font-wgt);
+  font-size: var(--icore-fancy-call-button-text-size);
+  line-height: var(--icore-fancy-call-button-text-line-height);
+}
+
+.icore-fancy-call-button__text span {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  opacity: 1;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  text-decoration: inherit;
+}
+
+.icore-fancy-call-button__phonenumber {
+  display: inline-block;
+  text-decoration: inherit;
+  color: var(--icore-fancy-call-button-text-color);
+  position: relative;
+  overflow: hidden;
+  font-family: "General Sans", sans-serif !important;
+  font-style: normal;
+  font-weight: var(--icore-fancy-call-button-phone-num-font-wgt);
+  font-size: var(--icore-fancy-call-button-phone-num-size);
+  line-height: var(--icore-fancy-call-button-phone-num-line-height);
+}
+
+.icore-fancy-call-button__phonenumber span {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+  -webkit-transition: all ease 0.3s;
+  transition: all ease 0.3s;
+  opacity: 1;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  text-decoration: inherit;
+}
+
+.icore-fancy-call-button-el:hover {
+  background: var(--icore-fancy-call-button-bg-hvr-color);
+  border-color: var(--icore-fancy-call-button-border-hvr-color);
+}
