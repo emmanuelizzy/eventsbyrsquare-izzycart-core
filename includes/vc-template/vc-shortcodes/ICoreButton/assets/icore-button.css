@@ -41,7 +41,7 @@
   text-decoration: none !important;
   border: var(--icore-button-bordr-width) var(--icore-button-bordr-style) var(--icore-button-border-color);
   border-radius: var(--icore-button-border-r);
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--icore-button-text-font-wgt);
   font-size: var(--icore-button-text-size);

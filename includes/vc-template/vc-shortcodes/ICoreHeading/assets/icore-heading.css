@@ -1,5 +1,5 @@
 .icore-heading-container.icore-heading-container > * {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--icore-heading-fw);
   font-size: var(--icore-heading-fz);

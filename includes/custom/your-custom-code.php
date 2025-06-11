@@ -159,8 +159,8 @@ if ( ! class_exists('ICoreCustomCode')  ) {
             if ( defined('WPB_VC_VERSION') ) {
             }
 
-            if (defined('HOH_VERSION')) {
-                $blacklist[] = 'the7-ver-' . HOH_VERSION;
+            if (defined('THE7_VERSION')) {
+                $blacklist[] = 'the7-ver-' . THE7_VERSION;
             }
             // Remove classes from array
             $wp_classes = array_diff( $wp_classes, $blacklist );
@@ -179,9 +179,9 @@ if ( ! class_exists('ICoreCustomCode')  ) {
         {
             global $post;
 
-            $classes[] = 'hauseofhair-body-layout';
+            $classes[] = 'igxhealth-body-layout';
             $classes[] = 'page';
-            $classes[] = 'hauseofhair';
+            $classes[] = 'igxhealth';
             $classes[] = 'web-by-izzycart';
 
             return $classes;

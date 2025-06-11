@@ -40,9 +40,9 @@
 }
 
 .flex-box-item-center {
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 
 .flex-box-item-end, .flex-box-item-flex-end {
@@ -58,9 +58,9 @@
 }
 
 .flex-box-justify-center {
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 
 .flex-box-justify-end, .flex-box-justify-flex-end {

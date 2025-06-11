@@ -94,7 +94,7 @@ if (!(is_admin() )) {
 ***************************************************************/
 //Tool Bar
 function izzycart_remove_toolbar_node($wp_admin_bar) {
-	// $wp_admin_bar->remove_node('options-framework-parent');
+	$wp_admin_bar->remove_node('options-framework-parent');
 	$wp_admin_bar->remove_node('updates');
 	$wp_admin_bar->remove_node('comments');
 	$wp_admin_bar->remove_node('new-content');
@@ -125,8 +125,8 @@ add_action( 'admin_head', 'sendmunk_remove_help' );
 **************************************/
 function custom_menu_page_removing() {
     $menus_to_remove = [
-        // 'the7-dashboard',
-        // 'about-ultimate',
+        'the7-dashboard',
+        'about-ultimate',
         'swal-cf7-info',
         // 'wp-hide',
     ];

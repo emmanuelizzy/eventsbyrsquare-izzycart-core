@@ -27,7 +27,7 @@
 }
 
 .svg-info-box__heading {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--svgibox-heading-fw);
   font-size: var(--svgibox-heading-fz);
@@ -50,7 +50,7 @@
 }
 
 .svg-info-box__content {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--svgibox-content-fw);
   font-size: var(--svgibox-content-fz);

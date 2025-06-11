@@ -43,7 +43,7 @@
 }
 
 .icore-info-box-container .icore-info-box__title {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 500;
   font-size: 32px;
@@ -64,7 +64,7 @@
 }
 
 .icore-info-box-container .icore-info-box__desc {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 400;
   font-size: inherit;

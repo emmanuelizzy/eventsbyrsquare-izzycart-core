@@ -71,7 +71,7 @@
 }
 
 .icore-workshop-card__title {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 500;
   font-size: clamp(32px, 5.5vmax, 42px);
@@ -83,7 +83,7 @@
 
 @media (max-width: 499px) {
   .icore-workshop-card__title {
-    font-family: "General Sans", sans-serif !important;
+    font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
     font-style: normal;
     font-weight: 500;
     font-size: clamp(4vmax, 4.5vmax, 42px);

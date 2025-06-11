@@ -24,7 +24,7 @@
 }
 
 .social-media-icon__link-text {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--social-micon-fw);
   font-size: var(--social-micon-fz);

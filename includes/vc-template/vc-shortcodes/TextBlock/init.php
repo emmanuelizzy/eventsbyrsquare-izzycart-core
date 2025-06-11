@@ -132,6 +132,18 @@ if( ! class_exists('ICoreTextBlock') ) {
                 #{$dynamicId} > .icore-text-block-container__wrap {
                     color: var(--icore-text-color);
                 }
+                .icore-info-box-align--left {
+                    text-align: left;
+                }
+                .icore-info-box-align--center {
+                    text-align: center;
+                }
+                .icore-info-box-align--right {
+                    text-align: right;
+                }
+                .icore-info-box-align--justify {
+                    text-align: justify;
+                }
             ";
 
             return ICoreSanitizer::sanitizeCSS($css);

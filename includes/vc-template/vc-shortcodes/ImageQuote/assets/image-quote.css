@@ -81,7 +81,7 @@
   padding: var(--image-quote-content-pt) var(--image-quote-content-pr) var(--image-quote-content-pb) var(--image-quote-content-pl);
   background: var(--image-quote-content-bg-color);
   color: var(--image-quote-content-text-color);
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--image-quote-content-fw);
   font-size: var(--image-quote-content-fz);

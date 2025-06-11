@@ -166,7 +166,7 @@
 }
 
 .icore-about-us-box__right .icore-about-us-box__founder__name {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 600;
   font-size: 24px;
@@ -175,7 +175,7 @@
 }
 
 .icore-about-us-box__right .icore-about-us-box__founder__position {
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 500;
   font-size: 15px;

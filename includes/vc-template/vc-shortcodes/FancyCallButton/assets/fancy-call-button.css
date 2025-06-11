@@ -168,7 +168,7 @@
   color: var(--icore-fancy-call-button-text-color);
   position: relative;
   overflow: hidden;
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--icore-fancy-call-button-text-font-wgt);
   font-size: var(--icore-fancy-call-button-text-size);
@@ -193,7 +193,7 @@
   color: var(--icore-fancy-call-button-text-color);
   position: relative;
   overflow: hidden;
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--icore-fancy-call-button-phone-num-font-wgt);
   font-size: var(--icore-fancy-call-button-phone-num-size);

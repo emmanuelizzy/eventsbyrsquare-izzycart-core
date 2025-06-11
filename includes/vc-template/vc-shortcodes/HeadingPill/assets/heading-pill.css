@@ -17,7 +17,7 @@
   display: -ms-inline-flexbox;
   display: inline-flex;
   color: var(--heading-pill-text-color);
-  font-family: "General Sans", sans-serif !important;
+  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--heading-pill-fw);
   font-size: var(--heading-pill-fz);
