@@ -6,25 +6,15 @@
   transition: all 0.3s ease;
 }
 
-.icore-info-box-container:hover {
-  background: var(--icore-info-box-bg-hvr-color);
-  border-color: var(--icore-info-box-bdr-hvr-color);
-  -webkit-box-shadow: 0 20px 90px rgba(99, 110, 223, 0.08);
-          box-shadow: 0 20px 90px rgba(99, 110, 223, 0.08);
-}
-
 .icore-info-box-container .icore-info-box__inner {
   padding: var(--icore-info-box-padding);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-flex: 1;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
+  gap: 16px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
 }
 
 @media (min-width: 568px) {
@@ -34,7 +24,35 @@
 }
 
 .icore-info-box-container .icore-info-box__iconwrap {
-  margin-bottom: 25px;
+  margin-bottom: 0;
+  background: #FFFFFF;
+  padding: 13px;
+  border-radius: 12px;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.icore-info-box-container .icore-info-box__iconwrap .icore-info-box__icon {
+  padding: 12px;
+  background: var(--the7-accent-color);
+  background-size: 100% 100%;
+  background-position: center left;
+  border-radius: inherit;
+  color: #ffffff;
+  position: relative;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-pack: inherit;
+      -ms-flex-pack: inherit;
+          justify-content: inherit;
 }
 
 .icore-info-box-container .icore-info-box__iconwrap.icore-info-box-icon-type--icon .icore-info-box__iconwrap__icon {
@@ -43,12 +61,12 @@
 }
 
 .icore-info-box-container .icore-info-box__title {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
-  font-weight: 500;
-  font-size: 32px;
-  line-height: 1.1875;
-  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
 
 .icore-info-box-container .icore-info-box__title-span {
@@ -64,12 +82,12 @@
 }
 
 .icore-info-box-container .icore-info-box__desc {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 400;
   font-size: inherit;
   line-height: inherit;
-  margin-bottom: 35px;
+  margin-bottom: 0;
   color: var(--icore-info-box-desc-color);
 }
 

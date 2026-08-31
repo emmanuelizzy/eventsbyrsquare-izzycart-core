@@ -36,7 +36,7 @@ if( ! class_exists('ICoreGSAPContainer') ) {
             }
 
             $this->vcMapper( array(
-                'name'          => __( 'iCore GSAP Container', 'igxhealth-core' ),
+                'name'          => __( 'iCore GSAP Container', 'eventsbyrsquare-core' ),
                 'description'   => 'Wrap Elements in icore-gsap xscoll container',
                 "as_parent"     => array(
                     'except' => "{$this->shortcodeName}"
@@ -44,14 +44,14 @@ if( ! class_exists('ICoreGSAPContainer') ) {
                 'params'        => $this->loadParam(function() {
 
                     // Animation Group Settings
-                    $this->addTextParam(__('Animator Section Unique ID', 'igxhealth-core'), 'unique_id', '', [
+                    $this->addTextParam(__('Animator Section Unique ID', 'eventsbyrsquare-core'), 'unique_id', '', [
                         'admin_label'   => true,
-                        'group'         => __('Animation', 'igxhealth-core')
+                        'group'         => __('Animation', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Animator Class name', 'igxhealth-core'), 'jsanimator', '', [
+                    $this->addTextParam(__('Animator Class name', 'eventsbyrsquare-core'), 'jsanimator', '', [
                         'admin_label'   => true,
-                        'group'         => __('Animation', 'igxhealth-core')
+                        'group'         => __('Animation', 'eventsbyrsquare-core')
                     ]);
 
                     // Styling Group Settings
@@ -105,7 +105,7 @@ if( ! class_exists('ICoreGSAPContainer') ) {
                 </div>
             <?php else : ?>
                 <div class="icore-shortcode-warning">
-                    <span class="icore-shortcode-warning__text"><?php echo __('GSAP container must have unique ID set.', 'igxhealth-core'); ?></span>
+                    <span class="icore-shortcode-warning__text"><?php echo __('GSAP container must have unique ID set.', 'eventsbyrsquare-core'); ?></span>
                 </div>
             <?php endif; ?>
 

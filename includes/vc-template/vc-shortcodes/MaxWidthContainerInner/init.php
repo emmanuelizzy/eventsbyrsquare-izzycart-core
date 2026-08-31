@@ -37,7 +37,7 @@ if( ! class_exists('MaxWidthContainerInner') ) {
             }
 
             $this->vcMapper( array(
-                'name'          => __( 'Max Width Container Inner', 'igxhealth-core' ),
+                'name'          => __( 'Max Width Container Inner', 'eventsbyrsquare-core' ),
                 'description'   => 'Maximum width to content in max width container',
                 "as_parent"     => array(
                     'except' => "{$this->shortcodeName},edenbrooks_width_container"
@@ -47,54 +47,54 @@ if( ! class_exists('MaxWidthContainerInner') ) {
                     array(
                         "type"          => "textfield",
                         "class"         => "",
-                        "heading"       => __( "Max. Width", 'igxhealth-core' ),
+                        "heading"       => __( "Max. Width", 'eventsbyrsquare-core' ),
                         "param_name"    => "max_width",
                         'admin_label'   => true,
                         'value'         => '100%',
-                        'group'         => __('General', 'igxhealth-core'),
-                        "description"   => __( "Enter the maximum width for this container. {$this->futherQuestion}", 'igxhealth-core' ),
+                        'group'         => __('General', 'eventsbyrsquare-core'),
+                        "description"   => __( "Enter the maximum width for this container. {$this->futherQuestion}", 'eventsbyrsquare-core' ),
                     ),
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Alignment', 'igxhealth-core' ),
+                        'heading' => __( 'Alignment', 'eventsbyrsquare-core' ),
                         'param_name' => 'alignment',
                         'admin_label' => true,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array (
-                           __('- Select -', 'igxhealth-core')    => '',
-                           __( 'Center', 'igxhealth-core' )      => 'center',
-                           __( 'Left', 'igxhealth-core' )        => 'left',
-                           __( 'Right', 'igxhealth-core' )       => 'right',
+                           __('- Select -', 'eventsbyrsquare-core')    => '',
+                           __( 'Center', 'eventsbyrsquare-core' )      => 'center',
+                           __( 'Left', 'eventsbyrsquare-core' )        => 'left',
+                           __( 'Right', 'eventsbyrsquare-core' )       => 'right',
                         ),
                         'std' => 'center',
-                        'description' => __( "Select alignment of content in container. {$this->futherQuestion}", 'igxhealth-core' )
+                        'description' => __( "Select alignment of content in container. {$this->futherQuestion}", 'eventsbyrsquare-core' )
                     ),
 
 
                     array(
                         'type' => 'textfield',
                         'class' => '',
-                        'heading' => __( 'Section ID', 'igxhealth-core' ),
+                        'heading' => __( 'Section ID', 'eventsbyrsquare-core' ),
                         'param_name' => 'section_id',
                         'admin_label' => false,
-                        'group' => __('Styling', 'igxhealth-core'),
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                         "value" => '',
-                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'igxhealth-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
+                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'eventsbyrsquare-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
                      ),
                     array(
                         "type" => "textfield",
-                        "heading" => __("Extra class name", 'igxhealth-core'),
+                        "heading" => __("Extra class name", 'eventsbyrsquare-core'),
                         "param_name" => "extracss",
-                        'group' => __('Styling', 'igxhealth-core'),
-                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'igxhealth-core')
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
+                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'eventsbyrsquare-core')
                     ),
 
                     array(
                         'type' => 'css_editor',
-                        'heading' => __( 'CSS', 'igxhealth-core' ),
+                        'heading' => __( 'CSS', 'eventsbyrsquare-core' ),
                         'param_name' => 'css',
-                        'group' => __( 'Design options', 'igxhealth-core' ),
+                        'group' => __( 'Design options', 'eventsbyrsquare-core' ),
                     ),
                 ),
                 "js_view" => 'VcColumnView'

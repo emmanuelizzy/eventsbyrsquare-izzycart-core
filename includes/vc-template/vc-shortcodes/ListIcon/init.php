@@ -65,58 +65,58 @@ if( ! class_exists('ICoreListIcon') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'List Icon', 'igxhealth-core' ),
+                'name'                      => __( 'List Icon', 'eventsbyrsquare-core' ),
                 'description'               => 'Add list icon to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addIconManagerParam(__('Icon', 'igxhealth-core'), 'icon', 'remixicons-circle-fill', [
-                        'description'   => __('Select icon from library.', 'igxhealth-core'),
+                    $this->addIconManagerParam(__('Icon', 'eventsbyrsquare-core'), 'icon', 'remixicons-circle-fill', [
+                        'description'   => __('Select icon from library.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Icon Size', 'igxhealth-core'), 'icon_size', 12, 4, 512, 'px');
+                    $this->addNumberParam(__('Icon Size', 'eventsbyrsquare-core'), 'icon_size', 12, 4, 512, 'px');
 
-                    $this->addNumberParam(__('Icon Gap', 'igxhealth-core'), 'icon_gap', 5, 0, 512, 'px');
+                    $this->addNumberParam(__('Icon Gap', 'eventsbyrsquare-core'), 'icon_gap', 5, 0, 512, 'px');
 
-                    $this->addTextParam(__('Text', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Text', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addCheckboxParam(__('Animate icon?', 'igxhealth-core'), 'animate_icon', [
-                        __('Yes', 'igxhealth-core') => '_yes',
-                    ], '', ['description' => __('Animate the list item icon', 'igxhealth-core')]);
+                    $this->addCheckboxParam(__('Animate icon?', 'eventsbyrsquare-core'), 'animate_icon', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
+                    ], '', ['description' => __('Animate the list item icon', 'eventsbyrsquare-core')]);
 
-                    $this->addSeparator(__('Button Font and Border Style', 'igxhealth-core'));
+                    $this->addSeparator(__('Button Font and Border Style', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Border width', 'igxhealth-core'), 'border_width', 1, 0, 20, 'px');
+                    $this->addNumberParam(__('Border width', 'eventsbyrsquare-core'), 'border_width', 1, 0, 20, 'px');
 
-                    $this->addDropdownParam(__('Button style', 'igxhealth-core'), 'border_style', [
-                        __('Solid', 'igxhealth-core')    => 'solid',
-                        __('Double', 'igxhealth-core')   => 'double',
-                        __('Dashed', 'igxhealth-core')   => 'dashed',
-                        __('Dotted', 'igxhealth-core')   => 'dotted',
+                    $this->addDropdownParam(__('Button style', 'eventsbyrsquare-core'), 'border_style', [
+                        __('Solid', 'eventsbyrsquare-core')    => 'solid',
+                        __('Double', 'eventsbyrsquare-core')   => 'double',
+                        __('Dashed', 'eventsbyrsquare-core')   => 'dashed',
+                        __('Dotted', 'eventsbyrsquare-core')   => 'dotted',
                     ], 'solid');
 
-                    $this->addNumberParam(__('Border radius', 'igxhealth-core'), 'border_radius', 8, 0, 200, 'px');
+                    $this->addNumberParam(__('Border radius', 'eventsbyrsquare-core'), 'border_radius', 8, 0, 200, 'px');
 
-                    $this->addNumberParam(__('Text size', 'igxhealth-core'), 'title_size', 14, 1, 50, 'px');
+                    $this->addNumberParam(__('Text size', 'eventsbyrsquare-core'), 'title_size', 14, 1, 50, 'px');
 
-                    $this->addNumberParam(__('Text line height', 'igxhealth-core'), 'title_line_height', 16, 1, 100, 'px');
+                    $this->addNumberParam(__('Text line height', 'eventsbyrsquare-core'), 'title_line_height', 16, 1, 100, 'px');
 
-                    $this->addFontWeightParam(__('Font weight', 'igxhealth-core'), 'font_weight', 400);
+                    $this->addFontWeightParam(__('Font weight', 'eventsbyrsquare-core'), 'font_weight', 400);
 
 
                     // Color Group Settings
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#024BA4', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#024BA4', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
-                    $this->addColorParam(__('Title color', 'igxhealth-core'), 'title_color', '#000000', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Title color', 'eventsbyrsquare-core'), 'title_color', '#000000', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
-                    $this->addColorParam(__('Border color', 'igxhealth-core'), 'border_color', '#DAEBFF', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Border color', 'eventsbyrsquare-core'), 'border_color', '#DAEBFF', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
                     // Styling Group Settings
-                    $this->addSpacingParam(__('List Icon padding', 'igxhealth-core'), 'c_padding', '5px|14px|5px|14px', [
-                        'group' => __('Styling', 'igxhealth-core'),
+                    $this->addSpacingParam(__('List Icon padding', 'eventsbyrsquare-core'), 'c_padding', '5px|14px|5px|14px', [
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                     ]);
                     $this->addSectionIdParam();
                     $this->addExtraCssParam();

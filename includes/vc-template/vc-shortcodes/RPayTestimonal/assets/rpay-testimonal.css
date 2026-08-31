@@ -81,7 +81,7 @@
 }
 
 .rpay-testimonial-card-item__body {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--rpay-testimonial-content-fw);
   font-size: var(--rpay-testimonial-content-fs);
@@ -116,7 +116,7 @@
 }
 
 .rpay-testimonial__author-name {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--rpay-testimonial-author-title-fw);
   font-size: var(--rpay-testimonial-author-title-fs);
@@ -126,7 +126,7 @@
 }
 
 .rpay-testimonial__author-position {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--rpay-testimonial-author-pos-fw);
   font-size: var(--rpay-testimonial-author-pos-fs);

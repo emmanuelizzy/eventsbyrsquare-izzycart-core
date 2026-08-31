@@ -1,0 +1,64 @@
+.izzycart-marquee-scroller.izzycart-marquee-scroller--fadeEdges {
+  -webkit-mask: -webkit-gradient(linear, left top, right top, from(transparent), color-stop(20%, #ffffff), color-stop(80%, #ffffff), to(transparent));
+  -webkit-mask: linear-gradient(90deg, transparent, #ffffff 20%, #ffffff 80%, transparent);
+          mask: -webkit-gradient(linear, left top, right top, from(transparent), color-stop(20%, #ffffff), color-stop(80%, #ffffff), to(transparent));
+          mask: linear-gradient(90deg, transparent, #ffffff 20%, #ffffff 80%, transparent);
+}
+
+.izzycart-marquee-scroller .izzycart-marquee-scroller__inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: var(--icore-marquee-scroller-item-gap);
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+.izzycart-marquee-scroller[data-animated=true] {
+  overflow: hidden;
+}
+
+.izzycart-marquee-scroller[data-animated=true] .izzycart-marquee-scroller__inner {
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  -ms-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-animation: icore-marquee-scroll var(--icore-marquee-scroller-anim-duration) var(--icore-marquee-scroller-anim-direction) linear infinite;
+          animation: icore-marquee-scroll var(--icore-marquee-scroller-anim-duration) var(--icore-marquee-scroller-anim-direction) linear infinite;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+.izzycart-marquee-scroller[data-animated=true]:hover .izzycart-marquee-scroller__inner {
+  -webkit-animation-play-state: paused;
+          animation-play-state: paused;
+}
+
+.izzycart-marquee-scroller[data-direction="right"] {
+  --icore-marquee-scroller-anim-direction: reverse;
+}
+
+.izzycart-marquee-scroller[data-direction="left"] {
+  --icore-marquee-scroller-anim-direction: forwards;
+}
+
+@-webkit-keyframes icore-marquee-scroll {
+  to {
+    -webkit-transform: translate(calc(-50% - var(--icore-marquee-scroller-item-gap)/2));
+            transform: translate(calc(-50% - var(--icore-marquee-scroller-item-gap)/2));
+  }
+}
+
+@keyframes icore-marquee-scroll {
+  to {
+    -webkit-transform: translate(calc(-50% - var(--icore-marquee-scroller-item-gap)/2));
+            transform: translate(calc(-50% - var(--icore-marquee-scroller-item-gap)/2));
+  }
+}

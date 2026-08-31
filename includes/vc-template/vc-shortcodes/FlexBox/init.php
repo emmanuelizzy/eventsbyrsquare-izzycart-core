@@ -54,7 +54,7 @@ if( ! class_exists('FlexContainer') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Flex Box', 'igxhealth-core' ),
+                'name'                      => __( 'Flex Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add flex container element to page',
                 'as_parent'                 => [
                     'except' => "{$this->shortcodeName}"
@@ -62,38 +62,38 @@ if( ! class_exists('FlexContainer') ) {
                 'js_view'                   => 'VcColumnView',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Flex direction', 'igxhealth-core'), 'flex_direction', [
-                        __('- Select -', 'igxhealth-core')         => '',
-                        __( 'Row', 'igxhealth-core' )              => 'row',
-                        __( 'Column', 'igxhealth-core' )           => 'column',
-                        __( 'Row Reversed', 'igxhealth-core' )     => 'row-reversed',
-                        __( 'Column Reversed', 'igxhealth-core' )  => 'column-reversed',
+                    $this->addDropdownParam(__('Flex direction', 'eventsbyrsquare-core'), 'flex_direction', [
+                        __('- Select -', 'eventsbyrsquare-core')         => '',
+                        __( 'Row', 'eventsbyrsquare-core' )              => 'row',
+                        __( 'Column', 'eventsbyrsquare-core' )           => 'column',
+                        __( 'Row Reversed', 'eventsbyrsquare-core' )     => 'row-reversed',
+                        __( 'Column Reversed', 'eventsbyrsquare-core' )  => 'column-reversed',
                     ], 'row', [
                         'admin_label' => true,
-                        'description' => __( 'Select the align item type for the flex container', 'igxhealth-core' )
+                        'description' => __( 'Select the align item type for the flex container', 'eventsbyrsquare-core' )
                     ]);
 
-                    $this->addDropdownParam(__('Align items', 'igxhealth-core'), 'align_items', [
-                        __('- Select -', 'igxhealth-core')     => '',
-                        __( 'Flex Start', 'igxhealth-core' )   => 'flex-start',
-                        __( 'Center', 'igxhealth-core' )       => 'center',
-                        __( 'Flex End', 'igxhealth-core' )     => 'flex-end',
+                    $this->addDropdownParam(__('Align items', 'eventsbyrsquare-core'), 'align_items', [
+                        __('- Select -', 'eventsbyrsquare-core')     => '',
+                        __( 'Flex Start', 'eventsbyrsquare-core' )   => 'flex-start',
+                        __( 'Center', 'eventsbyrsquare-core' )       => 'center',
+                        __( 'Flex End', 'eventsbyrsquare-core' )     => 'flex-end',
                     ], 'flex-start', [
                         'admin_label' => true,
-                        'description' => __( 'Select the align item type for the flex container', 'igxhealth-core' )
+                        'description' => __( 'Select the align item type for the flex container', 'eventsbyrsquare-core' )
                     ]);
 
-                    $this->addDropdownParam(__('Justify content', 'igxhealth-core'), 'justify_content', [
-                        __('- Select -', 'igxhealth-core')     => '',
-                        __( 'Flex Start', 'igxhealth-core' )   => 'flex-start',
-                        __( 'Center', 'igxhealth-core' )       => 'center',
-                        __( 'Flex End', 'igxhealth-core' )     => 'flex-end',
+                    $this->addDropdownParam(__('Justify content', 'eventsbyrsquare-core'), 'justify_content', [
+                        __('- Select -', 'eventsbyrsquare-core')     => '',
+                        __( 'Flex Start', 'eventsbyrsquare-core' )   => 'flex-start',
+                        __( 'Center', 'eventsbyrsquare-core' )       => 'center',
+                        __( 'Flex End', 'eventsbyrsquare-core' )     => 'flex-end',
                     ], 'flex-start', [
                         'admin_label' => true,
-                        'description' => __( 'Select the justify item type for the flex container', 'igxhealth-core' )
+                        'description' => __( 'Select the justify item type for the flex container', 'eventsbyrsquare-core' )
                     ]);
 
-                    $this->addNumberParam(__('Gap', 'igxhealth-core'), 'gap', 0, 0, 500, 'px', ['admin_label' => true]);
+                    $this->addNumberParam(__('Gap', 'eventsbyrsquare-core'), 'gap', 0, 0, 500, 'px', ['admin_label' => true]);
 
                     // Styling Group Settings
                     $this->addSectionIdParam();

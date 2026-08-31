@@ -112,7 +112,7 @@
 }
 
 .rpay-hero-container__content-heading {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 700;
   font-size: 56px;
@@ -123,7 +123,7 @@
 
 @media (max-width: 767px) {
   .rpay-hero-container__content-heading {
-    font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+    font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
     font-style: normal;
     font-weight: 700;
     font-size: 46px;
@@ -132,7 +132,7 @@
 }
 
 .rpay-hero-container__content-subheading {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 400;
   font-size: 18px;
@@ -147,7 +147,7 @@
   color: var(--hero-c-button-text-color);
   border: 1px solid #2C2C2C;
   border-radius: var(--hero-c-button-border-r);
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -245,7 +245,7 @@
 }
 
 .image-text-overlap__card-heading {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: var(--hero-c-card-title-fw);
   font-size: var(--hero-c-card-title-fz);

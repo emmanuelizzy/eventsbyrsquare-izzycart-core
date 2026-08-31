@@ -10,12 +10,12 @@ if( ! class_exists('ICoreReusableWidget') ) {
         public function __construct() {
             parent::__construct(
                 'icore_reuseables',
-                esc_html__('iCore Reusable Block', 'igxhealth-core'),
-                array('description' => esc_html__('Display iCore reuseable.', 'igxhealth-core'))
+                esc_html__('iCore Reusable Block', 'eventsbyrsquare-core'),
+                array('description' => esc_html__('Display iCore reuseable.', 'eventsbyrsquare-core'))
             );
 
             self::$widget_defaults = array(
-                'title'         => esc_html__('Reuseable', 'igxhealth-core'),
+                'title'         => esc_html__('Reuseable', 'eventsbyrsquare-core'),
                 'block'         => '',
                 'show_title'    => true,
             );
@@ -85,11 +85,11 @@ if( ! class_exists('ICoreReusableWidget') ) {
 
             ?>
             <p>
-                <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php _ex('Title:', 'widget', 'igxhealth-core'); ?></label>
+                <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php _ex('Title:', 'widget', 'eventsbyrsquare-core'); ?></label>
                 <input class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" type="text" value="<?php echo esc_attr($instance['title']); ?>">
             </p>
             <p>
-                <label for="<?php echo $this->get_field_id( 'block' ); ?>"><?php _ex( 'Select block:', 'widget', 'igxhealth-core' ); ?></label>
+                <label for="<?php echo $this->get_field_id( 'block' ); ?>"><?php _ex( 'Select block:', 'widget', 'eventsbyrsquare-core' ); ?></label>
 				<select id="<?php echo $this->get_field_id( 'block' ); ?>" name="<?php echo $this->get_field_name( 'block' ); ?>">
 					<option value=""><?php _e( '&mdash; Select &mdash;' ); ?></option>
 					<?php foreach ( $irBlocks as $blockName => $blockId ) : ?>
@@ -100,7 +100,7 @@ if( ! class_exists('ICoreReusableWidget') ) {
 				</select>
             </p>
             <p>
-                <label for="<?php echo $this->get_field_id( 'show_title' ); ?>"><?php _ex('Show widget title', 'widget', 'igxhealth-core'); ?></label>
+                <label for="<?php echo $this->get_field_id( 'show_title' ); ?>"><?php _ex('Show widget title', 'widget', 'eventsbyrsquare-core'); ?></label>
                 <input type="checkbox" id="<?php echo $this->get_field_id( 'show_title' ); ?>" name="<?php echo $this->get_field_name( 'show_title' ); ?>" value="1" <?php checked($instance['show_title']); ?> />
             </p>
             <?php

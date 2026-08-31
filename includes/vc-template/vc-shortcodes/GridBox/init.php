@@ -57,7 +57,7 @@ if( ! class_exists('GridContainer') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Grid Box', 'igxhealth-core' ),
+                'name'                      => __( 'Grid Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add grid container element to page',
                 'as_parent'                 => [
                     'except' => "{$this->shortcodeName}"
@@ -65,37 +65,37 @@ if( ! class_exists('GridContainer') ) {
                 'js_view'                   => 'VcColumnView',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addNumberParam(__('Grid column', 'igxhealth-core'), 'grid_column', 3, 1, 6, '', [
+                    $this->addNumberParam(__('Grid column', 'eventsbyrsquare-core'), 'grid_column', 3, 1, 6, '', [
                         'admin_label' => true,
-                        'description' => __('Set the number of column you want for this grid on desktop screens.', 'igxhealth-core'),
+                        'description' => __('Set the number of column you want for this grid on desktop screens.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Grid column (Tablet)', 'igxhealth-core'), 'grid_column_tablet', 2, 1, 6, '', [
+                    $this->addNumberParam(__('Grid column (Tablet)', 'eventsbyrsquare-core'), 'grid_column_tablet', 2, 1, 6, '', [
                         'admin_label' => true,
-                        'description' => __('Set the number of column you want for this grid on tablet screens.', 'igxhealth-core'),
+                        'description' => __('Set the number of column you want for this grid on tablet screens.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Grid column (Mobile)', 'igxhealth-core'), 'grid_column_mobile', 1, 1, 6, '', [
+                    $this->addNumberParam(__('Grid column (Mobile)', 'eventsbyrsquare-core'), 'grid_column_mobile', 1, 1, 6, '', [
                         'admin_label' => true,
-                        'description' => __('Set the number of column you want for this grid on tablet screens.', 'igxhealth-core'),
+                        'description' => __('Set the number of column you want for this grid on tablet screens.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Row gap', 'igxhealth-core'), 'row_gap', 10, 0, 2000, 'px', ['admin_label' => true]);
+                    $this->addNumberParam(__('Row gap', 'eventsbyrsquare-core'), 'row_gap', 10, 0, 2000, 'px', ['admin_label' => true]);
 
-                    $this->addNumberParam(__('Column gap', 'igxhealth-core'), 'column_gap', 10, 0, 2000, 'px', ['admin_label' => true]);
+                    $this->addNumberParam(__('Column gap', 'eventsbyrsquare-core'), 'column_gap', 10, 0, 2000, 'px', ['admin_label' => true]);
 
-                    $this->addDropdownParam(__('Justify grid items', 'igxhealth-core'), 'justify_content', [
-                        __('Start', 'igxhealth-core')         => 'start',
-                        __('End', 'igxhealth-core')           => 'end',
-                        __('Center', 'igxhealth-core')        => 'center',
-                        __('Space Between', 'igxhealth-core') => 'space_between',
-                        __('Space Around', 'igxhealth-core')  => 'space_around',
-                        __('Space Evenly', 'igxhealth-core')  => 'space_evenly',
-                        __('Stretch', 'igxhealth-core')       => 'stretch',
+                    $this->addDropdownParam(__('Justify grid items', 'eventsbyrsquare-core'), 'justify_content', [
+                        __('Start', 'eventsbyrsquare-core')         => 'start',
+                        __('End', 'eventsbyrsquare-core')           => 'end',
+                        __('Center', 'eventsbyrsquare-core')        => 'center',
+                        __('Space Between', 'eventsbyrsquare-core') => 'space_between',
+                        __('Space Around', 'eventsbyrsquare-core')  => 'space_around',
+                        __('Space Evenly', 'eventsbyrsquare-core')  => 'space_evenly',
+                        __('Stretch', 'eventsbyrsquare-core')       => 'stretch',
                     ], 'start', []);
 
-                    $this->addCheckboxParam(__('Wrap grid items?', 'igxhealth-core'), 'wrap', [
-                        __('Yes', 'igxhealth-core')  => '_yes',
+                    $this->addCheckboxParam(__('Wrap grid items?', 'eventsbyrsquare-core'), 'wrap', [
+                        __('Yes', 'eventsbyrsquare-core')  => '_yes',
                     ], '_yes');
 
                     // Styling Group Settings

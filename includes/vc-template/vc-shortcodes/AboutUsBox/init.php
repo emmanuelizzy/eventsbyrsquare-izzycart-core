@@ -12,19 +12,19 @@ if( ! class_exists('ICoreAboutUsBox') ) {
             return [
                 'bg_image'                  => '',
                 'show_heading'              => '_yes',
-                'heading_text'              => __('Our promise', 'igxhealth-core'),
+                'heading_text'              => __('Our promise', 'eventsbyrsquare-core'),
                 'title'                     => '',
                 'min_height'                => 620,
                 'border_radius'             => 20,
                 'enable_link'               => '',
                 'link'                      => '',
-                'button_text'               => __('All About Us', 'igxhealth-core'),
+                'button_text'               => __('All About Us', 'eventsbyrsquare-core'),
                 'clipper_width'             => 200,
 
                 'founder_image'             => '',
                 'founder_image_2x'          => '',
                 'founder_name'              => '',
-                'founder_position'          => __('Founder', 'igxhealth-core'),
+                'founder_position'          => __('Founder', 'eventsbyrsquare-core'),
                 'founder_name_color'        => '#FFFFFF',
                 'founder_position_color'    => '#024BA4',
 
@@ -72,107 +72,107 @@ if( ! class_exists('ICoreAboutUsBox') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'About Us Box', 'igxhealth-core' ),
+                'name'                      => __( 'About Us Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add about us box element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addImageParam(__('Background Image', 'igxhealth-core'), 'bg_image', '', [
+                    $this->addImageParam(__('Background Image', 'eventsbyrsquare-core'), 'bg_image', '', [
                         'admin_label'   => false,
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
                     ]);
 
-                    $this->addCheckboxParam(__('Show heading', 'igxhealth-core'), 'show_heading', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Show heading', 'eventsbyrsquare-core'), 'show_heading', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '_yes');
 
-                    $this->addTextParam(__('Heading', 'igxhealth-core'), 'heading_text', __('Our promise', 'igxhealth-core'), [
+                    $this->addTextParam(__('Heading', 'eventsbyrsquare-core'), 'heading_text', __('Our promise', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'show_heading',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Title', 'igxhealth-core'), 'title', '', [
+                    $this->addTextParam(__('Title', 'eventsbyrsquare-core'), 'title', '', [
                         'holder'        => 'div',
                         'admin_label'   => false,
                         'class'         => 'icore_sc-item_heading',
                     ]);
 
-                    $this->addWysiwygParam(__('Description', 'igxhealth-core'), '', [
-                        'description' => __('Provide the description.', 'igxhealth-core'),
+                    $this->addWysiwygParam(__('Description', 'eventsbyrsquare-core'), '', [
+                        'description' => __('Provide the description.', 'eventsbyrsquare-core'),
                         'holder'        => 'div',
                         'admin_label'   => false,
                         'class'         => 'icore_sc-item_description',
                     ]);
 
-                    $this->addNumberParam(__('Box Min. Height', 'igxhealth-core'), 'min_height', 620, 200, 1000, 'px');
+                    $this->addNumberParam(__('Box Min. Height', 'eventsbyrsquare-core'), 'min_height', 620, 200, 1000, 'px');
 
-                    $this->addNumberParam(__('Box Border Radius', 'igxhealth-core'), 'border_radius', 20, 0, 100, 'px');
+                    $this->addNumberParam(__('Box Border Radius', 'eventsbyrsquare-core'), 'border_radius', 20, 0, 100, 'px');
 
-                    $this->addSeparator(__('Links & Button', 'igxhealth-core'));
+                    $this->addSeparator(__('Links & Button', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable link', 'igxhealth-core'), 'enable_link', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Enable link', 'eventsbyrsquare-core'), 'enable_link', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '');
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', [
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Button Text', 'igxhealth-core'), 'button_text', __('All About Us', 'igxhealth-core'), [
+                    $this->addTextParam(__('Button Text', 'eventsbyrsquare-core'), 'button_text', __('All About Us', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addSeparator(__('Clipper Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Clipper Settings', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Clipper width', 'igxhealth-core'), 'clipper_width', 200, 50, 1000, 'px');
+                    $this->addNumberParam(__('Clipper width', 'eventsbyrsquare-core'), 'clipper_width', 200, 50, 1000, 'px');
 
                     // Founder Group Settings
-                    $this->addImageParam(__('Founder Image', 'igxhealth-core'), 'founder_image', '', [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addImageParam(__('Founder Image', 'eventsbyrsquare-core'), 'founder_image', '', [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'admin_label'   => false,
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
                     ]);
 
-                    $this->addImageParam(__('Founder Image (Retina)', 'igxhealth-core'), 'founder_image_2x', '', [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addImageParam(__('Founder Image (Retina)', 'eventsbyrsquare-core'), 'founder_image_2x', '', [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'admin_label'   => false,
                     ]);
 
-                    $this->addTextParam(__('Founder\'s Name', 'igxhealth-core'), 'founder_name', '', [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addTextParam(__('Founder\'s Name', 'eventsbyrsquare-core'), 'founder_name', '', [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'founder_image',
                             'not_empty' => true,
                         ]
                     ]);
 
-                    $this->addTextParam(__('Founder\'s Position', 'igxhealth-core'), 'founder_position', __('Founder', 'igxhealth-core'), [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addTextParam(__('Founder\'s Position', 'eventsbyrsquare-core'), 'founder_position', __('Founder', 'eventsbyrsquare-core'), [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'founder_image',
                             'not_empty' => true,
                         ]
                     ]);
 
-                    $this->addColorParam(__('Founder Name color', 'igxhealth-core'), 'founder_name_color', '#FFFFFF', [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addColorParam(__('Founder Name color', 'eventsbyrsquare-core'), 'founder_name_color', '#FFFFFF', [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'founder_image',
                             'not_empty' => true,
                         ]
                     ]);
 
-                    $this->addColorParam(__('Founder Position color', 'igxhealth-core'), 'founder_position_color', '#024BA4', [
-                        'group' => __('Founder', 'igxhealth-core'),
+                    $this->addColorParam(__('Founder Position color', 'eventsbyrsquare-core'), 'founder_position_color', '#024BA4', [
+                        'group' => __('Founder', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'founder_image',
                             'not_empty' => true,
@@ -180,13 +180,13 @@ if( ! class_exists('ICoreAboutUsBox') ) {
                     ]);
 
                     // Color Group Settings
-                    $this->addColorParam(__('Overlay color', 'igxhealth-core'), 'overlay_color', 'rgba(0,0,0,0.8)', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Overlay color', 'eventsbyrsquare-core'), 'overlay_color', 'rgba(0,0,0,0.8)', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Title color', 'igxhealth-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Title color', 'eventsbyrsquare-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Content color', 'igxhealth-core'), 'content_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Content color', 'eventsbyrsquare-core'), 'content_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Heading color', 'igxhealth-core'), 'heading_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Heading color', 'eventsbyrsquare-core'), 'heading_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
 
                     // Styling Group Settings
@@ -262,7 +262,7 @@ if( ! class_exists('ICoreAboutUsBox') ) {
                         <div class="icore-about-us-box__founder-imagewrap">
                             <img
                                 class="icore-about-us-box__founder-image"
-                                alt="<?php esc_attr_e('Founder Image', 'igxhealth-core');?>"
+                                alt="<?php esc_attr_e('Founder Image', 'eventsbyrsquare-core');?>"
                                 src="<?php echo $this->helper->mediaUrl($founder_image); ?>"
                                 srcset="<?php echo $this->helper->mediaUrl($founderRetinaId); ?> 2x"
                             />

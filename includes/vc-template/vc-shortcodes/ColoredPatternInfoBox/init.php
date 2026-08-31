@@ -65,55 +65,55 @@ if( ! class_exists('ColoredPatternInfoBox') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Colored pattern Info Box', 'igxhealth-core' ),
+                'name'                      => __( 'Colored pattern Info Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add colored pattern info box element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Style', 'igxhealth-core'), 'info_box_style', [
-                        __('Vertical Style', 'igxhealth-core')      => 'one',
-                        __('Horizontal Style', 'igxhealth-core')    => 'two',
+                    $this->addDropdownParam(__('Style', 'eventsbyrsquare-core'), 'info_box_style', [
+                        __('Vertical Style', 'eventsbyrsquare-core')      => 'one',
+                        __('Horizontal Style', 'eventsbyrsquare-core')    => 'two',
                     ], 'one');
 
-                    $this->addImageParam(__('Upload Image Icon', 'igxhealth-core'), 'icon_image', '', [
+                    $this->addImageParam(__('Upload Image Icon', 'eventsbyrsquare-core'), 'icon_image', '', [
                         'admin_label'   => false,
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
                     ]);
 
-                    $this->addNumberParam(__('Image Width', 'igxhealth-core'), 'icon_image_width', 48, 16, 512, 'px', []);
+                    $this->addNumberParam(__('Image Width', 'eventsbyrsquare-core'), 'icon_image_width', 48, 16, 512, 'px', []);
 
-                    $this->addTextParam(__('Pre-Text', 'igxhealth-core'), 'pre_text', 'Get Early Access', ['admin_label' => false]);
+                    $this->addTextParam(__('Pre-Text', 'eventsbyrsquare-core'), 'pre_text', 'Get Early Access', ['admin_label' => false]);
 
-                    $this->addTextParam(__('Title', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Title', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addWysiwygParam(__('Description', 'igxhealth-core'), '', [
-                        'description' => __('Provide the description for this icon box.', 'igxhealth-core'),
+                    $this->addWysiwygParam(__('Description', 'eventsbyrsquare-core'), '', [
+                        'description' => __('Provide the description for this icon box.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addAlignmentParam(__('Alignment', 'igxhealth-core'), 'alignment', 'left');
+                    $this->addAlignmentParam(__('Alignment', 'eventsbyrsquare-core'), 'alignment', 'left');
 
-                    $this->addSeparator(__('Links & Button', 'igxhealth-core'));
+                    $this->addSeparator(__('Links & Button', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable link', 'igxhealth-core'), 'enable_link', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Enable link', 'eventsbyrsquare-core'), 'enable_link', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '');
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', [
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Button Text', 'igxhealth-core'), 'button_text', __('Learn More', 'igxhealth-core'), [
+                    $this->addTextParam(__('Button Text', 'eventsbyrsquare-core'), 'button_text', __('Learn More', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addCheckboxParam(__('Smooth Scroll?', 'igxhealth-core'), 'smooth_scroll', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Smooth Scroll?', 'eventsbyrsquare-core'), 'smooth_scroll', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '', [
                         'dependency'    => [
                             'element'   => 'enable_link',
@@ -122,19 +122,19 @@ if( ! class_exists('ColoredPatternInfoBox') ) {
                     ]);
 
                     // Pattern Group Settings
-                    $this->addImageParam(__('Upload Pattern Image', 'igxhealth-core'), 'pattern_image', '', [
+                    $this->addImageParam(__('Upload Pattern Image', 'eventsbyrsquare-core'), 'pattern_image', '', [
                         'class' => 'icore_attach_image',
-                        'group' => __('Pattern', 'igxhealth-core'),
+                        'group' => __('Pattern', 'eventsbyrsquare-core'),
                     ]);
 
                     // Color Group Settings
-                    $this->addColorParam(__('Background color', 'igxhealth-core'), 'background_color', '#EEF5FC', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color', 'eventsbyrsquare-core'), 'background_color', '#EEF5FC', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Pre-Text color', 'igxhealth-core'), 'pre_text_color', '#505050', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Pre-Text color', 'eventsbyrsquare-core'), 'pre_text_color', '#505050', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Title color', 'igxhealth-core'), 'text_color', '#201C1C', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Title color', 'eventsbyrsquare-core'), 'text_color', '#201C1C', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Content color', 'igxhealth-core'), 'content_color', '#505050', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Content color', 'eventsbyrsquare-core'), 'content_color', '#505050', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
 
                     // Styling Group Settings

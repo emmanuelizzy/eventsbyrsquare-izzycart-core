@@ -34,9 +34,25 @@ if( ! class_exists('ContactForm7Custom') ) {
             add_shortcode('izzy_form_wrapper', array($this, 'formWrapper'));
             add_shortcode('izzy_form_field', array($this, 'formField'));
             add_shortcode('izzy_form_fields', array($this, 'formFields'));
+            add_shortcode('icore-cf7-conditional-logic', array($this, 'icoreConditionalLogic'));
 
             remove_action( 'wpcf7_init', 'wpcf7_add_form_tag_submit' );
             add_action( 'wpcf7_init', array($this, 'wpcf7AddShortcodeSubmitButton') ,20 );
+
+            add_filter('wpcf7_mail_components', array($this, 'makeAllContactFormsHtmlByDefault'));
+        }
+
+        public function makeAllContactFormsHtmlByDefault($components)
+        {
+            $components['body'] = str_replace(
+                ['[izzycart-core-wpcf7-content-spot]', '[izzycart-core-wpcf7-title-spot]'],
+                [$components['body'], 'Contact Form Submission'],
+                getEmailTemplate()
+            );
+
+            $components['content_type'] = 'text/html';
+
+            return $components;
         }
 
         public function wpcf7AddShortcodeSubmitButton()
@@ -138,6 +154,7 @@ if( ! class_exists('ContactForm7Custom') ) {
                 'for'        => '',
                 'label'      => '',
                 'required'   => 'false',
+                'class'      => '',
             ), $atts, 'izzy_form_field' );
 
             if (is_array($params) && count($params)) {
@@ -148,7 +165,7 @@ if( ! class_exists('ContactForm7Custom') ) {
 
             ob_start();
             ?>
-            <div class="lw-form-item izzycart-lw-formfield">
+            <div class="lw-form-item izzycart-lw-formfield<?php echo $class ? ' '.$class : '' ?>">
                 <?php if( !empty($label) ) : ?>
                     <label class="izzycart-lw-label" for="<?php echo $for; ?>">
                         <?php echo $label; ?>
@@ -159,6 +176,25 @@ if( ! class_exists('ContactForm7Custom') ) {
                 <?php endif; ?>
                 <?php echo wpb_js_remove_wpautop($content, true); ?>
             </div>
+            <?php
+            return ob_get_clean();
+        }
+
+        public function icoreConditionalLogic($atts, $content = null)
+        {
+            $params = shortcode_atts( array(
+                'show' => '',
+            ), $atts, 'icore-cf7-conditional-logic' );
+
+            if (is_array($params) && count($params)) {
+                extract($params);
+            }
+
+            ob_start();
+            ?>
+            <icore-cf7-conditional-logic show="<?php echo esc_attr($show); ?>" class="icore-conditional-logic-init">
+                <?php echo wpb_js_remove_wpautop($content, true); ?>
+            </icore-cf7-conditional-logic>
             <?php
             return ob_get_clean();
         }

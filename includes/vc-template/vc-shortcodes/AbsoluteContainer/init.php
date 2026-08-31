@@ -38,31 +38,31 @@ if( ! class_exists('AbsoluteContainer') ) {
             }
 
             $this->vcMapper( array(
-                'name'          => __( 'Absolute Container', 'igxhealth-core' ),
+                'name'          => __( 'Absolute Container', 'eventsbyrsquare-core' ),
                 'description'   => 'Add absolute container to page',
                 "as_parent"     => array(
                     'except' => "{$this->shortcodeName}"
                 ), // Use only|except attributes to limit child shortcodes (separate multiple values with comma)
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addNumberParam(__('ZIndex', 'igxhealth-core'), 'zindex', 0, 0, 99999, '', [
-                        'group' => __('General', 'igxhealth-core'),
-                        'description' => __('Adjust container z-index', 'igxhealth-core'),
+                    $this->addNumberParam(__('ZIndex', 'eventsbyrsquare-core'), 'zindex', 0, 0, 99999, '', [
+                        'group' => __('General', 'eventsbyrsquare-core'),
+                        'description' => __('Adjust container z-index', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Opacity', 'igxhealth-core'), 'opacity', 1, 0, 1, '', [
-                        'group'         => __('General', 'igxhealth-core'),
-                        'description'   => __('Adjust container opacity level', 'igxhealth-core'),
+                    $this->addNumberParam(__('Opacity', 'eventsbyrsquare-core'), 'opacity', 1, 0, 1, '', [
+                        'group'         => __('General', 'eventsbyrsquare-core'),
+                        'description'   => __('Adjust container opacity level', 'eventsbyrsquare-core'),
                         'step'          => 0.1
                     ]);
 
-                    $this->addNumberParam(__('Blur effect', 'igxhealth-core'), 'blur_intensity', 0, 0, 100, 'px', [
-                        'group'         => __('General', 'igxhealth-core'),
-                        'description'   => __('Blur out the content', 'igxhealth-core'),
+                    $this->addNumberParam(__('Blur effect', 'eventsbyrsquare-core'), 'blur_intensity', 0, 0, 100, 'px', [
+                        'group'         => __('General', 'eventsbyrsquare-core'),
+                        'description'   => __('Blur out the content', 'eventsbyrsquare-core'),
                         'step'          => 1
                     ]);
 
-                    $this->addSpacingParam(__('Position', 'igxhealth-core'), 'position', '0px|0px|auto|auto');
+                    $this->addSpacingParam(__('Position', 'eventsbyrsquare-core'), 'position', '0px|0px|auto|auto');
 
 
                     // Styling Group Settings

@@ -46,13 +46,13 @@ if( ! class_exists('SVGIconManager') ) {
         private function __construct()
         {
             $this->svgIconNames = collect([
-                'default'       => __('Default', 'igxhealth-core'),
-                'atm_card'      => __('ATM Card (MC)', 'igxhealth-core'),
-                'give_money'    => __('Give Money (MC)', 'igxhealth-core'),
-                'hospital'      => __('Hospital (MC)', 'igxhealth-core'),
-                'send'          => __('Send (SC)', 'igxhealth-core'),
-                'verify_doc'    => __('Verify Doc (SC)', 'igxhealth-core'),
-                'check'         => __('Check (SC)', 'igxhealth-core'),
+                'default'       => __('Default', 'eventsbyrsquare-core'),
+                'atm_card'      => __('ATM Card (MC)', 'eventsbyrsquare-core'),
+                'give_money'    => __('Give Money (MC)', 'eventsbyrsquare-core'),
+                'hospital'      => __('Hospital (MC)', 'eventsbyrsquare-core'),
+                'send'          => __('Send (SC)', 'eventsbyrsquare-core'),
+                'verify_doc'    => __('Verify Doc (SC)', 'eventsbyrsquare-core'),
+                'check'         => __('Check (SC)', 'eventsbyrsquare-core'),
             ]);
 
             $this->selected = collect();

@@ -59,47 +59,47 @@ if( ! class_exists('ImageQuote') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Image Quote', 'igxhealth-core' ),
+                'name'                      => __( 'Image Quote', 'eventsbyrsquare-core' ),
                 'description'               => 'Add image quote element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addImageParam(__('Upload image', 'igxhealth-core'), 'image', '', ['holder' => 'img', 'class' => 'icore_attach_image']);
+                    $this->addImageParam(__('Upload image', 'eventsbyrsquare-core'), 'image', '', ['holder' => 'img', 'class' => 'icore_attach_image']);
 
-                    $this->addImageParam(__('Upload retina image', 'igxhealth-core'), 'image_2x', '', [
-                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'igxhealth-core'),
+                    $this->addImageParam(__('Upload retina image', 'eventsbyrsquare-core'), 'image_2x', '', [
+                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Image width', 'igxhealth-core'), 'image_width', 674, 0, 1400, 'px');
+                    $this->addNumberParam(__('Image width', 'eventsbyrsquare-core'), 'image_width', 674, 0, 1400, 'px');
 
-                    $this->addNumberParam(__('Image height', 'igxhealth-core'), 'image_height', 613, 0, 1400, 'px');
+                    $this->addNumberParam(__('Image height', 'eventsbyrsquare-core'), 'image_height', 613, 0, 1400, 'px');
 
-                    $this->addNumberParam(__('Content box width', 'igxhealth-core'), 'content_width', 620, 0, 1400, 'px');
+                    $this->addNumberParam(__('Content box width', 'eventsbyrsquare-core'), 'content_width', 620, 0, 1400, 'px');
 
-                    $this->addWysiwygParam(__('Quote', 'igxhealth-core'), '');
+                    $this->addWysiwygParam(__('Quote', 'eventsbyrsquare-core'), '');
 
-                    $this->addSeparator(__('Alignment Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Alignment Settings', 'eventsbyrsquare-core'));
 
-                    $this->addAlignmentParam(__('Image alignment', 'igxhealth-core'), 'image_alignment', 'left');
+                    $this->addAlignmentParam(__('Image alignment', 'eventsbyrsquare-core'), 'image_alignment', 'left');
 
-                    $this->addAlignmentParam(__('Content alignment', 'igxhealth-core'), 'content_alignment', 'right');
+                    $this->addAlignmentParam(__('Content alignment', 'eventsbyrsquare-core'), 'content_alignment', 'right');
 
-                    $this->addSeparator(__('Sizing Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Sizing Settings', 'eventsbyrsquare-core'));
 
-                    $this->addSpacingParam(__('Content padding', 'igxhealth-core'), 'content_padding', '4px|8px|4px|8px');
+                    $this->addSpacingParam(__('Content padding', 'eventsbyrsquare-core'), 'content_padding', '4px|8px|4px|8px');
 
-                    $this->addFontSizer(__('Content size', 'igxhealth-core'), 'content_size', '20px|28px|600', [
-                        'description' => __('Select the font size, line height and font weight for this title', 'igxhealth-core'),
+                    $this->addFontSizer(__('Content size', 'eventsbyrsquare-core'), 'content_size', '20px|28px|600', [
+                        'description' => __('Select the font size, line height and font weight for this title', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Quote icon size', 'igxhealth-core'), 'icon_size', 56, 0, 500, 'px');
+                    $this->addNumberParam(__('Quote icon size', 'eventsbyrsquare-core'), 'icon_size', 56, 0, 500, 'px');
 
 
                     // Color Group Settings
-                    $this->addColorParam(__('Background color', 'igxhealth-core'), 'background_color', '#3858CF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color', 'eventsbyrsquare-core'), 'background_color', '#3858CF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#7CCF24', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#7CCF24', ['group' => __('Color', 'eventsbyrsquare-core')]);
                 }),
             ]);
         }

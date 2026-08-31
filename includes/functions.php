@@ -127,6 +127,7 @@ function custom_menu_page_removing() {
     $menus_to_remove = [
         'the7-dashboard',
         'about-ultimate',
+        'uavc',
         'swal-cf7-info',
         // 'wp-hide',
     ];

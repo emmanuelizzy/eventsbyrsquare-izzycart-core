@@ -66,68 +66,68 @@ if( ! class_exists('RPayTestimonial') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'RPay Testimonal', 'igxhealth-core' ),
+                'name'                      => __( 'RPay Testimonal', 'eventsbyrsquare-core' ),
                 'description'               => 'Add testimonial element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Testimonial style', 'igxhealth-core'), 'style', [
-                        __('Grid style', 'igxhealth-core')   => 'grid',
+                    $this->addDropdownParam(__('Testimonial style', 'eventsbyrsquare-core'), 'style', [
+                        __('Grid style', 'eventsbyrsquare-core')   => 'grid',
                     ], 'grid', ['admin_label' => true]);
 
-                    $this->addNumberParam(__('Total Number To Show', 'igxhealth-core'), 'total_to_show', 3, 1, 6, '', [
-                        'description' => __('Set the total number of testimonial to show.', 'igxhealth-core'),
+                    $this->addNumberParam(__('Total Number To Show', 'eventsbyrsquare-core'), 'total_to_show', 3, 1, 6, '', [
+                        'description' => __('Set the total number of testimonial to show.', 'eventsbyrsquare-core'),
                         'admin_label' => true
                     ]);
 
-                    $this->addNumberParam(__('Total Per Row (i.e Column)', 'igxhealth-core'), 'total_per_row', 3, 1, 6, '', [
-                        'description' => __('Set the total number of testimonial to show per row.', 'igxhealth-core'),
+                    $this->addNumberParam(__('Total Per Row (i.e Column)', 'eventsbyrsquare-core'), 'total_per_row', 3, 1, 6, '', [
+                        'description' => __('Set the total number of testimonial to show per row.', 'eventsbyrsquare-core'),
                         'admin_label' => true
                     ]);
 
-                    $this->addSeparator(__('Spacing', 'igxhealth-core'));
+                    $this->addSeparator(__('Spacing', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Gap', 'igxhealth-core'), 'gap', 32, 0, 200, 'px', [
-                        'description' => __('Set the gap between each testimonials.', 'igxhealth-core'),
+                    $this->addNumberParam(__('Gap', 'eventsbyrsquare-core'), 'gap', 32, 0, 200, 'px', [
+                        'description' => __('Set the gap between each testimonials.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSpacingParam(__('Content padding', 'igxhealth-core'), 'content_padding', '40px|24px|40px|24px');
+                    $this->addSpacingParam(__('Content padding', 'eventsbyrsquare-core'), 'content_padding', '40px|24px|40px|24px');
 
-                    $this->addSeparator(__('Font sizes', 'igxhealth-core'));
+                    $this->addSeparator(__('Font sizes', 'eventsbyrsquare-core'));
 
-                    $this->addFontSizer(__('Author name', 'igxhealth-core'), 'author_title', '16px|24px|600');
-                    $this->addFontSizer(__('Author position', 'igxhealth-core'), 'author_position', '16px|24px|400');
-                    $this->addFontSizer(__('Testimonal content', 'igxhealth-core'), 'testimonial_content', '20px|28px|600');
+                    $this->addFontSizer(__('Author name', 'eventsbyrsquare-core'), 'author_title', '16px|24px|600');
+                    $this->addFontSizer(__('Author position', 'eventsbyrsquare-core'), 'author_position', '16px|24px|400');
+                    $this->addFontSizer(__('Testimonal content', 'eventsbyrsquare-core'), 'testimonial_content', '20px|28px|600');
 
                     // Color Group Settings
                     $this->addColorParam(
-                        __('Card background color', 'igxhealth-core'),
+                        __('Card background color', 'eventsbyrsquare-core'),
                         'card_background_color',
                         '#FFFFFF',
-                        ['group' => __('Color', 'igxhealth-core')]
+                        ['group' => __('Color', 'eventsbyrsquare-core')]
                     );
                     $this->addColorParam(
-                        __('Title color', 'igxhealth-core'),
+                        __('Title color', 'eventsbyrsquare-core'),
                         'title_color',
                         '#000000',
-                        ['group' => __('Color', 'igxhealth-core')]
+                        ['group' => __('Color', 'eventsbyrsquare-core')]
                     );
                     $this->addColorParam(
-                        __('Position color', 'igxhealth-core'),
+                        __('Position color', 'eventsbyrsquare-core'),
                         'position_color',
                         '#000000',
-                        ['group' => __('Color', 'igxhealth-core')]
+                        ['group' => __('Color', 'eventsbyrsquare-core')]
                     );
                     $this->addColorParam(
-                        __('Star color', 'igxhealth-core'),
+                        __('Star color', 'eventsbyrsquare-core'),
                         'star_color',
                         '#CBA318',
-                        ['group' => __('Color', 'igxhealth-core')]
+                        ['group' => __('Color', 'eventsbyrsquare-core')]
                     );
                     $this->addColorParam(
-                        __('Content color', 'igxhealth-core'),
+                        __('Content color', 'eventsbyrsquare-core'),
                         'content_color',
                         '#000000',
-                        ['group' => __('Color', 'igxhealth-core')]
+                        ['group' => __('Color', 'eventsbyrsquare-core')]
                     );
 
                     // Styling Group Settings

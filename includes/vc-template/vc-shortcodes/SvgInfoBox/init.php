@@ -66,72 +66,72 @@ if( ! class_exists('SvgInfoBox') ) {
             $svgIconManager = SVGIconManager::getInstance();
 
             $this->vcMapper([
-                'name'                      => __( 'SVG Info Box', 'igxhealth-core' ),
+                'name'                      => __( 'SVG Info Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add SVG info box element to page',
                 'params'                    => $this->loadParam(function() use ($svgIconManager) {
                     // General Group Settings
-                    $this->addDropdownParam(__('Icon', 'igxhealth-core'), 'svg_icon', $svgIconManager->toWPBakeryVCOptions(), 'default', [
-                        'description' => sprintf(__('Select SVG available from the list. Note that (SC) means the icon is a single color icon and (MC) is multi color. %s', 'igxhealth-core'), $this->futherQuestion),
+                    $this->addDropdownParam(__('Icon', 'eventsbyrsquare-core'), 'svg_icon', $svgIconManager->toWPBakeryVCOptions(), 'default', [
+                        'description' => sprintf(__('Select SVG available from the list. Note that (SC) means the icon is a single color icon and (MC) is multi color. %s', 'eventsbyrsquare-core'), $this->futherQuestion),
                     ]);
 
-                    $this->addNumberParam(__('Icon size', 'igxhealth-core'), 'svg_icon_size', 40, 16, 512, 'px', [
-                        'description' => __('Select the icon size.', 'igxhealth-core'),
+                    $this->addNumberParam(__('Icon size', 'eventsbyrsquare-core'), 'svg_icon_size', 40, 16, 512, 'px', [
+                        'description' => __('Select the icon size.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addTextParam(__('Heading', 'igxhealth-core'), 'heading', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Heading', 'eventsbyrsquare-core'), 'heading', '', ['admin_label' => true]);
 
-                    $this->addWysiwygParam(__('Content', 'igxhealth-core'), '');
+                    $this->addWysiwygParam(__('Content', 'eventsbyrsquare-core'), '');
 
 
                     // Typography Group Settings
-                    $this->addAlignmentParam(__('Icon alignment', 'igxhealth-core'), 'icon_alignment', 'left', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addAlignmentParam(__('Icon alignment', 'eventsbyrsquare-core'), 'icon_alignment', 'left', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addAlignmentParam(__('Heading alignment', 'igxhealth-core'), 'heading_alignment', 'left', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addAlignmentParam(__('Heading alignment', 'eventsbyrsquare-core'), 'heading_alignment', 'left', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addAlignmentParam(__('Content alignment', 'igxhealth-core'), 'content_alignment', 'left', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addAlignmentParam(__('Content alignment', 'eventsbyrsquare-core'), 'content_alignment', 'left', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addSeparator(__('Font Sizes', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Font Sizes', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addFontSizer(__('Heading Size', 'igxhealth-core'), 'heading_size', '24px|33.6px|600', [
-                        'group'         => __('Typography', 'igxhealth-core'),
-                        'description'   => __('Select the font size, line height and font weight for this heading', 'igxhealth-core'),
+                    $this->addFontSizer(__('Heading Size', 'eventsbyrsquare-core'), 'heading_size', '24px|33.6px|600', [
+                        'group'         => __('Typography', 'eventsbyrsquare-core'),
+                        'description'   => __('Select the font size, line height and font weight for this heading', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addFontSizer(__('Content Size', 'igxhealth-core'), 'content_size', '16px|24px|400', [
-                        'group'         => __('Typography', 'igxhealth-core'),
-                        'description'   => __('Select the font size, line height and font weight for this content', 'igxhealth-core'),
+                    $this->addFontSizer(__('Content Size', 'eventsbyrsquare-core'), 'content_size', '16px|24px|400', [
+                        'group'         => __('Typography', 'eventsbyrsquare-core'),
+                        'description'   => __('Select the font size, line height and font weight for this content', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSeparator(__('Color', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Color', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addColorParam(__('Heading color', 'igxhealth-core'), 'heading_color', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Heading color', 'eventsbyrsquare-core'), 'heading_color', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Content color', 'igxhealth-core'), 'content_color', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Content color', 'eventsbyrsquare-core'), 'content_color', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addSeparator(__('Gap Size', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Gap Size', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Icon bottom gap', 'igxhealth-core'), 'icon_bottom_gap', 24, 0, 500, 'px', [
-                        'group'         => __('Typography', 'igxhealth-core'),
-                        'description'   => __('Select the gap size to be used as the margin bottom for the icon', 'igxhealth-core'),
+                    $this->addNumberParam(__('Icon bottom gap', 'eventsbyrsquare-core'), 'icon_bottom_gap', 24, 0, 500, 'px', [
+                        'group'         => __('Typography', 'eventsbyrsquare-core'),
+                        'description'   => __('Select the gap size to be used as the margin bottom for the icon', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Heading bottom gap', 'igxhealth-core'), 'heading_bottom_gap', 24, 0, 500, 'px', [
-                        'group'         => __('Typography', 'igxhealth-core'),
-                        'description'   => __('Select the gap size to be used as the margin bottom for the icon', 'igxhealth-core'),
+                    $this->addNumberParam(__('Heading bottom gap', 'eventsbyrsquare-core'), 'heading_bottom_gap', 24, 0, 500, 'px', [
+                        'group'         => __('Typography', 'eventsbyrsquare-core'),
+                        'description'   => __('Select the gap size to be used as the margin bottom for the icon', 'eventsbyrsquare-core'),
                     ]);
 
                     // Styling Group Settings

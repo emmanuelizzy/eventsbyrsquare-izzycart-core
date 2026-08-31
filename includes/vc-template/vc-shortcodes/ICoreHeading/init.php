@@ -11,7 +11,7 @@ if( ! class_exists('ICoreHeading') ) {
         {
             return [
                 'source'        => 'custom',
-                'text'          => __('This is custom heading element', 'igxhealth-core'),
+                'text'          => __('This is custom heading element', 'eventsbyrsquare-core'),
                 'link'          => '',
                 'text_align'    => 'left',
                 'element_tag'   => 'h1',
@@ -80,16 +80,16 @@ if( ! class_exists('ICoreHeading') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'iCore Heading', 'igxhealth-core' ),
+                'name'                      => __( 'iCore Heading', 'eventsbyrsquare-core' ),
                 'description'               => 'Add icore heading element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Source', 'igxhealth-core'), 'source', [
-                        __('Custom Text', 'igxhealth-core')          => 'custom',
-                        __('Page or Post Title', 'igxhealth-core')   => 'page_title',
+                    $this->addDropdownParam(__('Source', 'eventsbyrsquare-core'), 'source', [
+                        __('Custom Text', 'eventsbyrsquare-core')          => 'custom',
+                        __('Page or Post Title', 'eventsbyrsquare-core')   => 'page_title',
                     ], 'custom');
 
-                    $this->addTextareaParam(__('Text', 'igxhealth-core'), 'text', __('This is custom heading element', 'igxhealth-core'), [
+                    $this->addTextareaParam(__('Text', 'eventsbyrsquare-core'), 'text', __('This is custom heading element', 'eventsbyrsquare-core'), [
                         'admin_label' => true,
                         'dependency' => [
                             'element' => 'source',
@@ -97,118 +97,118 @@ if( ! class_exists('ICoreHeading') ) {
                         ]
                     ]);
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', [
-                        'description' => __('Add a link to the heading', 'igxhealth-core'),
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', [
+                        'description' => __('Add a link to the heading', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addTextAlignmentParam(__('Text align', 'igxhealth-core'), 'text_align', 'left', [
+                    $this->addTextAlignmentParam(__('Text align', 'eventsbyrsquare-core'), 'text_align', 'left', [
                         'admin_label' => true,
                     ]);
 
-                    $this->addDropdownParam(__('Element tag', 'igxhealth-core'), 'element_tag', [
-                        __('H1', 'igxhealth-core')           => 'h1',
-                        __('H2', 'igxhealth-core')           => 'h2',
-                        __('H3', 'igxhealth-core')           => 'h3',
-                        __('H4', 'igxhealth-core')           => 'h4',
-                        __('H5', 'igxhealth-core')           => 'h5',
-                        __('H6', 'igxhealth-core')           => 'h6',
-                        __('Paragraph', 'igxhealth-core')    => 'p',
-                        __('DIV', 'igxhealth-core')          => 'div',
+                    $this->addDropdownParam(__('Element tag', 'eventsbyrsquare-core'), 'element_tag', [
+                        __('H1', 'eventsbyrsquare-core')           => 'h1',
+                        __('H2', 'eventsbyrsquare-core')           => 'h2',
+                        __('H3', 'eventsbyrsquare-core')           => 'h3',
+                        __('H4', 'eventsbyrsquare-core')           => 'h4',
+                        __('H5', 'eventsbyrsquare-core')           => 'h5',
+                        __('H6', 'eventsbyrsquare-core')           => 'h6',
+                        __('Paragraph', 'eventsbyrsquare-core')    => 'p',
+                        __('DIV', 'eventsbyrsquare-core')          => 'div',
                     ], 'h1');
 
 
                     // Typography Group Settings
-                    $this->addTextParam(__('Font Size', 'igxhealth-core'), 'font_size', 'clamp(50px,5.5vmax,80px)', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Font Size', 'eventsbyrsquare-core'), 'font_size', 'clamp(50px,5.5vmax,80px)', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Line Height', 'igxhealth-core'), 'line_height', '1.3', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Line Height', 'eventsbyrsquare-core'), 'line_height', '1.3', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     $this->addFontWeightParam(__('Font weight'), 'font_weight', 700, [
-                        'group' => __('Typography', 'igxhealth-core')
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
 
-                    $this->addSeparator(__('Tablet (Landscape) - max width 1024px', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Tablet (Landscape) - max width 1024px', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
 
-                    $this->addTextParam(__('Font Size', 'igxhealth-core'), 'font_size_tl', 'clamp(50px,5.5vmax,80px)', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Font Size', 'eventsbyrsquare-core'), 'font_size_tl', 'clamp(50px,5.5vmax,80px)', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Line Height', 'igxhealth-core'), 'line_height_tl', '1.3', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Line Height', 'eventsbyrsquare-core'), 'line_height_tl', '1.3', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color_tl', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color_tl', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     $this->addFontWeightParam(__('Font weight'), 'font_weight_tl', 700, [
-                        'group' => __('Typography', 'igxhealth-core')
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
 
-                    $this->addSeparator(__('Tablet (Portrait) - max width 800px', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Tablet (Portrait) - max width 800px', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
 
-                    $this->addTextParam(__('Font Size', 'igxhealth-core'), 'font_size_tp', 'clamp(50px,5.5vmax,80px)', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Font Size', 'eventsbyrsquare-core'), 'font_size_tp', 'clamp(50px,5.5vmax,80px)', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Line Height', 'igxhealth-core'), 'line_height_tp', '1.3', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Line Height', 'eventsbyrsquare-core'), 'line_height_tp', '1.3', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color_tp', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color_tp', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     $this->addFontWeightParam(__('Font weight'), 'font_weight_tp', 700, [
-                        'group' => __('Typography', 'igxhealth-core')
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
 
-                    $this->addSeparator(__('Mobile (Landscape) - max width 767px', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Mobile (Landscape) - max width 767px', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addTextParam(__('Font Size', 'igxhealth-core'), 'font_size_ml', 'clamp(50px,5.5vmax,80px)', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Font Size', 'eventsbyrsquare-core'), 'font_size_ml', 'clamp(50px,5.5vmax,80px)', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Line Height', 'igxhealth-core'), 'line_height_ml', '1.3', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Line Height', 'eventsbyrsquare-core'), 'line_height_ml', '1.3', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color_ml', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color_ml', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     $this->addFontWeightParam(__('Font weight'), 'font_weight_ml', 700, [
-                        'group' => __('Typography', 'igxhealth-core')
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addSeparator(__('Mobile (Portrait) - max width 599px', 'igxhealth-core'), '', __('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Mobile (Portrait) - max width 599px', 'eventsbyrsquare-core'), '', __('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addTextParam(__('Font Size', 'igxhealth-core'), 'font_size_mp', 'clamp(50px,5.5vmax,80px)', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Font Size', 'eventsbyrsquare-core'), 'font_size_mp', 'clamp(50px,5.5vmax,80px)', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Line Height', 'igxhealth-core'), 'line_height_mp', '1.3', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addTextParam(__('Line Height', 'eventsbyrsquare-core'), 'line_height_mp', '1.3', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color_mp', '#000000', [
-                        'group' => __('Typography', 'igxhealth-core')
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color_mp', '#000000', [
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     $this->addFontWeightParam(__('Font weight'), 'font_weight_mp', 700, [
-                        'group' => __('Typography', 'igxhealth-core')
+                        'group' => __('Typography', 'eventsbyrsquare-core')
                     ]);
 
                     // Styling Group Settings

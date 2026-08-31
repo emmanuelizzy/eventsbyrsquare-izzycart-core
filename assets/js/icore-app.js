@@ -5,6 +5,335 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var ICoreMarqueeScroller = /*#__PURE__*/function () {
+  function ICoreMarqueeScroller(elementId) {
+    var _this = this;
+    _classCallCheck(this, ICoreMarqueeScroller);
+    _defineProperty(this, "elementId", null);
+    _defineProperty(this, "marqueeContainer", null);
+    _defineProperty(this, "addAnimation", function () {
+      _this.marqueeContainer.setAttribute('data-animated', true);
+      var scrollerInner = _this.marqueeContainer.querySelector('.izzycart-marquee-scroller__inner');
+      var scrollerInnerChildren = Array.from(scrollerInner.children);
+      scrollerInnerChildren.forEach(function (item) {
+        var dupItem = item.cloneNode(true);
+        dupItem.setAttribute('aria-hidden', true);
+        scrollerInner.appendChild(dupItem);
+      });
+    });
+    // Not used currently but can be useful for future features
+    _defineProperty(this, "addHoverEvents", function () {
+      _this.marqueeContainer.addEventListener('mouseenter', _this.pauseAnimation);
+      _this.marqueeContainer.addEventListener('mouseleave', _this.resumeAnimation);
+    });
+    this.elementId = elementId;
+    this.marqueeInstance = null;
+    this.init();
+  }
+  return _createClass(ICoreMarqueeScroller, [{
+    key: "init",
+    value: function init() {
+      this.marqueeContainer = document.getElementById(this.elementId);
+      if (!this.marqueeContainer) {
+        return new Error('No marquee container element found');
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (this.marqueeContainer.classList.contains('izzycart-marquee-scroller--fadeEdges')) {
+          this.marqueeContainer.classList.remove('izzycart-marquee-scroller--fadeEdges');
+        }
+        return;
+      }
+      this.addAnimation();
+    }
+  }]);
+}();
+var _default = exports.default = ICoreMarqueeScroller;
+
+},{}],2:[function(require,module,exports){
+"use strict";
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classPrivateMethodInitSpec(e, a) { _checkPrivateRedeclaration(e, a), a.add(e); }
+function _checkPrivateRedeclaration(e, t) { if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _assertClassBrand(e, t, n) { if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n; throw new TypeError("Private element is not present on this object"); }
+var _ICoreMiniSearchWidget_brand = /*#__PURE__*/new WeakSet();
+var ICoreMiniSearchWidget = /*#__PURE__*/function () {
+  function ICoreMiniSearchWidget(element) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    _classCallCheck(this, ICoreMiniSearchWidget);
+    _classPrivateMethodInitSpec(this, _ICoreMiniSearchWidget_brand);
+    _defineProperty(this, "options", {});
+    _defineProperty(this, "triggerButton", null);
+    _defineProperty(this, "templateElement", null);
+    _defineProperty(this, "eventHandler", {});
+    _defineProperty(this, "closeButton", null);
+    this.triggerButton = element;
+    this.options = options;
+    this.templateElement = document.getElementById(this.triggerButton.dataset.temp);
+    this.closeButton = this.templateElement.querySelector('.icore-mini-widget-search-close');
+    this.eventHandler = {
+      escapeKey: this.onEscapeKey.bind(this),
+      closeButtonClick: this.onCloseButtonClick.bind(this)
+    };
+    _assertClassBrand(_ICoreMiniSearchWidget_brand, this, _initEvents).call(this);
+  }
+  return _createClass(ICoreMiniSearchWidget, [{
+    key: "onCloseButtonClick",
+    value: function onCloseButtonClick(evt) {
+      evt.preventDefault();
+      this.close();
+    }
+  }, {
+    key: "onEscapeKey",
+    value: function onEscapeKey(evt) {
+      if (evt.key === 'Escape') {
+        this.close();
+      }
+    }
+  }, {
+    key: "open",
+    value: function open() {
+      window.$iCore.actions.destroyLenis();
+      this.templateElement.classList.add('is--active');
+      document.body.classList.add('icore-mini-search-opened');
+    }
+  }, {
+    key: "close",
+    value: function close() {
+      this.templateElement.classList.remove('is--active');
+      document.body.classList.remove('icore-mini-search-opened');
+      window.$iCore.actions.initializeLenis();
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      document.removeEventListener('keydown', this.eventHandler.escapeKey);
+      this.closeButton.removeEventListener('click', this.eventHandler.closeButtonClick);
+    }
+  }]);
+}();
+function _initEvents() {
+  this.closeButton.addEventListener('click', this.eventHandler.closeButtonClick);
+  document.addEventListener('keydown', this.eventHandler.escapeKey);
+}
+var _default = exports.default = ICoreMiniSearchWidget;
+
+},{}],3:[function(require,module,exports){
+"use strict";
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classPrivateMethodInitSpec(e, a) { _checkPrivateRedeclaration(e, a), a.add(e); }
+function _checkPrivateRedeclaration(e, t) { if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _assertClassBrand(e, t, n) { if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n; throw new TypeError("Private element is not present on this object"); }
+var _ThankYouModal_brand = /*#__PURE__*/new WeakSet();
+var ThankYouModal = exports.default = /*#__PURE__*/function () {
+  function ThankYouModal(element) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    _classCallCheck(this, ThankYouModal);
+    _classPrivateMethodInitSpec(this, _ThankYouModal_brand);
+    _defineProperty(this, "options", {
+      closeOnBackdrop: false,
+      closeOnEscape: false
+    });
+    this.element = element;
+    this.options = _objectSpread(_objectSpread({}, this.options), options);
+    this.closeButton = this.element.querySelector('.icore-eventsbyrsquare-thankyou-popup-modal__close-btn');
+    this.backdrop = this.element.querySelector('.icore-eventsbyrsquare-thankyou-popup-modal__backdrop');
+    this.modal = this.element.querySelector('.icore-eventsbyrsquare-thankyou-popup-modal');
+    _assertClassBrand(_ThankYouModal_brand, this, _setupEventListeners).call(this);
+  }
+  return _createClass(ThankYouModal, [{
+    key: "show",
+    value: function show() {
+      if (this.modal && this.backdrop) {
+        this.modal.classList.add('icore-eventsbyrsquare-thankyou-popup--active');
+        this.backdrop.classList.add('backdrop--isActive');
+        document.body.classList.add('icore-eventsbyrsquare-thankyou-popup--is-active');
+        if (window.$iCore.lenis) {
+          window.$iCore.actions.destroyLenis();
+        }
+      }
+    }
+  }, {
+    key: "hide",
+    value: function hide() {
+      if (this.modal && this.backdrop) {
+        this.modal.classList.remove('icore-eventsbyrsquare-thankyou-popup--active');
+        this.backdrop.classList.remove('backdrop--isActive');
+        document.body.classList.remove('icore-eventsbyrsquare-thankyou-popup--is-active');
+        if (!window.$iCore.lenis) {
+          window.$iCore.actions.initializeLenis();
+        }
+      }
+    }
+  }]);
+}();
+function _setupEventListeners() {
+  var _this = this;
+  if (this.closeButton) {
+    this.closeButton.addEventListener('click', this.hide.bind(this));
+  }
+  if (this.backdrop && this.options.closeOnBackdrop) {
+    this.backdrop.addEventListener('click', this.hide.bind(this));
+  }
+  if (this.options.closeOnEscape) {
+    document.addEventListener('keydown', function (evt) {
+      if (evt.key === 'Escape') {
+        _this.hide();
+      }
+    });
+  }
+  var triggers = document.querySelectorAll('.icore-eventsbyrsquare-thankyou-modal-trigger');
+  if (triggers.length) {
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function (evt) {
+        evt.preventDefault();
+        _this.show();
+      });
+    });
+  }
+}
+
+},{}],4:[function(require,module,exports){
+"use strict";
+
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _ThankYouModal = _interopRequireDefault(require("./ThankYouModal"));
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _classPrivateMethodInitSpec(e, a) { _checkPrivateRedeclaration(e, a), a.add(e); }
+function _checkPrivateRedeclaration(e, t) { if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _assertClassBrand(e, t, n) { if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n; throw new TypeError("Private element is not present on this object"); }
+var _VendorPartnershipModal_brand = /*#__PURE__*/new WeakSet();
+var VendorPartnershipModal = /*#__PURE__*/function () {
+  function VendorPartnershipModal() {
+    _classCallCheck(this, VendorPartnershipModal);
+    _classPrivateMethodInitSpec(this, _VendorPartnershipModal_brand);
+    _defineProperty(this, "wrap", null);
+    _defineProperty(this, "modal", null);
+    _defineProperty(this, "closeButton", null);
+    _defineProperty(this, "backdrop", null);
+    _defineProperty(this, "contactFormId", null);
+    _defineProperty(this, "thankYouModal", null);
+    this.init();
+  }
+  return _createClass(VendorPartnershipModal, [{
+    key: "init",
+    value: function init() {
+      _assertClassBrand(_VendorPartnershipModal_brand, this, _fetchElements).call(this);
+    }
+  }, {
+    key: "show",
+    value: function show() {
+      if (this.modal && this.backdrop) {
+        this.modal.classList.add('icore-eventsbyrsquare-popup--active');
+        this.backdrop.classList.add('backdrop--isActive');
+        document.body.classList.add('icore-eventsbyrsquare-popup--is-active');
+        if (window.$iCore.lenis) {
+          window.$iCore.actions.destroyLenis();
+        }
+      }
+    }
+  }, {
+    key: "hide",
+    value: function hide() {
+      if (this.modal && this.backdrop) {
+        this.modal.classList.remove('icore-eventsbyrsquare-popup--active');
+        this.backdrop.classList.remove('backdrop--isActive');
+        document.body.classList.remove('icore-eventsbyrsquare-popup--is-active');
+        if (!window.$iCore.lenis) {
+          window.$iCore.actions.initializeLenis();
+        }
+      }
+    }
+  }]);
+}();
+function _fetchElements() {
+  this.wrap = document.getElementById('icore-eventsbyrsquare-modal-wrap');
+  if (this.wrap) {
+    this.modal = this.wrap.querySelector('.icore-eventsbyrsquare-popup-modal');
+    this.closeButton = this.wrap.querySelector('.icore-eventsbyrsquare-popup-modal__close-btn');
+    this.backdrop = this.wrap.querySelector('.icore-eventsbyrsquare-popup-modal__backdrop');
+    if (this.modal) {
+      var wpcf7FormEl = this.modal.querySelector('.wpcf7');
+      if (wpcf7FormEl) {
+        this.contactFormId = parseInt(wpcf7FormEl.getAttribute('data-wpcf7-id'), 10);
+      }
+    }
+    this.thankYouModal = new _ThankYouModal.default(document.getElementById('icore-eventsbyrsquare-vendor-ty-modal-wrap'));
+    _assertClassBrand(_VendorPartnershipModal_brand, this, _setupEventListeners).call(this);
+  }
+}
+function _setupEventListeners() {
+  var _this = this;
+  if (this.closeButton) {
+    this.closeButton.addEventListener('click', this.hide.bind(this));
+  }
+  var triggers = document.querySelectorAll('.icore-eventsbyrsquare-vendor-partnership-form-trigger');
+  if (triggers.length) {
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function (evt) {
+        evt.preventDefault();
+        _this.show();
+      });
+    });
+  }
+  document.addEventListener('wpcf7mailsent', function (event) {
+    if (event.detail.contactFormId == _this.contactFormId) {
+      _this.hide();
+      if (_this.thankYouModal) {
+        _this.thankYouModal.show();
+      }
+    }
+  }, false);
+}
+var _default = exports.default = VendorPartnershipModal;
+
+},{"./ThankYouModal":3}],5:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
 var DOMManipulator = function () {
   function DOMManipulator() {
     /**
@@ -304,7 +633,7 @@ var DOMManipulator = function () {
 }();
 var _default = exports.default = DOMManipulator;
 
-},{}],2:[function(require,module,exports){
+},{}],6:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -424,7 +753,7 @@ var ICoreAPI = {
 };
 var _default = exports.default = ICoreAPI;
 
-},{"./DOMManipulator":1,"./helpers":4}],3:[function(require,module,exports){
+},{"./DOMManipulator":5,"./helpers":8}],7:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -575,7 +904,7 @@ function LreSideDrawer(elementTemplate) {
   __constructor();
 }
 
-},{"./helpers":4}],4:[function(require,module,exports){
+},{"./helpers":8}],8:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -641,12 +970,115 @@ function isTablet() {
   }
 }
 
-},{}],5:[function(require,module,exports){
+},{}],9:[function(require,module,exports){
 "use strict";
 
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
+function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
+function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
+function _wrapNativeSuper(t) { var r = "function" == typeof Map ? new Map() : void 0; return _wrapNativeSuper = function _wrapNativeSuper(t) { if (null === t || !_isNativeFunction(t)) return t; if ("function" != typeof t) throw new TypeError("Super expression must either be null or a function"); if (void 0 !== r) { if (r.has(t)) return r.get(t); r.set(t, Wrapper); } function Wrapper() { return _construct(t, arguments, _getPrototypeOf(this).constructor); } return Wrapper.prototype = Object.create(t.prototype, { constructor: { value: Wrapper, enumerable: !1, writable: !0, configurable: !0 } }), _setPrototypeOf(Wrapper, t); }, _wrapNativeSuper(t); }
+function _construct(t, e, r) { if (_isNativeReflectConstruct()) return Reflect.construct.apply(null, arguments); var o = [null]; o.push.apply(o, e); var p = new (t.bind.apply(t, o))(); return r && _setPrototypeOf(p, r.prototype), p; }
+function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+function _isNativeFunction(t) { try { return -1 !== Function.toString.call(t).indexOf("[native code]"); } catch (n) { return "function" == typeof t; } }
+function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
+function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
+function _classPrivateMethodInitSpec(e, a) { _checkPrivateRedeclaration(e, a), a.add(e); }
+function _checkPrivateRedeclaration(e, t) { if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object"); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _assertClassBrand(e, t, n) { if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n; throw new TypeError("Private element is not present on this object"); }
+var _IcoreCF7ConditionalLogic_brand = /*#__PURE__*/new WeakSet();
+var IcoreCF7ConditionalLogic = exports.default = /*#__PURE__*/function (_HTMLElement) {
+  function IcoreCF7ConditionalLogic() {
+    var _this;
+    _classCallCheck(this, IcoreCF7ConditionalLogic);
+    _this = _callSuper(this, IcoreCF7ConditionalLogic);
+    _classPrivateMethodInitSpec(_this, _IcoreCF7ConditionalLogic_brand);
+    _defineProperty(_this, "conditions", {
+      showInput: null,
+      inputName: null,
+      inputValue: null
+    });
+    _defineProperty(_this, "form", null);
+    _defineProperty(_this, "inputElements", []);
+    _this.conditions.showInput = _this.getAttribute('show');
+    var conditions = _this.conditions.showInput.split(':');
+    if (conditions.length !== 2) {
+      console.info('The "show" attribute on <icore-cf7-conditional-logic> must be in the format "inputName:inputValue".');
+      return _possibleConstructorReturn(_this);
+    }
+    _this.conditions.inputName = conditions[0];
+    _this.conditions.inputValue = conditions[1];
+    _this.form = _this.closest('form.wpcf7-form');
+    _this.inputElements = _this.form.querySelectorAll("[name=\"".concat(_this.conditions.inputName, "\"]"));
+    _this.removeAttribute('show');
+    _this.classList.add('icore-conditional-logic-init', 'icore-cl-rdy');
+    return _this;
+  }
+  _inherits(IcoreCF7ConditionalLogic, _HTMLElement);
+  return _createClass(IcoreCF7ConditionalLogic, [{
+    key: "connectedCallback",
+    value: function connectedCallback() {
+      var _this2 = this;
+      if (!this.inputElements.length) {
+        console.info("Input element with name \"".concat(this.conditions.inputName, "\" not found for <icore-cf7-conditional-logic>."));
+        return;
+      }
+      this.inputElements.forEach(function (inputEl) {
+        // Initial check
+        _assertClassBrand(_IcoreCF7ConditionalLogic_brand, _this2, _evaluateCondition).call(_this2, inputEl);
+
+        // Listen for changes
+        inputEl.addEventListener('change', _assertClassBrand(_IcoreCF7ConditionalLogic_brand, _this2, _evaluateCondition).bind(_this2, inputEl));
+      });
+    }
+  }, {
+    key: "disconnectedCallback",
+    value: function disconnectedCallback() {
+      var _this3 = this;
+      if (this.inputElements.length) {
+        this.inputElements.forEach(function (inputEl) {
+          inputEl.removeEventListener('change', _assertClassBrand(_IcoreCF7ConditionalLogic_brand, _this3, _evaluateCondition).bind(_this3, inputEl));
+        });
+      }
+    }
+  }]);
+}(/*#__PURE__*/_wrapNativeSuper(HTMLElement));
+function _evaluateCondition(inputEl, evt) {
+  var inputValue = inputEl.value;
+  if (inputEl.type.toLowerCase() === 'checkbox' || inputEl.type.toLowerCase() === 'radio') {
+    inputValue = inputEl.checked ? inputEl.value : '';
+  }
+  if (inputValue === this.conditions.inputValue) {
+    this.classList.add('icore-conditional-logic-show');
+    this.style.display = '';
+  } else {
+    this.classList.remove('icore-conditional-logic-show');
+    this.style.display = 'none';
+  }
+}
+
+},{}],10:[function(require,module,exports){
+"use strict";
+
+var _ICoreMarquee = _interopRequireDefault(require("./Classes/ICoreMarquee"));
+var _ICoreMiniSearchWidget = _interopRequireDefault(require("./Classes/ICoreMiniSearchWidget"));
+var _ThankYouModal = _interopRequireDefault(require("./Classes/ThankYouModal"));
+var _VendorPartnershipModal = _interopRequireDefault(require("./Classes/VendorPartnershipModal"));
 var _helpers = require("./Utils/helpers");
 var _ICoreAPI = _interopRequireDefault(require("./Utils/ICoreAPI"));
 var _LreSideDrawer = require("./Utils/LreSideDrawer");
+var _IcoreCF7ConditionalLogic = _interopRequireDefault(require("./WebComponents/IcoreCF7ConditionalLogic"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -813,37 +1245,14 @@ function removeTitleFromImage() {
     });
   }
 }
-function AboutCompanyDrawer(element, overlayElement) {
-  var _this = this;
-  var self = this;
-  this.modal = element;
-  this.backdrop = overlayElement;
-  this.body = null;
-  this.initControl = function () {
-    _this.body = document.body;
-  };
-  this.show = function () {
-    _this.backdrop.classList.add('ishow');
-    _this.modal.classList.add('ishow');
-    _this.body.classList.add('about-company-drawer--is-active');
-    $iCore.actions.destroyLenis();
-  };
-  this.hide = function () {
-    _this.backdrop.classList.remove('ishow');
-    _this.modal.classList.remove('ishow');
-    _this.body.classList.remove('about-company-drawer--is-active');
-    $iCore.actions.initializeLenis();
-  };
-  function __constructor() {
-    self.initControl();
-  }
-  __constructor();
-}
 window.$iCore = window.$iCore || {};
 window.$iCore.helper = _ICoreAPI.default;
 window.$iCore.plugins = {};
 window.$iCore.animatedSection = {};
 window.$iCore.actions = {
+  initMarquee: function initMarquee(scrollerId) {
+    var marquee = new _ICoreMarquee.default(scrollerId);
+  },
   initializeLenis: function initializeLenis() {
     window.$iCore.lenis = new Lenis();
     window.$iCore.lenis.on('scroll', function (evt) {
@@ -856,42 +1265,33 @@ window.$iCore.actions = {
     requestAnimationFrame(raf);
   },
   destroyLenis: function destroyLenis() {
-    window.$iCore.lenis.destroy();
+    if (window.$iCore.lenis) {
+      window.$iCore.lenis.destroy();
+    }
     window.$iCore.lenis = null;
   },
-  closeAboutCompanyDrawer: function closeAboutCompanyDrawer(element, evt) {
-    evt.preventDefault();
-    $iCore.plugins.aboutCompanyDrawer.hide();
+  openSearchWidget: function openSearchWidget(element, evt) {
+    if (window.$iCore.plugins.hasOwnProperty('icore_search_mini_widget')) {
+      window.$iCore.plugins.icore_search_mini_widget.open();
+      return;
+    }
+    window.$iCore.plugins.icore_search_mini_widget = new _ICoreMiniSearchWidget.default(element, {});
+    window.$iCore.plugins.icore_search_mini_widget.open();
   },
-  onTeamcardClicked: function onTeamcardClicked(element, evt) {
-    var _fullNameExp$;
+  onAddCalendlyPopupElement: function onAddCalendlyPopupElement(element) {
+    window.$iCore.actions.destroyLenis();
+    document.body.classList.add('calendly-popup--isActive');
+  },
+  onRemoveCalendlyPopupElement: function onRemoveCalendlyPopupElement(element) {
+    initLenis();
+    document.body.classList.remove('calendly-popup--isActive');
+  },
+  vendorApply: function vendorApply(element, evt) {
     evt.preventDefault();
-    var templateFragment = element.querySelector('template[id^="icore-team-card-el-"]');
-    if (!templateFragment) {
+    if (window.$iCore.plugins.hasOwnProperty('vendorApplyModel') && window.$iCore.plugins.vendorApplyModel) {
+      window.$iCore.plugins.vendorApplyModel.show();
       return;
     }
-    var templateContent = templateFragment.content.cloneNode(true);
-    var teamDesc = (0, _helpers.fragmentToString)(templateContent);
-    var teamDescToHtml = (0, _helpers.strToHtml)(teamDesc);
-    teamDescToHtml.removeAttribute('xmlns');
-    var teamFullname = element.querySelector('.icore-team-card__info-header > .icore-team-card__name');
-    if (!teamFullname) {
-      return;
-    }
-    teamFullname = teamFullname.textContent;
-    var fullNameExp = teamFullname.split(' ');
-    var teamPosition = element.querySelector('.icore-team-card__info-header > .icore-team-card__position');
-    if (!teamPosition) {
-      return;
-    }
-    teamPosition = teamPosition.textContent;
-    var teamName = "".concat(fullNameExp[0], " <strong>").concat((_fullNameExp$ = fullNameExp[1]) !== null && _fullNameExp$ !== void 0 ? _fullNameExp$ : '', "</strong><br/><span class=\"hoh-team-details__position\">").concat(teamPosition, "</span>");
-    var featuredImage = element.querySelector('.icore-team-card__image-inner img');
-    var featuredImageUrl = '';
-    if (featuredImage) {
-      featuredImageUrl = featuredImage.getAttribute('src');
-    }
-    $iCore.plugins.teamSideDrawer.findAndReplace("{%TEAM_TITLE%}", teamName).findAndReplace("{%TEAM_CONTENT%}", teamDescToHtml.outerHTML).findAndReplace("{%TEAM_FEATURED_IMAGE%}", featuredImageUrl).show();
   }
 };
 function initLenis() {
@@ -920,21 +1320,17 @@ function initICOREWPCF7Events() {
     _ICoreAPI.default.toast.show(event.detail.apiResponse.message, "success", "Success", "topCenter", 3000, {
       onClosed: function onClosed() {}
     });
+    var formType = event.target.querySelector('.izzycart-lw-form');
+    if (formType && formType.classList.contains('icore-eventsbyrsquare-contact-form')) {
+      if ($iCore.plugins.hasOwnProperty('clientThankYouModal')) {
+        $iCore.plugins.clientThankYouModal.show();
+      }
+    }
   }, false);
   document.addEventListener('wpcf7mailfailed', function (event) {
     event.preventDefault();
     _ICoreAPI.default.toast.show(event.detail.apiResponse.message, "error", "Error");
   }, false);
-}
-function headerOffset() {
-  var additionalOffset = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
-  var unit = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'px';
-  var header = document.querySelector('.masthead.inline-header');
-  if (header) {
-    var offserHeight = header.offsetHeight;
-    return "".concat(offserHeight + additionalOffset).concat(unit);
-  }
-  return "".concat(additionalOffset).concat(unit);
 }
 var BaseAnimator = /*#__PURE__*/function () {
   function BaseAnimator() {
@@ -960,27 +1356,27 @@ var BaseAnimator = /*#__PURE__*/function () {
 }();
 var ServicesXScrollAnimator = /*#__PURE__*/function (_BaseAnimator2) {
   function ServicesXScrollAnimator(container) {
-    var _this2;
+    var _this;
     _classCallCheck(this, ServicesXScrollAnimator);
-    _this2 = _callSuper(this, ServicesXScrollAnimator);
-    _defineProperty(_this2, "container", null);
-    _defineProperty(_this2, "elementContainer", null);
-    _this2.container = container;
-    if (!_this2.container) {
+    _this = _callSuper(this, ServicesXScrollAnimator);
+    _defineProperty(_this, "container", null);
+    _defineProperty(_this, "elementContainer", null);
+    _this.container = container;
+    if (!_this.container) {
       throw new Error("[ServicesXScrollAnimator]: Container element not found");
     }
-    _this2.elementContainer = _this2.container.querySelector('.flex-box-wrapper');
-    if (!_this2.elementContainer) {
+    _this.elementContainer = _this.container.querySelector('.flex-box-wrapper');
+    if (!_this.elementContainer) {
       throw new Error("[ServicesXScrollAnimator]: Element container element not found");
     }
-    _this2.beginSequence();
-    return _this2;
+    _this.beginSequence();
+    return _this;
   }
   _inherits(ServicesXScrollAnimator, _BaseAnimator2);
   return _createClass(ServicesXScrollAnimator, [{
     key: "initialize",
     value: function initialize() {
-      var _this3 = this;
+      var _this2 = this;
       var additionalOffset = 0;
       if (iCoreAppJs.is_mobile) {
         if ((0, _helpers.isMobile)()) {
@@ -991,14 +1387,14 @@ var ServicesXScrollAnimator = /*#__PURE__*/function (_BaseAnimator2) {
       }
       this.animator.to(this.elementContainer, {
         x: function x() {
-          return -(_this3.elementContainer.scrollWidth - _this3.container.offsetWidth);
+          return -(_this2.elementContainer.scrollWidth - _this2.container.offsetWidth);
         },
         ease: 'none',
         scrollTrigger: {
           trigger: this.container,
           start: "top ".concat(this.startOffset + additionalOffset),
           end: function end() {
-            return "+=".concat(_this3.elementContainer.scrollWidth - _this3.container.offsetWidth);
+            return "+=".concat(_this2.elementContainer.scrollWidth - _this2.container.offsetWidth);
           },
           scrub: true,
           pin: true
@@ -1011,33 +1407,13 @@ var ServicesXScrollAnimator = /*#__PURE__*/function (_BaseAnimator2) {
 var animatorClasses = {
   'ServicesXScrollAnimator': ServicesXScrollAnimator
 };
-function processAllTeamMemberCardClickAction() {
-  var teamMemberCards = document.querySelectorAll('.icore-team-card-container.has-anchorable-action');
-  var _loop = function _loop() {
-    var teamMemberCard = teamMemberCards[i];
-    teamMemberCard.addEventListener('click', function (evt) {
-      evt.preventDefault();
-      window.$iCore.actions.onTeamcardClicked(teamMemberCard, evt);
-    });
-  };
-  for (var i = 0; i < teamMemberCards.length; i++) {
-    _loop();
-  }
-}
 document.addEventListener('DOMContentLoaded', function () {
   initICOREWPCF7Events();
   initLenis();
   initGSAP();
   removeTitleFromImage();
-
-  // TEAM SETUP
-  _ICoreAPI.default.getTemplateAndRemove('template#x-hoh-team-details-template', 'teamDetailsTemplate');
-  $iCore.plugins.teamSideDrawer = new _LreSideDrawer.LreSideDrawer(_ICoreAPI.default.getTemplateFromHandle('teamDetailsTemplate').content);
-  $iCore.plugins.teamSideDrawer.closeOnClick(true);
-  processAllTeamMemberCardClickAction();
-
-  // ABOUT COMPANY SETUP
-  $iCore.plugins.aboutCompanyDrawer = new AboutCompanyDrawer(document.getElementById('icore-about-company-drawer'), document.getElementById('icore-about-company-drawer-overlay'));
+  window.$iCore.plugins.vendorApplyModel = new _VendorPartnershipModal.default();
+  window.$iCore.plugins.clientThankYouModal = new _ThankYouModal.default(document.getElementById('icore-eventsbyrsquare-client-ty-modal-wrap'));
 
   // ANIMATIONS
   var iCoreGSAPContainers = document.querySelectorAll(".icore_gsap_container");
@@ -1053,18 +1429,31 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
-});
-window.onload = function () {
-  var aboutCompanyDrawerTrigger = document.querySelectorAll('a.microwidget-btn[href="#sidebar-about"]');
-  if (aboutCompanyDrawerTrigger.length > 0) {
-    _toConsumableArray(aboutCompanyDrawerTrigger).forEach(function (trigger) {
-      trigger.addEventListener('click', function (evt) {
-        evt.preventDefault();
-        $iCore.plugins.aboutCompanyDrawer.show();
+  var calendlyElementObserver = new MutationObserver(function (mutationsList) {
+    mutationsList.forEach(function (mutation) {
+      // Check if nodes are added
+      mutation.addedNodes.forEach(function (node) {
+        if (node.nodeType === 1 && node.classList.contains('calendly-overlay')) {
+          window.$iCore.actions.onAddCalendlyPopupElement(node);
+        }
+      });
+
+      // Check if nodes are removed
+      mutation.removedNodes.forEach(function (node) {
+        if (node.nodeType === 1 && node.classList.contains('calendly-overlay')) {
+          window.$iCore.actions.onRemoveCalendlyPopupElement(node);
+        }
       });
     });
+  });
+  calendlyElementObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+  if (!customElements.get('icore-cf7-conditional-logic')) {
+    customElements.define('icore-cf7-conditional-logic', _IcoreCF7ConditionalLogic.default);
   }
-};
+});
 
-},{"./Utils/ICoreAPI":2,"./Utils/LreSideDrawer":3,"./Utils/helpers":4}]},{},[5])
+},{"./Classes/ICoreMarquee":1,"./Classes/ICoreMiniSearchWidget":2,"./Classes/ThankYouModal":3,"./Classes/VendorPartnershipModal":4,"./Utils/ICoreAPI":6,"./Utils/LreSideDrawer":7,"./Utils/helpers":8,"./WebComponents/IcoreCF7ConditionalLogic":9}]},{},[10])
 

@@ -26,6 +26,7 @@ if( ! class_exists('ICoreSimpleImage') ) {
 
                 'background_size'       => 'cover',
                 'background_pos'        => 'center center',
+                'image_max_width'       => '100%',
 
                 'section_id'            => '',
                 'extracss'              => '',
@@ -66,81 +67,84 @@ if( ! class_exists('ICoreSimpleImage') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Simple Image', 'igxhealth-core' ),
+                'name'                      => __( 'Simple Image', 'eventsbyrsquare-core' ),
                 'description'               => 'Add icore simple image element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Image source', 'igxhealth-core'), 'source', [
-                        __('Media Library', 'igxhealth-core')   => 'media_library',
-                        __('External Link', 'igxhealth-core')   => 'ext_link',
-                        __('Featured Image', 'igxhealth-core')  => 'featured_image',
+                    $this->addDropdownParam(__('Image source', 'eventsbyrsquare-core'), 'source', [
+                        __('Media Library', 'eventsbyrsquare-core')   => 'media_library',
+                        __('External Link', 'eventsbyrsquare-core')   => 'ext_link',
+                        __('Featured Image', 'eventsbyrsquare-core')  => 'featured_image',
                     ], 'media_library');
 
-                    $this->addImageParam(__('Select Image', 'igxhealth-core'), 'image', '', [
+                    $this->addImageParam(__('Select Image', 'eventsbyrsquare-core'), 'image', '', [
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
-                        'description'   => __('Select image from media library.', 'igxhealth-core'),
+                        'description'   => __('Select image from media library.', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element' => 'source',
                             'value'   => ['media_library'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('External link', 'igxhealth-core'), 'external_image_link', '', [
-                        'description' => __('Select external link.', 'igxhealth-core'),
+                    $this->addTextParam(__('External link', 'eventsbyrsquare-core'), 'external_image_link', '', [
+                        'description' => __('Select external link.', 'eventsbyrsquare-core'),
                         'dependency' => [
                             'element' => 'source',
                             'value'   => ['ext_link'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Image size', 'igxhealth-core'), 'image_size', 'full', [
-                        'description' => __('Enter image size (Example: "thumbnail", "medium", "large", "full" or other sizes defined by theme). Alternatively enter size in pixels (Example: 200x100 (Width x Height)).', 'igxhealth-core')
+                    $this->addTextParam(__('Image size', 'eventsbyrsquare-core'), 'image_size', 'full', [
+                        'description' => __('Enter image size (Example: "thumbnail", "medium", "large", "full" or other sizes defined by theme). Alternatively enter size in pixels (Example: 200x100 (Width x Height)).', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Image Alt', 'igxhealth-core'), 'image_alt', '');
+                    $this->addTextParam(__('Image Alt', 'eventsbyrsquare-core'), 'image_alt', '');
 
-                    $this->addAlignmentParam(__('Image alignment', 'igxhealth-core'), 'alignment', 'center', [
-                        'description' => __('Select image alignment.', 'igxhealth-core')
+                    $this->addAlignmentParam(__('Image alignment', 'eventsbyrsquare-core'), 'alignment', 'center', [
+                        'description' => __('Select image alignment.', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addSpacingParam(__('Border radius', 'igxhealth-core'), 'border_radius', '20px|20px|20px|20px');
+                    $this->addSpacingParam(__('Border radius', 'eventsbyrsquare-core'), 'border_radius', '20px|20px|20px|20px');
 
 
                     // Card Height Group Settings
-                    $this->addTextParam(__('Card Spacer (Desktop)', 'igxhealth-core'), 'card_height_desktop', '620px', [
-                        'group' => __('Card Spacer', 'igxhealth-core')
+                    $this->addTextParam(__('Card Spacer (Desktop)', 'eventsbyrsquare-core'), 'card_height_desktop', '620px', [
+                        'group' => __('Card Spacer', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Card Spacer (Tablet Landscape)', 'igxhealth-core'), 'card_height_tab_l', '620px', [
-                        'group' => __('Card Spacer', 'igxhealth-core')
+                    $this->addTextParam(__('Card Spacer (Tablet Landscape)', 'eventsbyrsquare-core'), 'card_height_tab_l', '620px', [
+                        'group' => __('Card Spacer', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Card Spacer (Table Portrait)', 'igxhealth-core'), 'card_height_tab_p', '500px', [
-                        'group' => __('Card Spacer', 'igxhealth-core')
+                    $this->addTextParam(__('Card Spacer (Table Portrait)', 'eventsbyrsquare-core'), 'card_height_tab_p', '500px', [
+                        'group' => __('Card Spacer', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Card Spacer (Mobile Landscape)', 'igxhealth-core'), 'card_height_mobile_l', '380px', [
-                        'group' => __('Card Spacer', 'igxhealth-core')
+                    $this->addTextParam(__('Card Spacer (Mobile Landscape)', 'eventsbyrsquare-core'), 'card_height_mobile_l', '380px', [
+                        'group' => __('Card Spacer', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Card Spacer (Mobile Portrait)', 'igxhealth-core'), 'card_height_mobile_p', '380px', [
-                        'group' => __('Card Spacer', 'igxhealth-core')
+                    $this->addTextParam(__('Card Spacer (Mobile Portrait)', 'eventsbyrsquare-core'), 'card_height_mobile_p', '380px', [
+                        'group' => __('Card Spacer', 'eventsbyrsquare-core')
                     ]);
 
 
                     // Image Sizing Group Settings
-                    $this->addDropdownParam(__('Background Size', 'igxhealth-core'), 'background_size', [
-                        __('Cover', 'igxhealth-core')    => 'cover',
-                        __('Contain', 'igxhealth-core')  => 'contain',
-                        __('Normal', 'igxhealth-core')   => 'normal',
+                    $this->addDropdownParam(__('Background Size', 'eventsbyrsquare-core'), 'background_size', [
+                        __('Cover', 'eventsbyrsquare-core')    => 'cover',
+                        __('Contain', 'eventsbyrsquare-core')  => 'contain',
+                        __('Normal', 'eventsbyrsquare-core')   => 'normal',
                     ], 'cover', [
-                        'group' => __('Image Sizing', 'igxhealth-core')
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
                     ]);
 
+                    $this->addTextParam(__('Background Position', 'eventsbyrsquare-core'), 'background_pos', 'center center', [
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
+                    ]);
 
-                    $this->addTextParam(__('Background Position', 'igxhealth-core'), 'background_pos', 'center center', [
-                        'group' => __('Image Sizing', 'igxhealth-core')
+                    $this->addTextParam(__('Image Max Width', 'eventsbyrsquare-core'), 'image_max_width', '100%', [
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
                     ]);
 
                     // Styling Group Settings
@@ -183,13 +187,14 @@ if( ! class_exists('ICoreSimpleImage') ) {
             $border = $this->helper->resolveSpacing($border_radius);
 
             $styleProps = $this->styleProp([
-                '--icore-si-border-rtl'     => $border->top,
-                '--icore-si-border-rtr'     => $border->right,
-                '--icore-si-border-rbr'     => $border->bottom,
-                '--icore-si-border-rbl'     => $border->left,
-                '--icore-si-card-spacer'    => $card_height_desktop,
-                '--icore-si-image-bg-size'  => $background_size,
-                '--icore-si-image-bg-pos'   => $background_pos,
+                '--icore-si-border-rtl'      => $border->top,
+                '--icore-si-border-rtr'      => $border->right,
+                '--icore-si-border-rbr'      => $border->bottom,
+                '--icore-si-border-rbl'      => $border->left,
+                '--icore-si-card-spacer'     => $card_height_desktop,
+                '--icore-si-image-bg-size'   => $background_size,
+                '--icore-si-image-bg-pos'    => $background_pos,
+                '--icore-si-image-max-width' => $image_max_width,
             ]);
 
             ob_start();

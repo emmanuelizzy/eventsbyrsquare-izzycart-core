@@ -96,7 +96,7 @@
 }
 
 .icore-team-card__name {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 500;
   font-size: clamp(32px, 5.5vmax, 38px);
@@ -108,7 +108,7 @@
 }
 
 .icore-team-card__position {
-  font-family: "Public Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
   font-style: normal;
   font-weight: 400;
   font-size: 16px;

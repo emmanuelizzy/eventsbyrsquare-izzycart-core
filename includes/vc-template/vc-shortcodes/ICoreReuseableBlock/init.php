@@ -36,44 +36,44 @@ if( ! class_exists('ICoreReuseableBlock') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Reuseable Block', 'igxhealth-core' ),
+                'name'                      => __( 'Reuseable Block', 'eventsbyrsquare-core' ),
                 'description'               => 'Use blocks from iCore Reuseable post type',
                 'params'                    => array(
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Select Reuseable Block', 'igxhealth-core' ),
+                        'heading' => __( 'Select Reuseable Block', 'eventsbyrsquare-core' ),
                         'param_name' => 'block',
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         'admin_label' => true,
                         "value" => $this->getPostTypeOptions(),
                         'std' => '',
-                        'description' => __( "Select the reuseable block to use {$this->futherQuestion}", 'igxhealth-core' )
+                        'description' => __( "Select the reuseable block to use {$this->futherQuestion}", 'eventsbyrsquare-core' )
                     ),
 
                     array(
                         'type' => 'textfield',
                         'class' => '',
-                        'heading' => __( 'Section ID', 'igxhealth-core' ),
+                        'heading' => __( 'Section ID', 'eventsbyrsquare-core' ),
                         'param_name' => 'section_id',
                         'admin_label' => false,
-                        'group' => __('Styling', 'igxhealth-core'),
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                         "value" => '',
-                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'igxhealth-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
+                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'eventsbyrsquare-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
                      ),
                     array(
                         "type" => "textfield",
-                        "heading" => __("Extra class name", 'igxhealth-core'),
+                        "heading" => __("Extra class name", 'eventsbyrsquare-core'),
                         "param_name" => "extracss",
-                        'group' => __('Styling', 'igxhealth-core'),
-                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'igxhealth-core')
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
+                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'eventsbyrsquare-core')
                     ),
 
                     array(
                         'type' => 'css_editor',
-                        'heading' => __( 'CSS', 'igxhealth-core' ),
+                        'heading' => __( 'CSS', 'eventsbyrsquare-core' ),
                         'param_name' => 'css',
-                        'group' => __( 'Design options', 'igxhealth-core' ),
+                        'group' => __( 'Design options', 'eventsbyrsquare-core' ),
                     ),
                 ),
             ]);

@@ -61,41 +61,41 @@ if( ! class_exists('HeadingPill') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Heading Pill', 'igxhealth-core' ),
+                'name'                      => __( 'Heading Pill', 'eventsbyrsquare-core' ),
                 'description'               => 'Add heading pill element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addTextParam(__('Text', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Text', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addAlignmentParam(__('Alignment', 'igxhealth-core'), 'alignment', 'left');
+                    $this->addAlignmentParam(__('Alignment', 'eventsbyrsquare-core'), 'alignment', 'left');
 
-                    $this->addSpacingParam(__('Pill padding', 'igxhealth-core'), 'pill_padding', '4px|8px|4px|8px');
+                    $this->addSpacingParam(__('Pill padding', 'eventsbyrsquare-core'), 'pill_padding', '4px|8px|4px|8px');
 
-                    $this->addFontSizer(__('Font Size', 'igxhealth-core'), 'title_size', '16px|24px|600', [
-                        'description' => __('Select the font size, line height and font weight for this title', 'igxhealth-core'),
+                    $this->addFontSizer(__('Font Size', 'eventsbyrsquare-core'), 'title_size', '16px|24px|600', [
+                        'description' => __('Select the font size, line height and font weight for this title', 'eventsbyrsquare-core'),
                     ]);
 
 
-                    $this->addSeparator(__('Border Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Border Settings', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Border width', 'igxhealth-core'), 'border_width', 0, 0, 20, 'px');
+                    $this->addNumberParam(__('Border width', 'eventsbyrsquare-core'), 'border_width', 0, 0, 20, 'px');
 
-                    $this->addDropdownParam(__('Button style', 'igxhealth-core'), 'border_style', [
-                        __('Solid', 'igxhealth-core')   => 'solid',
-                        __('Double', 'igxhealth-core') => 'double',
-                        __('Dashed', 'igxhealth-core')  => 'dashed',
-                        __('Dotted', 'igxhealth-core')  => 'dotted',
+                    $this->addDropdownParam(__('Button style', 'eventsbyrsquare-core'), 'border_style', [
+                        __('Solid', 'eventsbyrsquare-core')   => 'solid',
+                        __('Double', 'eventsbyrsquare-core') => 'double',
+                        __('Dashed', 'eventsbyrsquare-core')  => 'dashed',
+                        __('Dotted', 'eventsbyrsquare-core')  => 'dotted',
                     ], 'solid');
 
-                    $this->addNumberParam(__('Border radius', 'igxhealth-core'), 'border_radius', 8, 0, 200, 'px');
+                    $this->addNumberParam(__('Border radius', 'eventsbyrsquare-core'), 'border_radius', 8, 0, 200, 'px');
 
 
                     // Color Group Settings
-                    $this->addColorParam(__('Background color', 'igxhealth-core'), 'background_color', 'rgba(124, 207, 36, 0.2)', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color', 'eventsbyrsquare-core'), 'background_color', 'rgba(124, 207, 36, 0.2)', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Border color', 'igxhealth-core'), 'border_color', 'rgba(124, 207, 36, 0.2)', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Border color', 'eventsbyrsquare-core'), 'border_color', 'rgba(124, 207, 36, 0.2)', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color', '#5CA70D', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color', '#5CA70D', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
 
                     // Styling Group Settings

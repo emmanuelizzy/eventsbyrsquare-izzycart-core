@@ -80,119 +80,119 @@ if( ! class_exists('FancyButton') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Fancy Button', 'igxhealth-core' ),
+                'name'                      => __( 'Fancy Button', 'eventsbyrsquare-core' ),
                 'description'               => 'Add fancy button element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addTextParam(__('Text', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Text', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', ['admin_label' => true]);
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', ['admin_label' => true]);
 
-                    $this->addNumberParam(__('Border radius', 'igxhealth-core'), 'border_radius', 0, 0, 200, 'px');
+                    $this->addNumberParam(__('Border radius', 'eventsbyrsquare-core'), 'border_radius', 0, 0, 200, 'px');
 
-                    $this->addCheckboxParam(__('Set full width button?', 'igxhealth-core'), 'full_width', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Set full width button?', 'eventsbyrsquare-core'), 'full_width', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '');
 
-                    $this->addAlignmentParam(__('Button alignment', 'igxhealth-core'), 'alignment', 'left');
+                    $this->addAlignmentParam(__('Button alignment', 'eventsbyrsquare-core'), 'alignment', 'left');
 
-                    $this->addCheckboxParam(__('Advanced on click action', 'igxhealth-core'), 'advance_click_action', [
-                        __('Yes', 'igxhealth-core') => '_yes',
-                    ], '', ['description' => __('Insert inline onclick javascript action.', 'igxhealth-core')]);
+                    $this->addCheckboxParam(__('Advanced on click action', 'eventsbyrsquare-core'), 'advance_click_action', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
+                    ], '', ['description' => __('Insert inline onclick javascript action.', 'eventsbyrsquare-core')]);
 
-                    $this->addTextParam(__('On click code', 'igxhealth-core'), 'onclick_action', '', [
-                        'description'   => __('Enter onclick action code.', 'igxhealth-core'),
+                    $this->addTextParam(__('On click code', 'eventsbyrsquare-core'), 'onclick_action', '', [
+                        'description'   => __('Enter onclick action code.', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'advance_click_action',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addCheckboxParam(__('Smooth scroll?', 'igxhealth-core'), 'smooth_scroll', [
-                        __('Yes', 'igxhealth-core') => '_yes',
-                    ], '', ['description' => __('for #anchor navigation', 'igxhealth-core')]);
+                    $this->addCheckboxParam(__('Smooth scroll?', 'eventsbyrsquare-core'), 'smooth_scroll', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
+                    ], '', ['description' => __('for #anchor navigation', 'eventsbyrsquare-core')]);
 
 
-                    $this->addSeparator(__('Button Font and Border Style', 'igxhealth-core'));
+                    $this->addSeparator(__('Button Font and Border Style', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Border width', 'igxhealth-core'), 'border_width', 0, 0, 20, 'px');
+                    $this->addNumberParam(__('Border width', 'eventsbyrsquare-core'), 'border_width', 0, 0, 20, 'px');
 
-                    $this->addDropdownParam(__('Button style', 'igxhealth-core'), 'border_style', [
-                        __('Solid', 'igxhealth-core')   => 'solid',
-                        __('Double', 'igxhealth-core') => 'double',
-                        __('Dashed', 'igxhealth-core')  => 'dashed',
-                        __('Dotted', 'igxhealth-core')  => 'dotted',
+                    $this->addDropdownParam(__('Button style', 'eventsbyrsquare-core'), 'border_style', [
+                        __('Solid', 'eventsbyrsquare-core')   => 'solid',
+                        __('Double', 'eventsbyrsquare-core') => 'double',
+                        __('Dashed', 'eventsbyrsquare-core')  => 'dashed',
+                        __('Dotted', 'eventsbyrsquare-core')  => 'dotted',
                     ], 'solid');
 
-                    $this->addNumberParam(__('Text size', 'igxhealth-core'), 'text_size', 14, 1, 50, 'px');
+                    $this->addNumberParam(__('Text size', 'eventsbyrsquare-core'), 'text_size', 14, 1, 50, 'px');
 
-                    $this->addNumberParam(__('Text line height', 'igxhealth-core'), 'text_line_height', 16, 1, 100, 'px');
+                    $this->addNumberParam(__('Text line height', 'eventsbyrsquare-core'), 'text_line_height', 16, 1, 100, 'px');
 
-                    $this->addFontWeightParam(__('Font weight', 'igxhealth-core'), 'font_weight', 700);
+                    $this->addFontWeightParam(__('Font weight', 'eventsbyrsquare-core'), 'font_weight', 700);
 
 
                     // Color Group Settings
-                    $this->addColorParam(__('Button color scheme', 'igxhealth-core'), 'scheme_color', '#222222', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Button color scheme', 'eventsbyrsquare-core'), 'scheme_color', '#222222', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Background color', 'igxhealth-core'), 'background_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color', 'eventsbyrsquare-core'), 'background_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Background color (Hover)', 'igxhealth-core'), 'background_hover_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color (Hover)', 'eventsbyrsquare-core'), 'background_hover_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Text color (Hover)', 'igxhealth-core'), 'text_hover_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Text color (Hover)', 'eventsbyrsquare-core'), 'text_hover_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Icon color (Hover)', 'igxhealth-core'), 'icon_hover_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Icon color (Hover)', 'eventsbyrsquare-core'), 'icon_hover_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Border color', 'igxhealth-core'), 'border_color', '#222222', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Border color', 'eventsbyrsquare-core'), 'border_color', '#222222', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Border color (Hover)', 'igxhealth-core'), 'border_hover_color', '#000000', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Border color (Hover)', 'eventsbyrsquare-core'), 'border_hover_color', '#000000', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Psuedo Color', 'igxhealth-core'), 'psuedo_color', '#FFFFFF', [
-                        'group' => __('Color', 'igxhealth-core'),
-                        'description' => __('This color will be applied to the button when the button is hovered, active or visited.', 'igxhealth-core'),
+                    $this->addColorParam(__('Psuedo Color', 'eventsbyrsquare-core'), 'psuedo_color', '#FFFFFF', [
+                        'group' => __('Color', 'eventsbyrsquare-core'),
+                        'description' => __('This color will be applied to the button when the button is hovered, active or visited.', 'eventsbyrsquare-core'),
                     ]);
 
 
                     // Icon Group Settings
-                    $this->addCheckboxParam(__('Use custom icon', 'igxhealth-core'), 'use_custom_svg_icon', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Use custom icon', 'eventsbyrsquare-core'), 'use_custom_svg_icon', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '', [
-                        'group' => __('Icon', 'igxhealth-core'),
-                        'description' => __('If this is selected, you will override the default SVG icon and use icon from the icon selection below.', 'igxhealth-core'),
+                        'group' => __('Icon', 'eventsbyrsquare-core'),
+                        'description' => __('If this is selected, you will override the default SVG icon and use icon from the icon selection below.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addIconManagerParam(__('Icon', 'igxhealth-core'), 'icon', 'remixicons-arrow-right-double-line', [
-                        'group'         => __('Icon', 'igxhealth-core'),
-                        'description'   => __('Select icon from library.', 'igxhealth-core'),
+                    $this->addIconManagerParam(__('Icon', 'eventsbyrsquare-core'), 'icon', 'remixicons-arrow-right-double-line', [
+                        'group'         => __('Icon', 'eventsbyrsquare-core'),
+                        'description'   => __('Select icon from library.', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'use_custom_svg_icon',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addDropdownParam(__('Icon position', 'igxhealth-core'), 'icon_position', [
-                        __('Left', 'igxhealth-core')   => 'left',
-                        __('Right', 'igxhealth-core')  => 'right',
+                    $this->addDropdownParam(__('Icon position', 'eventsbyrsquare-core'), 'icon_position', [
+                        __('Left', 'eventsbyrsquare-core')   => 'left',
+                        __('Right', 'eventsbyrsquare-core')  => 'right',
                     ], 'right', [
-                        'group'         => __('Icon', 'igxhealth-core'),
-                        'description'   => __('Select icon alignment.', 'igxhealth-core'),
+                        'group'         => __('Icon', 'eventsbyrsquare-core'),
+                        'description'   => __('Select icon alignment.', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'use_custom_svg_icon',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addNumberParam(__('Icon gap', 'igxhealth-core'), 'icon_gap', 5, 0, 100, 'px', [
-                        'group'         => __('Icon', 'igxhealth-core'),
+                    $this->addNumberParam(__('Icon gap', 'eventsbyrsquare-core'), 'icon_gap', 5, 0, 100, 'px', [
+                        'group'         => __('Icon', 'eventsbyrsquare-core'),
                     ]);
 
 
                     // Styling Group Settings
-                    $this->addSpacingParam(__('Button padding', 'igxhealth-core'), 'btn_padding', '6px|6px|6px|6px', [
-                        'group' => __('Styling', 'igxhealth-core'),
+                    $this->addSpacingParam(__('Button padding', 'eventsbyrsquare-core'), 'btn_padding', '6px|6px|6px|6px', [
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                     ]);
                     $this->addSectionIdParam();
                     $this->addExtraCssParam();

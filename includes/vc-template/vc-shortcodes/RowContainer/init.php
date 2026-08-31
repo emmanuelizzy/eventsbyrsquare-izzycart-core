@@ -41,7 +41,7 @@ if( ! class_exists('RPayRowContainer') ) {
             }
 
             $this->vcMapper( array(
-                'name'          => __( 'RPay Row Container', 'igxhealth-core' ),
+                'name'          => __( 'RPay Row Container', 'eventsbyrsquare-core' ),
                 'description'   => 'Wrap Elements in hillstar-row container',
                 "as_parent"     => array(
                     'except' => "{$this->shortcodeName}"
@@ -50,126 +50,126 @@ if( ! class_exists('RPayRowContainer') ) {
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Column (Large Screen)', 'igxhealth-core' ),
+                        'heading' => __( 'Column (Large Screen)', 'eventsbyrsquare-core' ),
                         'param_name' => 'col_large',
                         'admin_label' => true,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array (
-                           __('- Select -', 'igxhealth-core')     => '',
-                           __( '1 Column', 'igxhealth-core' )     => 'smunk_col_lg_12',
-                           __( '2 Column', 'igxhealth-core' )     => 'smunk_col_lg_6',
-                           __( '3 Column', 'igxhealth-core' )     => 'smunk_col_lg_4',
-                           __( '4 Column', 'igxhealth-core' )     => 'smunk_col_lg_3',
-                           __( '6 Column', 'igxhealth-core' )     => 'smunk_col_lg_2',
+                           __('- Select -', 'eventsbyrsquare-core')     => '',
+                           __( '1 Column', 'eventsbyrsquare-core' )     => 'smunk_col_lg_12',
+                           __( '2 Column', 'eventsbyrsquare-core' )     => 'smunk_col_lg_6',
+                           __( '3 Column', 'eventsbyrsquare-core' )     => 'smunk_col_lg_4',
+                           __( '4 Column', 'eventsbyrsquare-core' )     => 'smunk_col_lg_3',
+                           __( '6 Column', 'eventsbyrsquare-core' )     => 'smunk_col_lg_2',
                         ),
                         'std' => 'smunk_col_lg_12',
-                        'description' => __( 'Select column size for large screen (Bootstrap lg screen)', 'igxhealth-core' )
+                        'description' => __( 'Select column size for large screen (Bootstrap lg screen)', 'eventsbyrsquare-core' )
                     ),
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Column (Medium Screen)', 'igxhealth-core' ),
+                        'heading' => __( 'Column (Medium Screen)', 'eventsbyrsquare-core' ),
                         'param_name' => 'col_medium',
                         'admin_label' => true,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array (
-                           __('- Select -', 'igxhealth-core')     => '',
-                           __( '1 Column', 'igxhealth-core' )     => 'smunk_col_md_12',
-                           __( '2 Column', 'igxhealth-core' )     => 'smunk_col_md_6',
-                           __( '3 Column', 'igxhealth-core' )     => 'smunk_col_md_4',
-                           __( '4 Column', 'igxhealth-core' )     => 'smunk_col_md_3',
-                           __( '6 Column', 'igxhealth-core' )     => 'smunk_col_md_2',
+                           __('- Select -', 'eventsbyrsquare-core')     => '',
+                           __( '1 Column', 'eventsbyrsquare-core' )     => 'smunk_col_md_12',
+                           __( '2 Column', 'eventsbyrsquare-core' )     => 'smunk_col_md_6',
+                           __( '3 Column', 'eventsbyrsquare-core' )     => 'smunk_col_md_4',
+                           __( '4 Column', 'eventsbyrsquare-core' )     => 'smunk_col_md_3',
+                           __( '6 Column', 'eventsbyrsquare-core' )     => 'smunk_col_md_2',
                         ),
                         'std' => 'smunk_col_md_12',
-                        'description' => __( 'Select column size for medium screen (Bootstrap md screen)', 'igxhealth-core' )
+                        'description' => __( 'Select column size for medium screen (Bootstrap md screen)', 'eventsbyrsquare-core' )
                     ),
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Column (Small Screen)', 'igxhealth-core' ),
+                        'heading' => __( 'Column (Small Screen)', 'eventsbyrsquare-core' ),
                         'param_name' => 'col_small',
                         'admin_label' => true,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array (
-                           __('- Select -', 'igxhealth-core')     => '',
-                           __( '1 Column', 'igxhealth-core' )     => 'smunk_col_sm_12',
-                           __( '2 Column', 'igxhealth-core' )     => 'smunk_col_sm_6',
-                           __( '3 Column', 'igxhealth-core' )     => 'smunk_col_sm_4',
-                           __( '4 Column', 'igxhealth-core' )     => 'smunk_col_sm_3',
-                           __( '6 Column', 'igxhealth-core' )     => 'smunk_col_sm_2',
+                           __('- Select -', 'eventsbyrsquare-core')     => '',
+                           __( '1 Column', 'eventsbyrsquare-core' )     => 'smunk_col_sm_12',
+                           __( '2 Column', 'eventsbyrsquare-core' )     => 'smunk_col_sm_6',
+                           __( '3 Column', 'eventsbyrsquare-core' )     => 'smunk_col_sm_4',
+                           __( '4 Column', 'eventsbyrsquare-core' )     => 'smunk_col_sm_3',
+                           __( '6 Column', 'eventsbyrsquare-core' )     => 'smunk_col_sm_2',
                         ),
                         'std' => 'smunk_col_sm_12',
-                        'description' => __( 'Select column size for large screen (Bootstrap sm screen)', 'igxhealth-core' )
+                        'description' => __( 'Select column size for large screen (Bootstrap sm screen)', 'eventsbyrsquare-core' )
                     ),
                     array(
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Column (Mobile Screen)', 'igxhealth-core' ),
+                        'heading' => __( 'Column (Mobile Screen)', 'eventsbyrsquare-core' ),
                         'param_name' => 'col_mobile',
                         'admin_label' => true,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array (
-                           __('- Select -', 'igxhealth-core')    => '',
-                           __( '1 Column', 'igxhealth-core' )     => 'smunk_col_12',
-                           __( '2 Column', 'igxhealth-core' )     => 'smunk_col_6',
-                           __( '3 Column', 'igxhealth-core' )     => 'smunk_col_4',
-                           __( '4 Column', 'igxhealth-core' )     => 'smunk_col_3',
-                           __( '6 Column', 'igxhealth-core' )     => 'smunk_col_2',
+                           __('- Select -', 'eventsbyrsquare-core')    => '',
+                           __( '1 Column', 'eventsbyrsquare-core' )     => 'smunk_col_12',
+                           __( '2 Column', 'eventsbyrsquare-core' )     => 'smunk_col_6',
+                           __( '3 Column', 'eventsbyrsquare-core' )     => 'smunk_col_4',
+                           __( '4 Column', 'eventsbyrsquare-core' )     => 'smunk_col_3',
+                           __( '6 Column', 'eventsbyrsquare-core' )     => 'smunk_col_2',
                         ),
                         'std' => 'smunk_col_12',
-                        'description' => __( 'Select column size for mobile screen (Bootstrap modile screen)', 'igxhealth-core' )
+                        'description' => __( 'Select column size for mobile screen (Bootstrap modile screen)', 'eventsbyrsquare-core' )
                     ),
                     array(
                         'type' => 'checkbox',
                         'class' => '',
-                        'heading' => __( 'Equal Height', 'igxhealth-core' ),
+                        'heading' => __( 'Equal Height', 'eventsbyrsquare-core' ),
                         'param_name' => 'equal_height',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array(
                            'Yes' => '_yes',
                         ),
                         'std' => "_yes",
-                        "description" => __( "Check this if you want all the children element to have same height. {$this->futherQuestion}", 'igxhealth-core' ),
+                        "description" => __( "Check this if you want all the children element to have same height. {$this->futherQuestion}", 'eventsbyrsquare-core' ),
                     ),
                     array(
                         'type' => 'checkbox',
                         'class' => '',
-                        'heading' => __( 'Wrap Children with Columns', 'igxhealth-core' ),
+                        'heading' => __( 'Wrap Children with Columns', 'eventsbyrsquare-core' ),
                         'param_name' => 'wrap_col',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => array(
                            'Yes' => '_yes',
                         ),
                         'std' => "",
-                        "description" => __( "Check this to wrap any third-party module with the above set columns. Some module allowed in this Container row are not by Emmanuel and are third-party, so this is required to wrap their code with the column classes. {$this->futherQuestion}", 'igxhealth-core' ),
+                        "description" => __( "Check this to wrap any third-party module with the above set columns. Some module allowed in this Container row are not by Emmanuel and are third-party, so this is required to wrap their code with the column classes. {$this->futherQuestion}", 'eventsbyrsquare-core' ),
                     ),
 
 
                     array(
                         'type' => 'textfield',
                         'class' => '',
-                        'heading' => __( 'Section ID', 'igxhealth-core' ),
+                        'heading' => __( 'Section ID', 'eventsbyrsquare-core' ),
                         'param_name' => 'section_id',
                         'admin_label' => false,
-                        'group' => __('Styling', 'igxhealth-core'),
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                         "value" => '',
-                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'igxhealth-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
+                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'eventsbyrsquare-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
                      ),
                     array(
                         "type" => "textfield",
-                        "heading" => __("Extra class name", 'igxhealth-core'),
+                        "heading" => __("Extra class name", 'eventsbyrsquare-core'),
                         "param_name" => "extracss",
-                        'group' => __('Styling', 'igxhealth-core'),
-                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'igxhealth-core')
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
+                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'eventsbyrsquare-core')
                     ),
 
                     array(
                         'type' => 'css_editor',
-                        'heading' => __( 'CSS', 'igxhealth-core' ),
+                        'heading' => __( 'CSS', 'eventsbyrsquare-core' ),
                         'param_name' => 'css',
-                        'group' => __( 'Design options', 'igxhealth-core' ),
+                        'group' => __( 'Design options', 'eventsbyrsquare-core' ),
                     ),
                 ),
                 "js_view" => 'VcColumnView'

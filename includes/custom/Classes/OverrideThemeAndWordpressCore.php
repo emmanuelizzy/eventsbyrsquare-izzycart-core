@@ -52,39 +52,12 @@ if( ! class_exists('OverrideThemeAndWordpressCore') ) {
 
             add_action('presscore_render_header_element-button', array($this, 'update_header_button_markup'), 12, 1);
 
+
             add_action('wp_footer', array($this, 'addTemplatesToFooter'), 200);
         }
 
-        public function addTemplatesToFooter(): void
+        function add_read_post_capability_to_admins()
         {
-            ob_start();
-            ?>
-
-            <template id="x-hoh-team-details-template">
-                <div class="hoh-team-details-sidedrawer" data-style="bio-fullscreen-alt" style="--hoh-cursor-close:url('<?php echo IzzycartCore()->plugin_url() . 'images/cursor-close.svg'; ?>')">
-                    <div class="inner-wrap">
-                        <div class="hoh-team-details-sidedrawer__team_member_details">
-                            <div class="bio-inner">
-                                <span class="hoh-mobile-close"></span>
-                                <h2 class="hoh-team-details__name">{%TEAM_TITLE%}</h2>
-                                <div class="hoh-team-details__team-desc">{%TEAM_CONTENT%}</div>
-                            </div>
-                        </div>
-                        <div class="hoh-team-details-sidedrawer__team_member_picture">
-                            <div class="team_member_image_bg_cover"></div>
-                            <div class="hoh-team-details-sidedrawer__team_member_picture_wrap">
-                                <div class="team_member_image" style="background-image: url({%TEAM_FEATURED_IMAGE%}); opacity: 1;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </template>
-
-            <?php
-            echo ob_get_clean();
-        }
-
-        function add_read_post_capability_to_admins() {
             // Get the administrator role
             $role = get_role( 'administrator' );
             // Check if role exists and add the capability
@@ -209,6 +182,14 @@ if( ! class_exists('OverrideThemeAndWordpressCore') ) {
 
             return $post;
         }
-    }
 
+        public function addTemplatesToFooter()
+        {
+            $path = IzzycartCore()->plugin_path();
+
+            include_once $path . 'templates/client-thankyou-modal.php';
+            include_once $path . 'templates/vendor-application-form-modal.php';
+            include_once $path . 'templates/vendor-thankyou-modal.php';
+        }
+    }
 }

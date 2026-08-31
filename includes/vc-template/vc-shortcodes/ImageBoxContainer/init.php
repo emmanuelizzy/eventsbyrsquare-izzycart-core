@@ -56,7 +56,7 @@ if( ! class_exists('RPayImageBoxContainer') ) {
             }
 
             $this->vcMapper([
-                'name'          => __( 'Image Box Container', 'igxhealth-core' ),
+                'name'          => __( 'Image Box Container', 'eventsbyrsquare-core' ),
                 'description'   => 'Content container with image',
                 "as_parent"     => [
                     'except' => "{$this->shortcodeName}"
@@ -66,118 +66,118 @@ if( ! class_exists('RPayImageBoxContainer') ) {
                         'type'          => 'attach_image',
                         'class'         => 'icore_attach_image container-image',
                         'holder'        => 'img',
-                        'heading'       => __( 'Image', 'igxhealth-core' ),
+                        'heading'       => __( 'Image', 'eventsbyrsquare-core' ),
                         'param_name'    => 'image',
                         'admin_label'   => false,
-                        'group'         => __('General', 'igxhealth-core'),
-                        'description'   => __( 'Upload the logo image', 'igxhealth-core' )
+                        'group'         => __('General', 'eventsbyrsquare-core'),
+                        'description'   => __( 'Upload the logo image', 'eventsbyrsquare-core' )
                     ],
                     [
                         'type'          => 'attach_image',
                         'class'         => '',
-                        'heading'       => __( 'Image (Retina)', 'igxhealth-core' ),
+                        'heading'       => __( 'Image (Retina)', 'eventsbyrsquare-core' ),
                         'param_name'    => 'image_2x',
                         'admin_label'   => false,
-                        'group'         => __('General', 'igxhealth-core'),
-                        'description'   => __( 'Upload the retina logo image. This is usually the x2 of the original image.', 'igxhealth-core' )
+                        'group'         => __('General', 'eventsbyrsquare-core'),
+                        'description'   => __( 'Upload the retina logo image. This is usually the x2 of the original image.', 'eventsbyrsquare-core' )
                     ],
                     [
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Content position', 'igxhealth-core' ),
+                        'heading' => __( 'Content position', 'eventsbyrsquare-core' ),
                         'param_name' => 'content_position',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => [
-                            __( 'Top', 'igxhealth-core' )     => 'top',
-                            __( 'Middle', 'igxhealth-core' )  => 'middle',
-                            __( 'Bottom', 'igxhealth-core' )  => 'bottom',
+                            __( 'Top', 'eventsbyrsquare-core' )     => 'top',
+                            __( 'Middle', 'eventsbyrsquare-core' )  => 'middle',
+                            __( 'Bottom', 'eventsbyrsquare-core' )  => 'bottom',
                         ],
                         'std' => 'top',
                     ],
                     [
                         'type' => 'dropdown',
                         'class' => '',
-                        'heading' => __( 'Content position', 'igxhealth-core' ),
+                        'heading' => __( 'Content position', 'eventsbyrsquare-core' ),
                         'param_name' => 'content_position',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => [
-                            __( 'Left', 'igxhealth-core' )     => 'left',
-                            __( 'Right', 'igxhealth-core' )    => 'right',
+                            __( 'Left', 'eventsbyrsquare-core' )     => 'left',
+                            __( 'Right', 'eventsbyrsquare-core' )    => 'right',
                         ],
                         'std' => 'right',
                     ],
                     [
                         'type'          => 'colorpicker',
                         'class'         => '',
-                        'heading'       => __( 'Background color', 'igxhealth-core' ),
+                        'heading'       => __( 'Background color', 'eventsbyrsquare-core' ),
                         'param_name'    => 'background',
-                        'group'         => __('General', 'igxhealth-core'),
+                        'group'         => __('General', 'eventsbyrsquare-core'),
                         'admin_label'   => false,
                         "value"         => '#FFFFFF',
                     ],
                     [
                         'type' => 'ic_number',
                         'class' => '',
-                        'heading' => __( 'Gap size', 'igxhealth-core' ),
+                        'heading' => __( 'Gap size', 'eventsbyrsquare-core' ),
                         'param_name' => 'gap',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => 20,
                         "min"   => 0,
                         "max"   => 500,
-                        "suffix"    => __( 'px', 'igxhealth-core' ),
-                        'description' => __( 'Set the gap between the content and image', 'igxhealth-core' )
+                        "suffix"    => __( 'px', 'eventsbyrsquare-core' ),
+                        'description' => __( 'Set the gap between the content and image', 'eventsbyrsquare-core' )
                     ],
                     [
                         'type' => 'ic_number',
                         'class' => '',
-                        'heading' => __( 'Border radius', 'igxhealth-core' ),
+                        'heading' => __( 'Border radius', 'eventsbyrsquare-core' ),
                         'param_name' => 'border_radius',
                         'admin_label' => false,
-                        'group' => __('General', 'igxhealth-core'),
+                        'group' => __('General', 'eventsbyrsquare-core'),
                         "value" => 0,
                         "min"   => 0,
                         "max"   => 500,
-                        "suffix"    => __( 'px', 'igxhealth-core' ),
+                        "suffix"    => __( 'px', 'eventsbyrsquare-core' ),
                     ],
                     [
                         'type' => 'ic_number',
                         'class' => '',
-                        'heading' => __( 'Content area size', 'igxhealth-core' ),
+                        'heading' => __( 'Content area size', 'eventsbyrsquare-core' ),
                         'param_name' => 'content_area_size',
                         'admin_label' => false,
-                        'group' => __('Layout', 'igxhealth-core'),
+                        'group' => __('Layout', 'eventsbyrsquare-core'),
                         "value" => 536,
                         "min"   => 100,
                         "max"   => 2000,
-                        "suffix"    => __( 'px', 'igxhealth-core' ),
+                        "suffix"    => __( 'px', 'eventsbyrsquare-core' ),
                     ],
 
                     [
                         'type' => 'textfield',
                         'class' => '',
-                        'heading' => __( 'Section ID', 'igxhealth-core' ),
+                        'heading' => __( 'Section ID', 'eventsbyrsquare-core' ),
                         'param_name' => 'section_id',
                         'admin_label' => false,
-                        'group' => __('Styling', 'igxhealth-core'),
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
                         "value" => '',
-                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'igxhealth-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
+                        "description" => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'eventsbyrsquare-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
                     ],
                     [
                         "type" => "textfield",
-                        "heading" => __("Extra class name", 'igxhealth-core'),
+                        "heading" => __("Extra class name", 'eventsbyrsquare-core'),
                         "param_name" => "extracss",
-                        'group' => __('Styling', 'igxhealth-core'),
-                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'igxhealth-core')
+                        'group' => __('Styling', 'eventsbyrsquare-core'),
+                        "description" => __("If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.", 'eventsbyrsquare-core')
                     ],
 
                     [
                         'type' => 'css_editor',
-                        'heading' => __( 'CSS', 'igxhealth-core' ),
+                        'heading' => __( 'CSS', 'eventsbyrsquare-core' ),
                         'param_name' => 'css',
-                        'group' => __( 'Design options', 'igxhealth-core' ),
+                        'group' => __( 'Design options', 'eventsbyrsquare-core' ),
                     ]
                 ],
                 'js_view' => 'VcColumnView'

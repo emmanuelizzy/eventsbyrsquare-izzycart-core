@@ -23,7 +23,7 @@ if( ! class_exists('ICoreInfoBox') ) {
                 'link'                      => '',
                 'button_text'               => 'Learn More',
 
-                'icon_color'                => '#000000',
+                'icon_color'                => '#FFFFFF',
                 'background_color'          => 'transparent',
                 'background_hover_color'    => '#FFFFFF',
                 'border_color'              => '#DFDEE5',
@@ -68,24 +68,24 @@ if( ! class_exists('ICoreInfoBox') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Info Box', 'igxhealth-core' ),
+                'name'                      => __( 'Info Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add info box element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Icon Style', 'igxhealth-core'), 'icon_type', [
-                        __('Font Icon Manager', 'igxhealth-core')    => 'icon',
-                        __('Custom Image Icon', 'igxhealth-core')    => 'image',
+                    $this->addDropdownParam(__('Icon Style', 'eventsbyrsquare-core'), 'icon_type', [
+                        __('Font Icon Manager', 'eventsbyrsquare-core')    => 'icon',
+                        __('Custom Image Icon', 'eventsbyrsquare-core')    => 'image',
                     ], 'icon');
 
-                    $this->addIconManagerParam(__('Select Icon', 'igxhealth-core'), 'icon', 'remixicons-apps-line', [
-                        'description'   => sprintf(__('Click and select icon of your choice. If you can\'t find the one that suits for your purpose, %syou can add new here.%s', 'igxhealth-core'), '<a href="'. admin_url('admin.php?page=bsf-font-icon-manager'). '">', '</a>'),
+                    $this->addIconManagerParam(__('Select Icon', 'eventsbyrsquare-core'), 'icon', 'remixicons-apps-line', [
+                        'description'   => sprintf(__('Click and select icon of your choice. If you can\'t find the one that suits for your purpose, %syou can add new here.%s', 'eventsbyrsquare-core'), '<a href="'. admin_url('admin.php?page=bsf-font-icon-manager'). '">', '</a>'),
                         'dependency'    => [
                             'element'   => 'icon_type',
                             'value'     => ['icon'],
                         ]
                     ]);
 
-                    $this->addImageParam(__('Upload Image Icon', 'igxhealth-core'), 'icon_image', '', [
+                    $this->addImageParam(__('Upload Image Icon', 'eventsbyrsquare-core'), 'icon_image', '', [
                         'admin_label'   => false,
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
@@ -95,47 +95,47 @@ if( ! class_exists('ICoreInfoBox') ) {
                         ]
                     ]);
 
-                    $this->addNumberParam(__('Icon Size', 'igxhealth-core'), 'icon_size', 32, 8, 512, 'px', [
+                    $this->addNumberParam(__('Icon Size', 'eventsbyrsquare-core'), 'icon_size', 32, 8, 512, 'px', [
                         'dependency'    => [
                             'element'   => 'icon_type',
                             'value'     => ['icon'],
                         ]
                     ]);
 
-                    $this->addNumberParam(__('Image Width', 'igxhealth-core'), 'icon_image_width', 48, 16, 512, 'px', [
+                    $this->addNumberParam(__('Image Width', 'eventsbyrsquare-core'), 'icon_image_width', 48, 16, 512, 'px', [
                         'dependency'    => [
                             'element'   => 'icon_type',
                             'value'     => ['image'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Title', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Title', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addWysiwygParam(__('Description', 'igxhealth-core'), '', [
-                        'description' => __('Provide the description for this icon box.', 'igxhealth-core'),
+                    $this->addWysiwygParam(__('Description', 'eventsbyrsquare-core'), '', [
+                        'description' => __('Provide the description for this icon box.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addAlignmentParam(__('Alignment', 'igxhealth-core'), 'alignment', 'left');
+                    $this->addAlignmentParam(__('Alignment', 'eventsbyrsquare-core'), 'alignment', 'left');
 
-                    $this->addNumberParam(__('Box Min. Height', 'igxhealth-core'), 'min_height', 480, 150, 1000, 'px');
+                    $this->addNumberParam(__('Box Min. Height', 'eventsbyrsquare-core'), 'min_height', 480, 150, 1000, 'px');
 
-                    $this->addTextParam(__('Box padding', 'igxhealth-core'), 'c_padding', 'clamp(25px, 3.5vmax, 50px)');
+                    $this->addTextParam(__('Box padding', 'eventsbyrsquare-core'), 'c_padding', 'clamp(25px, 3.5vmax, 50px)');
 
 
-                    $this->addSeparator(__('Links & Button', 'igxhealth-core'));
+                    $this->addSeparator(__('Links & Button', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable link', 'igxhealth-core'), 'enable_link', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Enable link', 'eventsbyrsquare-core'), 'enable_link', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '');
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', [
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Button Text', 'igxhealth-core'), 'button_text', __('Learn More', 'igxhealth-core'), [
+                    $this->addTextParam(__('Button Text', 'eventsbyrsquare-core'), 'button_text', __('Learn More', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
@@ -143,25 +143,25 @@ if( ! class_exists('ICoreInfoBox') ) {
                     ]);
 
                     // Color Group Settings
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#FFFFFF', [
-                        'group' => __('Color', 'igxhealth-core'),
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#FFFFFF', [
+                        'group' => __('Color', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element'   => 'icon_type',
                             'value'     => ['icon'],
                         ]
                     ]);
 
-                    $this->addColorParam(__('Background color', 'igxhealth-core'), 'background_color', 'transparent', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color', 'eventsbyrsquare-core'), 'background_color', 'transparent', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Background color (Hover)', 'igxhealth-core'), 'background_hover_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Background color (Hover)', 'eventsbyrsquare-core'), 'background_hover_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Border color', 'igxhealth-core'), 'border_color', '#DFDEE5', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Border color', 'eventsbyrsquare-core'), 'border_color', '#DFDEE5', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Border color (Hover)', 'igxhealth-core'), 'border_hover_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Border color (Hover)', 'eventsbyrsquare-core'), 'border_hover_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Title color', 'igxhealth-core'), 'text_color', '#000000', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Title color', 'eventsbyrsquare-core'), 'text_color', '#000000', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Content color', 'igxhealth-core'), 'content_color', '#000000', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Content color', 'eventsbyrsquare-core'), 'content_color', '#000000', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
 
                     // Styling Group Settings
@@ -230,28 +230,32 @@ if( ! class_exists('ICoreInfoBox') ) {
                 <div class="icore-info-box__inner">
                     <div class="icore-info-box__iconwrap icore-info-box-icon-type--<?php echo $icon_type ?>">
                         <?php if( strtolower($icon_type) === 'icon' ) : ?>
-                            <i class="<?php echo $icon ?> icore-info-box__iconwrap__icon"></i>
+                            <span class="icore-info-box__icon">
+                                <i class="<?php echo $icon ?> icore-info-box__iconwrap__icon"></i>
+                            </span>
                         <?php else :
                             $imageIcon = wp_get_attachment_image_src($icon_image, 'full')[0];
                         ?>
                             <img src="<?php echo $imageIcon ?>" alt="<?php echo $title ?> icon" srcset="<?php echo $imageIcon ?> 2x" class="icore-info-box__iconwrap__image" />
                         <?php endif; ?>
                     </div>
-                    <div class="icore-info-box__title">
-                        <?php if( !$linkIsEnabled ) : ?>
-                            <span class="icore-info-box__title-span"><?php echo $title ?></span>
-                        <?php else : ?>
-                            <a href="<?php echo $_link ?>" target="<?php echo $linkTarget; ?>" class="icore-info-box__title__link">
+                    <div class="icore-info-box__details">
+                        <div class="icore-info-box__title">
+                            <?php if( !$linkIsEnabled ) : ?>
                                 <span class="icore-info-box__title-span"><?php echo $title ?></span>
-                            </a>
+                            <?php else : ?>
+                                <a href="<?php echo $_link ?>" target="<?php echo $linkTarget; ?>" class="icore-info-box__title__link">
+                                    <span class="icore-info-box__title-span"><?php echo $title ?></span>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                        <div class="icore-info-box__desc"><?php echo shortcode_unautop($content); ?></div>
+                        <?php if( $linkIsEnabled ) : ?>
+                            <div class="icore-info-box__footer">
+                                <div class="icore-info-box__more-link"><?php echo do_shortcode('[icore-fancy-button title="'.$button_text.'" link="'.$link.'" border_radius="20" border_width="0" text_size="14" text_line_height="16" font_weight="500" scheme_color="#024ba4" background_color="" background_hover_color="" text_color="#000000" text_hover_color="#ffffff" border_color="" border_hover_color="" psuedo_color="#f4f9ff" use_custom_svg_icon="_yes" icon="remixicons-arrow-right-line" icon_position="left" icon_gap="5" btn_padding="0px|0px|0px|0px"]'); ?></div>
+                            </div>
                         <?php endif; ?>
                     </div>
-                    <div class="icore-info-box__desc"><?php echo shortcode_unautop($content); ?></div>
-                    <?php if( $linkIsEnabled ) : ?>
-                        <div class="icore-info-box__footer">
-                            <div class="icore-info-box__more-link"><?php echo do_shortcode('[icore-fancy-button title="'.$button_text.'" link="'.$link.'" border_radius="20" border_width="0" text_size="14" text_line_height="16" font_weight="500" scheme_color="#024ba4" background_color="" background_hover_color="" text_color="#000000" text_hover_color="#ffffff" border_color="" border_hover_color="" psuedo_color="#f4f9ff" use_custom_svg_icon="_yes" icon="remixicons-arrow-right-line" icon_position="left" icon_gap="5" btn_padding="0px|0px|0px|0px"]'); ?></div>
-                        </div>
-                    <?php endif; ?>
                 </div>
             </div>
             <?php

@@ -21,7 +21,7 @@ if( ! class_exists('TestimonialStarOption') ) {
         {
             add_meta_box(
                 'star_rating_meta_box',
-                __('Star Rating', 'igxhealth-core'),
+                __('Star Rating', 'eventsbyrsquare-core'),
                 [$this, 'render'],
                 'dt_testimonials',
                 'side',

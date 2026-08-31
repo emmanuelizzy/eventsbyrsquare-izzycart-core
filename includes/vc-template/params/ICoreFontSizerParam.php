@@ -42,7 +42,7 @@ if ( ! class_exists( 'ICoreFontSizerParam' ) ) {
             <div class="icore-font-field-wrapper" data-param-name="<?php echo esc_attr( $param_name ); ?>">
                 <!-- Font Size -->
                 <div class="icore-font-field">
-                    <label for="<?php echo esc_attr( $param_name . '_font_size' ); ?>"><?php echo __('Font Size', 'igxhealth-core'); ?></label>
+                    <label for="<?php echo esc_attr( $param_name . '_font_size' ); ?>"><?php echo __('Font Size', 'eventsbyrsquare-core'); ?></label>
                     <input
                         type="text"
                         id="<?php echo esc_attr( $param_name . '_font_size' ); ?>"
@@ -54,7 +54,7 @@ if ( ! class_exists( 'ICoreFontSizerParam' ) ) {
                 </div>
                 <!-- Line Height -->
                 <div class="icore-font-field">
-                    <label for="<?php echo esc_attr( $param_name . '_line_height' ); ?>"><?php echo __('Line Height', 'igxhealth-core'); ?></label>
+                    <label for="<?php echo esc_attr( $param_name . '_line_height' ); ?>"><?php echo __('Line Height', 'eventsbyrsquare-core'); ?></label>
                     <input
                         type="text"
                         id="<?php echo esc_attr( $param_name . '_line_height' ); ?>"
@@ -66,7 +66,7 @@ if ( ! class_exists( 'ICoreFontSizerParam' ) ) {
                 </div>
                 <!-- Font Weight -->
                 <div class="icore-font-field">
-                    <label for="<?php echo esc_attr( $param_name . '_font_weight' ); ?>"><?php echo __('Font Weight', 'igxhealth-core'); ?></label>
+                    <label for="<?php echo esc_attr( $param_name . '_font_weight' ); ?>"><?php echo __('Font Weight', 'eventsbyrsquare-core'); ?></label>
                     <select
                         id="<?php echo esc_attr( $param_name . '_font_weight' ); ?>"
                         class="icore-font-input"

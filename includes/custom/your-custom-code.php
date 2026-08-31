@@ -179,9 +179,9 @@ if ( ! class_exists('ICoreCustomCode')  ) {
         {
             global $post;
 
-            $classes[] = 'igxhealth-body-layout';
-            $classes[] = 'page';
-            $classes[] = 'igxhealth';
+            $classes[] = 'eventsbyrsquare-body-layout';
+            $classes[] = 'izzycart-page';
+            $classes[] = 'eventsbyrsquare';
             $classes[] = 'web-by-izzycart';
 
             return $classes;
@@ -195,7 +195,7 @@ if ( ! class_exists('ICoreCustomCode')  ) {
          */
         public function register_menus()
         {
-            register_nav_menu( 'lang_switcher', __('Language Switcher', 'igxhealth-core') );
+            register_nav_menu( 'lang_switcher', __('Language Switcher', 'eventsbyrsquare-core') );
         }
 
         /**

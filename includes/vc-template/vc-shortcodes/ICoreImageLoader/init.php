@@ -55,31 +55,31 @@ if( ! class_exists('ICoreImageLoader') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Image Loader', 'igxhealth-core' ),
+                'name'                      => __( 'Image Loader', 'eventsbyrsquare-core' ),
                 'description'               => 'Add retina ready image to your page',
                 'params'                    => $this->loadParam(function() {
 
-                    $this->addImageParam(__('Logo Image', 'igxhealth-core'), 'logo', '', ['holder' => 'img', 'class' => 'icore_attach_image']);
+                    $this->addImageParam(__('Logo Image', 'eventsbyrsquare-core'), 'logo', '', ['holder' => 'img', 'class' => 'icore_attach_image']);
 
-                    $this->addImageParam(__('Logo Image (Retina)', 'igxhealth-core'), 'logo_2x', '', [
-                        'description' => __('Upload the image ensuring the size it twice the size of the Logo image.', 'igxhealth-core'),
+                    $this->addImageParam(__('Logo Image (Retina)', 'eventsbyrsquare-core'), 'logo_2x', '', [
+                        'description' => __('Upload the image ensuring the size it twice the size of the Logo image.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addTextParam(__('Alt text', 'igxhealth-core'), 'alt_text', '', ['admin_label' => false]);
+                    $this->addTextParam(__('Alt text', 'eventsbyrsquare-core'), 'alt_text', '', ['admin_label' => false]);
 
-                    $this->addNumberParam(__('Image Height', 'igxhealth-core'), 'image_height', 50, 0, 1000, 'px', [
-                        'description' => __('Set the height of the image. The width is always set to auto', 'igxhealth-core'),
+                    $this->addNumberParam(__('Image Height', 'eventsbyrsquare-core'), 'image_height', 50, 0, 1000, 'px', [
+                        'description' => __('Set the height of the image. The width is always set to auto', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addAlignmentParam(__('Alignment', 'igxhealth-core'), 'alignment', 'left');
+                    $this->addAlignmentParam(__('Alignment', 'eventsbyrsquare-core'), 'alignment', 'left');
 
-                    $this->addCheckboxParam(__('Enable logo link', 'igxhealth-core'), 'enable_logo_link', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Enable logo link', 'eventsbyrsquare-core'), 'enable_logo_link', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '', [
-                        'description' => __( "Determine whether the logo should be linkable or not. {$this->futherQuestion}", 'igxhealth-core' )
+                        'description' => __( "Determine whether the logo should be linkable or not. {$this->futherQuestion}", 'eventsbyrsquare-core' )
                     ]);
 
-                    $this->addLinkParam(__('Logo Link', 'igxhealth-core'), 'logo_link', '', [
+                    $this->addLinkParam(__('Logo Link', 'eventsbyrsquare-core'), 'logo_link', '', [
                         'admin_label'   => false,
                         'dependency'    => [
                             'element'   => 'enable_logo_link',

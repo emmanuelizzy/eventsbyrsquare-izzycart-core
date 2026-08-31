@@ -61,64 +61,64 @@ if( ! class_exists('ICoreInfoBanner') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'iCore Info Banner', 'igxhealth-core' ),
+                'name'                      => __( 'iCore Info Banner', 'eventsbyrsquare-core' ),
                 'description'               => 'Add icore info banner element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addDropdownParam(__('Image source', 'igxhealth-core'), 'source', [
-                        __('Media Library', 'igxhealth-core')   => 'media_library',
-                        __('External Link', 'igxhealth-core')   => 'ext_link',
-                        __('Featured Image', 'igxhealth-core')  => 'featured_image',
+                    $this->addDropdownParam(__('Image source', 'eventsbyrsquare-core'), 'source', [
+                        __('Media Library', 'eventsbyrsquare-core')   => 'media_library',
+                        __('External Link', 'eventsbyrsquare-core')   => 'ext_link',
+                        __('Featured Image', 'eventsbyrsquare-core')  => 'featured_image',
                     ], 'media_library');
 
-                    $this->addImageParam(__('Select Image', 'igxhealth-core'), 'image', '', [
+                    $this->addImageParam(__('Select Image', 'eventsbyrsquare-core'), 'image', '', [
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
-                        'description'   => __('Select image from media library.', 'igxhealth-core'),
+                        'description'   => __('Select image from media library.', 'eventsbyrsquare-core'),
                         'dependency'    => [
                             'element' => 'source',
                             'value'   => ['media_library'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('External link', 'igxhealth-core'), 'external_image_link', '', [
-                        'description' => __('Select external link.', 'igxhealth-core'),
+                    $this->addTextParam(__('External link', 'eventsbyrsquare-core'), 'external_image_link', '', [
+                        'description' => __('Select external link.', 'eventsbyrsquare-core'),
                         'dependency' => [
                             'element' => 'source',
                             'value'   => ['ext_link'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Image size', 'igxhealth-core'), 'image_size', 'full', [
-                        'description' => __('Enter image size (Example: "thumbnail", "medium", "large", "full" or other sizes defined by theme). Alternatively enter size in pixels (Example: 200x100 (Width x Height)).', 'igxhealth-core')
+                    $this->addTextParam(__('Image size', 'eventsbyrsquare-core'), 'image_size', 'full', [
+                        'description' => __('Enter image size (Example: "thumbnail", "medium", "large", "full" or other sizes defined by theme). Alternatively enter size in pixels (Example: 200x100 (Width x Height)).', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Title', 'igxhealth-core'), 'title', '', [
+                    $this->addTextParam(__('Title', 'eventsbyrsquare-core'), 'title', '', [
                         'admin_label' =>  true
                     ]);
 
-                    $this->addWysiwygParam(__('Content', 'igxhealth-core'), '', []);
+                    $this->addWysiwygParam(__('Content', 'eventsbyrsquare-core'), '', []);
 
-                    $this->addSpacingParam(__('Padding', 'igxhealth-core'), 'bx_padding', '40px|40px|40px|40px');
+                    $this->addSpacingParam(__('Padding', 'eventsbyrsquare-core'), 'bx_padding', '40px|40px|40px|40px');
 
-                    $this->addSpacingParam(__('Border radius', 'igxhealth-core'), 'border_radius', '20px|20px|20px|20px');
+                    $this->addSpacingParam(__('Border radius', 'eventsbyrsquare-core'), 'border_radius', '20px|20px|20px|20px');
 
                     // Image Sizing Group Settings
-                    $this->addTextParam(__('Min Height', 'igxhealth-core'), 'min_height', '560px', [
-                        'group' => __('Image Sizing', 'igxhealth-core')
+                    $this->addTextParam(__('Min Height', 'eventsbyrsquare-core'), 'min_height', '560px', [
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addDropdownParam(__('Background Size', 'igxhealth-core'), 'background_size', [
-                        __('Cover', 'igxhealth-core')    => 'cover',
-                        __('Contain', 'igxhealth-core')  => 'contain',
-                        __('Normal', 'igxhealth-core')   => 'normal',
+                    $this->addDropdownParam(__('Background Size', 'eventsbyrsquare-core'), 'background_size', [
+                        __('Cover', 'eventsbyrsquare-core')    => 'cover',
+                        __('Contain', 'eventsbyrsquare-core')  => 'contain',
+                        __('Normal', 'eventsbyrsquare-core')   => 'normal',
                     ], 'cover', [
-                        'group' => __('Image Sizing', 'igxhealth-core')
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
                     ]);
 
 
-                    $this->addTextParam(__('Background Position', 'igxhealth-core'), 'background_pos', 'center center', [
-                        'group' => __('Image Sizing', 'igxhealth-core')
+                    $this->addTextParam(__('Background Position', 'eventsbyrsquare-core'), 'background_pos', 'center center', [
+                        'group' => __('Image Sizing', 'eventsbyrsquare-core')
                     ]);
 
                     // Styling Group Settings

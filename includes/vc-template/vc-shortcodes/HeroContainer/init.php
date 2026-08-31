@@ -11,7 +11,7 @@ if( ! class_exists('HeroContainer') ) {
         public function setUpAtts(): array
         {
             return [
-                'title'                             => __('Hero title', 'igxhealth-core'),
+                'title'                             => __('Hero title', 'eventsbyrsquare-core'),
                 'content_alignment'                 => 'bottom',
                 'enable_overlay'                    => '_yes',
                 'overlay_background'                => 'linear-gradient(180deg, rgba(32, 65, 102, 0) 0%, #061930 100%)',
@@ -21,7 +21,7 @@ if( ! class_exists('HeroContainer') ) {
                 'hero_container_padding'            => '112px|64px|112px|64px',
                 'enable_button'                     => '_yes',
                 'button_link'                       => '',
-                'button_text'                       => __('Get Started', 'igxhealth-core'),
+                'button_text'                       => __('Get Started', 'eventsbyrsquare-core'),
                 'button_padding'                    => '12px|32px|12px|32px',
                 'button_background_color'           => '#000000',
                 'button_text_color'                 => '#FFFFFF',
@@ -34,7 +34,7 @@ if( ! class_exists('HeroContainer') ) {
 
                 'sec_image'                         => '',
                 'sec_image_2x'                      => '',
-                'sec_card_title'                    => __('Credit Application', 'igxhealth-core'),
+                'sec_card_title'                    => __('Credit Application', 'eventsbyrsquare-core'),
                 'sec_check_icon'                    => 'remixicons-checkbox-circle-fill',
                 'sec_check_icon_size'               => 40,
                 'sec_card_title_size'               => '18px|27px|700',
@@ -85,99 +85,99 @@ if( ! class_exists('HeroContainer') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'RPay Hero Container', 'igxhealth-core' ),
+                'name'                      => __( 'RPay Hero Container', 'eventsbyrsquare-core' ),
                 'description'               => 'Add remedialpay hero container to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addTextParam(__('Hero heading', 'igxhealth-core'), 'title', '', ['admin_label' => false]);
+                    $this->addTextParam(__('Hero heading', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => false]);
 
-                    $this->addWysiwygParam(__('Hero content', 'igxhealth-core'), __('Hero content here...', 'igxhealth-core'));
+                    $this->addWysiwygParam(__('Hero content', 'eventsbyrsquare-core'), __('Hero content here...', 'eventsbyrsquare-core'));
 
-                    $this->addDropdownParam(__('Content alignment', 'igxhealth-core'), 'content_alignment', [
-                        __('Top', 'igxhealth-core')       => 'top',
-                        __('Middle', 'igxhealth-core')    => 'middle',
-                        __('Bottom', 'igxhealth-core')    => 'bottom',
+                    $this->addDropdownParam(__('Content alignment', 'eventsbyrsquare-core'), 'content_alignment', [
+                        __('Top', 'eventsbyrsquare-core')       => 'top',
+                        __('Middle', 'eventsbyrsquare-core')    => 'middle',
+                        __('Bottom', 'eventsbyrsquare-core')    => 'bottom',
                     ], 'bottom');
 
-                    $this->addSeparator(__('Overlay Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Overlay Settings', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable overlay', 'igxhealth-core'), 'enable_overlay', [
-                        __('Yes', 'igxhealth-core')  => '_yes',
+                    $this->addCheckboxParam(__('Enable overlay', 'eventsbyrsquare-core'), 'enable_overlay', [
+                        __('Yes', 'eventsbyrsquare-core')  => '_yes',
                     ], '_yes');
 
-                    $this->addTextareaParam(__('Overlay background color', 'igxhealth-core'), 'overlay_background', 'linear-gradient(180deg, rgba(32, 65, 102, 0) 0%, #061930 100%)', [
+                    $this->addTextareaParam(__('Overlay background color', 'eventsbyrsquare-core'), 'overlay_background', 'linear-gradient(180deg, rgba(32, 65, 102, 0) 0%, #061930 100%)', [
                         'depedency' => [
                             'element'   => 'enable_overlay',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addSeparator(__('Gap Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Gap Settings', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Title gap', 'igxhealth-core'), 'title_gap', 24, 0, 500, 'px');
+                    $this->addNumberParam(__('Title gap', 'eventsbyrsquare-core'), 'title_gap', 24, 0, 500, 'px');
 
-                    $this->addNumberParam(__('Content gap', 'igxhealth-core'), 'content_gap', 24, 0, 500, 'px');
+                    $this->addNumberParam(__('Content gap', 'eventsbyrsquare-core'), 'content_gap', 24, 0, 500, 'px');
 
-                    $this->addNumberParam(__('Container height', 'igxhealth-core'), 'hero_container_height', 884, 400, 2000, 'px');
+                    $this->addNumberParam(__('Container height', 'eventsbyrsquare-core'), 'hero_container_height', 884, 400, 2000, 'px');
 
-                    $this->addSpacingParam(__('Container padding', 'igxhealth-core'), 'hero_container_padding', '112px|64px|112px|64px');
+                    $this->addSpacingParam(__('Container padding', 'eventsbyrsquare-core'), 'hero_container_padding', '112px|64px|112px|64px');
 
-                    $this->addSeparator(__('Button Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Button Settings', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable button', 'igxhealth-core'), 'enable_button', [
-                        __('Yes', 'igxhealth-core')  => '_yes',
+                    $this->addCheckboxParam(__('Enable button', 'eventsbyrsquare-core'), 'enable_button', [
+                        __('Yes', 'eventsbyrsquare-core')  => '_yes',
                     ], '_yes');
 
-                    $this->addLinkParam(__('Button link', 'igxhealth-core'), 'button_link', '', [
+                    $this->addLinkParam(__('Button link', 'eventsbyrsquare-core'), 'button_link', '', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addTextParam(__('Button text', 'igxhealth-core'), 'button_text', __('Get Started', 'igxhealth-core'), [
+                    $this->addTextParam(__('Button text', 'eventsbyrsquare-core'), 'button_text', __('Get Started', 'eventsbyrsquare-core'), [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addSpacingParam(__('Button padding', 'igxhealth-core'), 'button_padding', '12px|32px|12px|32px', [
+                    $this->addSpacingParam(__('Button padding', 'eventsbyrsquare-core'), 'button_padding', '12px|32px|12px|32px', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addColorParam(__('Button background color', 'igxhealth-core'), 'button_background_color', '#000000', [
+                    $this->addColorParam(__('Button background color', 'eventsbyrsquare-core'), 'button_background_color', '#000000', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addColorParam(__('Button background color (Hover)', 'igxhealth-core'), 'button_hover_background_color', '#000000', [
+                    $this->addColorParam(__('Button background color (Hover)', 'eventsbyrsquare-core'), 'button_hover_background_color', '#000000', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addColorParam(__('Button text color', 'igxhealth-core'), 'button_text_color', '#FFFFFF', [
+                    $this->addColorParam(__('Button text color', 'eventsbyrsquare-core'), 'button_text_color', '#FFFFFF', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addColorParam(__('Button text color (Hover)', 'igxhealth-core'), 'button_hover_text_color', '#FFFFFF', [
+                    $this->addColorParam(__('Button text color (Hover)', 'eventsbyrsquare-core'), 'button_hover_text_color', '#FFFFFF', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
                         ]
                     ]);
 
-                    $this->addNumberParam(__('Button border radius', 'igxhealth-core'), 'button_border_radius', 4, 0, 100, 'px', [
+                    $this->addNumberParam(__('Button border radius', 'eventsbyrsquare-core'), 'button_border_radius', 4, 0, 100, 'px', [
                         'depedency' => [
                             'element'   => 'enable_button',
                             'value'     => '_yes'
@@ -185,99 +185,99 @@ if( ! class_exists('HeroContainer') ) {
                     ]);
 
                     // Main Image Group Settings
-                    $this->addImageParam(__('Upload image', 'igxhealth-core'), 'image', '', [
+                    $this->addImageParam(__('Upload image', 'eventsbyrsquare-core'), 'image', '', [
                         'holder'    => 'img',
                         'class'     => 'icore_attach_image',
-                        'group'     => __('Main Image', 'igxhealth-core'),
+                        'group'     => __('Main Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addImageParam(__('Upload retina image', 'igxhealth-core'), 'image_2x', '', [
-                        'group'     => __('Main Image', 'igxhealth-core'),
-                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'igxhealth-core'),
+                    $this->addImageParam(__('Upload retina image', 'eventsbyrsquare-core'), 'image_2x', '', [
+                        'group'     => __('Main Image', 'eventsbyrsquare-core'),
+                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'eventsbyrsquare-core'),
                     ]);
 
 
                     // Secondary Image Group Settings
-                    $this->addImageParam(__('Upload image', 'igxhealth-core'), 'sec_image', '', [
+                    $this->addImageParam(__('Upload image', 'eventsbyrsquare-core'), 'sec_image', '', [
                         'holder'    => 'img',
                         'class'     => 'icore_attach_image',
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addImageParam(__('Upload retina image', 'igxhealth-core'), 'sec_image_2x', '', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
-                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'igxhealth-core'),
+                    $this->addImageParam(__('Upload retina image', 'eventsbyrsquare-core'), 'sec_image_2x', '', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
+                        'description' => __('Upload the image ensuring the size it twice the size of the image.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addTextParam(__('Card title', 'igxhealth-core'), 'sec_card_title', __('Credit Application', 'igxhealth-core'), [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addTextParam(__('Card title', 'eventsbyrsquare-core'), 'sec_card_title', __('Credit Application', 'eventsbyrsquare-core'), [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addIconManagerParam(__('Icon', 'igxhealth-core'), 'sec_card_icon', 'remixicons-checkbox-circle-fill', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
-                        'description' => __('Select an icon from the list.', 'igxhealth-core'),
+                    $this->addIconManagerParam(__('Icon', 'eventsbyrsquare-core'), 'sec_card_icon', 'remixicons-checkbox-circle-fill', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
+                        'description' => __('Select an icon from the list.', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSeparator(__('Size Settings', 'igxhealth-core'), '', __('Secondary Image', 'igxhealth-core'));
+                    $this->addSeparator(__('Size Settings', 'eventsbyrsquare-core'), '', __('Secondary Image', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Icon size', 'igxhealth-core'),'sec_card_icon_size', 40, 12, 512, 'px', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addNumberParam(__('Icon size', 'eventsbyrsquare-core'),'sec_card_icon_size', 40, 12, 512, 'px', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addFontSizer(__('Card title size', 'igxhealth-core'),'sec_card_title_size', '18px|27px|700', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addFontSizer(__('Card title size', 'eventsbyrsquare-core'),'sec_card_title_size', '18px|27px|700', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSpacingParam(__('Card padding', 'igxhealth-core'),'sec_card_padding', '24px|24px|24px|24px', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addSpacingParam(__('Card padding', 'eventsbyrsquare-core'),'sec_card_padding', '24px|24px|24px|24px', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Card border radius', 'igxhealth-core'),'sec_card_border_radius', 16, 0, 100, 'px', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addNumberParam(__('Card border radius', 'eventsbyrsquare-core'),'sec_card_border_radius', 16, 0, 100, 'px', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addNumberParam(__('Card image border radius', 'igxhealth-core'),'sec_image_border_radius', 16, 0, 100, 'px', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addNumberParam(__('Card image border radius', 'eventsbyrsquare-core'),'sec_image_border_radius', 16, 0, 100, 'px', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSeparator(__('Color Settings', 'igxhealth-core'), '', __('Secondary Image', 'igxhealth-core'));
+                    $this->addSeparator(__('Color Settings', 'eventsbyrsquare-core'), '', __('Secondary Image', 'eventsbyrsquare-core'));
 
-                    $this->addColorParam(__('Card background color', 'igxhealth-core'), 'sec_check_card_bg_color', '#FFFFFF', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card background color', 'eventsbyrsquare-core'), 'sec_check_card_bg_color', '#FFFFFF', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card title color', 'igxhealth-core'), 'sec_card_title_color', '#000000', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card title color', 'eventsbyrsquare-core'), 'sec_card_title_color', '#000000', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card icon color', 'igxhealth-core'), 'sec_check_icon_color', '#7CCF24', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card icon color', 'eventsbyrsquare-core'), 'sec_check_icon_color', '#7CCF24', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Image border color', 'igxhealth-core'), 'sec_image_border_color', 'rgba(0, 0, 0, 0.1)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Image border color', 'eventsbyrsquare-core'), 'sec_image_border_color', 'rgba(0, 0, 0, 0.1)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card inner shadow color', 'igxhealth-core'), 'sec_card_inner_shadow_color', 'rgba(0, 0, 0, 0.2)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card inner shadow color', 'eventsbyrsquare-core'), 'sec_card_inner_shadow_color', 'rgba(0, 0, 0, 0.2)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card drop shadow color', 'igxhealth-core'), 'sec_card_drop_shadow_color', 'rgba(0, 0, 0, 0.3)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card drop shadow color', 'eventsbyrsquare-core'), 'sec_card_drop_shadow_color', 'rgba(0, 0, 0, 0.3)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSeparator(__('Shimmer Color Settings', 'igxhealth-core'), '', __('Secondary Image', 'igxhealth-core'));
+                    $this->addSeparator(__('Shimmer Color Settings', 'eventsbyrsquare-core'), '', __('Secondary Image', 'eventsbyrsquare-core'));
 
-                    $this->addColorParam(__('Card shimmer color 1', 'igxhealth-core'), 'sec_card_shimmer_color_1', 'rgba(0, 0, 0, 0.08)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card shimmer color 1', 'eventsbyrsquare-core'), 'sec_card_shimmer_color_1', 'rgba(0, 0, 0, 0.08)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card shimmer color 2', 'igxhealth-core'), 'sec_card_shimmer_color_2', 'rgba(0, 0, 0, 0.16)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card shimmer color 2', 'eventsbyrsquare-core'), 'sec_card_shimmer_color_2', 'rgba(0, 0, 0, 0.16)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addColorParam(__('Card shimmer color 3', 'igxhealth-core'), 'sec_card_shimmer_color_3', 'rgba(0, 0, 0, 0.05)', [
-                        'group'     => __('Secondary Image', 'igxhealth-core'),
+                    $this->addColorParam(__('Card shimmer color 3', 'eventsbyrsquare-core'), 'sec_card_shimmer_color_3', 'rgba(0, 0, 0, 0.05)', [
+                        'group'     => __('Secondary Image', 'eventsbyrsquare-core'),
                     ]);
                 }),
             ]);

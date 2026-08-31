@@ -54,35 +54,35 @@ if( ! class_exists('SocialMediaIcon') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Social Media Icon', 'igxhealth-core' ),
+                'name'                      => __( 'Social Media Icon', 'eventsbyrsquare-core' ),
                 'description'               => 'Add social media icon to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addIconManagerParam(__('Icon', 'igxhealth-core'), 'icon', '');
+                    $this->addIconManagerParam(__('Icon', 'eventsbyrsquare-core'), 'icon', '');
 
-                    $this->addNumberParam(__('Icon size', 'igxhealth-core'), 'icon_size', 24, 1, 200, 'px');
+                    $this->addNumberParam(__('Icon size', 'eventsbyrsquare-core'), 'icon_size', 24, 1, 200, 'px');
 
-                    $this->addLinkParam(__('Link', 'igxhealth-core'), 'link', '');
+                    $this->addLinkParam(__('Link', 'eventsbyrsquare-core'), 'link', '');
 
-                    $this->addTextParam(__('Link title', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Link title', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
-                    $this->addSeparator(__('Typography', 'igxhealth-core'));
+                    $this->addSeparator(__('Typography', 'eventsbyrsquare-core'));
 
-                    $this->addFontSizer(__('Size', 'igxhealth-core'), 'size', '14px|21px|400', [
-                        'description' => __('Select the font size, line height and font weight for this title', 'igxhealth-core'),
+                    $this->addFontSizer(__('Size', 'eventsbyrsquare-core'), 'size', '14px|21px|400', [
+                        'description' => __('Select the font size, line height and font weight for this title', 'eventsbyrsquare-core'),
                     ]);
 
-                    $this->addSeparator(__('Color', 'igxhealth-core'));
+                    $this->addSeparator(__('Color', 'eventsbyrsquare-core'));
 
-                    $this->addColorParam(__('Text color', 'igxhealth-core'), 'text_color', '#000000');
+                    $this->addColorParam(__('Text color', 'eventsbyrsquare-core'), 'text_color', '#000000');
 
-                    $this->addColorParam(__('Icon color', 'igxhealth-core'), 'icon_color', '#000000');
+                    $this->addColorParam(__('Icon color', 'eventsbyrsquare-core'), 'icon_color', '#000000');
 
-                    $this->addSeparator(__('Styling', 'igxhealth-core'));
+                    $this->addSeparator(__('Styling', 'eventsbyrsquare-core'));
 
-                    $this->addSpacingParam(__('Padding', 'igxhealth-core'), 'link_padding', '8px|0px|8px|0px');
+                    $this->addSpacingParam(__('Padding', 'eventsbyrsquare-core'), 'link_padding', '8px|0px|8px|0px');
 
-                    $this->addNumberParam(__('Gap', 'igxhealth-core'), 'icon_text_gap', 12, 0, 100, 'px');
+                    $this->addNumberParam(__('Gap', 'eventsbyrsquare-core'), 'icon_text_gap', 12, 0, 100, 'px');
 
                 }),
             ]);

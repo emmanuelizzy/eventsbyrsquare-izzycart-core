@@ -12,6 +12,7 @@ if( ! class_exists('ICoreTextBlock') ) {
             return [
                 'color'         => '#000000',
                 'alignment'     => 'left',
+                'size'          => '16px|21px|400',
 
                 'section_id'    => '',
                 'extracss'      => '',
@@ -60,6 +61,10 @@ if( ! class_exists('ICoreTextBlock') ) {
                     $this->addAlignmentParam(__('Alignment', 'izzycart-core'), 'alignment', 'left');
 
                     $this->addColorParam(__('Color', 'izzycart-core'), 'color', '#000000', []);
+
+                    $this->addFontSizer(__('Size', 'izzycart-core'), 'size', '16px|21px|400', [
+                        'description' => __('Select the font size, line height and font weight for this title', 'izzycart-core'),
+                    ]);
 
                     $this->addSectionIdParam('', [
                         'group' => __( 'General', 'izzycart-core' ),
@@ -113,35 +118,44 @@ if( ! class_exists('ICoreTextBlock') ) {
             ?>
             <div id="<?php echo $dynamicId; ?>" class="icore-text-block-container<?php echo (!empty($preparedCss)) ? ' '.$preparedCss : ''; ?><?php echo (!empty($cssClass)) ? ' '.esc_attr( $cssClass ) : ''; ?>" style="<?php echo $styleProps; ?>">
                 <div class="icore-text-block-container__wrap">
-                    <?php echo wpautop($content); ?>
+                    <?php echo wpautop(do_shortcode($content)); ?>
                 </div>
                 <span iCoreHidden>
-                    <style type="text/css" id="<?php echo $dynamicId; ?>-css"><?php echo $this->compileStyling($dynamicId) ?></style>
+                    <style type="text/css" id="<?php echo $dynamicId; ?>-css"><?php echo $this->compileStyling($dynamicId, $params) ?></style>
                 </span>
             </div>
             <?php
             return ob_get_clean();
         }
 
-        private function compileStyling(string $dynamicId)
+        private function compileStyling(string $dynamicId, array $params)
         {
+            if (is_array($params) && count($params)) {
+                extract($params);
+            }
+
+            $sizerObj = $this->helper->resolveFontSizer($size);
+
             $css = "
                 .icore-text-block-container {
                     margin-bottom: 35px;
                 }
                 #{$dynamicId} > .icore-text-block-container__wrap {
                     color: var(--icore-text-color);
+                    font-size: {$sizerObj->font_size};
+                    line-height: {$sizerObj->line_height};
+                    font-weight: {$sizerObj->font_weight};
                 }
-                .icore-info-box-align--left {
+                #{$dynamicId}.icore-text-block-container.icore-info-box-align--left {
                     text-align: left;
                 }
-                .icore-info-box-align--center {
+                #{$dynamicId}.icore-text-block-container.icore-info-box-align--center {
                     text-align: center;
                 }
-                .icore-info-box-align--right {
+                #{$dynamicId}.icore-text-block-container.icore-info-box-align--right {
                     text-align: right;
                 }
-                .icore-info-box-align--justify {
+                #{$dynamicId}.icore-text-block-container.icore-info-box-align--justify {
                     text-align: justify;
                 }
             ";

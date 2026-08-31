@@ -3,6 +3,9 @@
 .bsf-update-nag {
   display: none;
 }
+#redux-add-widget {
+  display: none !important;
+}
 #toplevel_page_the7-dashboard .wp-menu-image:before {
   font-family: dashicons !important;
   content: "" !important;

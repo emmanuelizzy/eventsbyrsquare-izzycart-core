@@ -12,7 +12,7 @@ if ( ! class_exists('EnqueueScripts') ) {
     class EnqueueScripts
     {
 
-        public $prefix = 'hausofhair';
+        public $prefix = 'igxtrust';
 
         public $afterScripts = [];
 
@@ -154,18 +154,12 @@ if ( ! class_exists('EnqueueScripts') ) {
         public function registerGlobalFrontendCss()
         {
             wp_enqueue_style(
-                "{$this->prefix}-general-san-font-css",
-                IzzycartCore()->plugin_url() . "assets/fonts/general-sans/css/general-sans.css",
-                array(), '1.0.0', 'all'
-            );
-
-            wp_enqueue_style(
                 "{$this->prefix}-frontend-css",
                 IzzycartCore()->plugin_url() . "assets/css/frontend-css{$this->assetType()}.css",
                 array(
                     "the7-css-vars",
                     "dt-custom",
-                ), '1.0.1', 'all'
+                ), '1.0.0', 'all'
             );
         }
 

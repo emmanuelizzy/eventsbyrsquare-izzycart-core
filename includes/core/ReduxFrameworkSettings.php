@@ -41,7 +41,7 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
          */
         public function __construct()
         {
-            $this->optionKey = 'igxhealth_global_config';
+            $this->optionKey = 'eventsbyrsquare_global_config';
             $this->version = 'v1.0.0';
 
             $this->ksesExceptions = [
@@ -79,34 +79,58 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
          */
         private function setupReduxSettingOptions(): void
         {
-            // \Redux::set_section($this->optionKey, [
-            //     'title'  => esc_html__( 'General', 'igxhealth-core' ),
-            //     'id'     => 'general-settings',
-            //     'desc'   => esc_html__( 'General settings.', 'igxhealth-core' ),
-            //     'icon'   => 'el el-cog',
-            //     'fields' => [
-            //         [
-            //             'id'                => 'rpay_app_url',
-            //             'type'              => 'text',
-            //             'title'             => esc_html__( 'RemedialPay App URL', 'igxhealth-core' ),
-            //             'desc'              => esc_html__( 'Enter the url of the Remedial pay application', 'igxhealth-core' ),
-            //             'default'           => '',
-            //         ],
-            //     ],
-            // ]);
+            \Redux::set_section($this->optionKey, [
+                'title'  => esc_html__( 'General', 'eventsbyrsquare-core' ),
+                'id'     => 'general-settings',
+                'desc'   => esc_html__( 'General settings.', 'eventsbyrsquare-core' ),
+                'icon'   => 'el el-cog',
+                'fields' => [
+                    [
+                        'id'       => 'email_logo',
+                        'type'     => 'media',
+                        'title'    => esc_html__('Email Logo', 'eventsbyrsquare-core'),
+                        'desc'     => esc_html__('Select the logo to be used for email template', 'eventsbyrsquare-core'),
+                        'default'  => [],
+                    ],
+                    [
+                        'id'       => 'vendor_form_reuseable_id',
+                        'type'     => 'select',
+                        'title'    => esc_html__('Select Vendor Modal Content', 'eventsbyrsquare-core'),
+                        'desc'     => esc_html__('The selected reuseable will be used to render vendor form modal content', 'eventsbyrsquare-core'),
+                        'options'  => $this->getReuseablePostTypeOptions(),
+                        'default'  => '',
+                    ],
+                    [
+                        'id'       => 'vendor_form_thankyou_reuseable_id',
+                        'type'     => 'select',
+                        'title'    => esc_html__('Select Vendor Thank You Content', 'eventsbyrsquare-core'),
+                        'desc'     => esc_html__('The selected reuseable will be used to render vendor form modal content', 'eventsbyrsquare-core'),
+                        'options'  => $this->getReuseablePostTypeOptions(),
+                        'default'  => '',
+                    ],
+                    [
+                        'id'       => 'client_form_thankyou_reuseable_id',
+                        'type'     => 'select',
+                        'title'    => esc_html__('Select Client Thank You Content', 'eventsbyrsquare-core'),
+                        'desc'     => esc_html__('The selected reuseable will be used to render vendor form modal content', 'eventsbyrsquare-core'),
+                        'options'  => $this->getReuseablePostTypeOptions(),
+                        'default'  => '',
+                    ],
+                ],
+            ]);
 
             \Redux::set_section($this->optionKey, [
-                'title'  => esc_html__( 'WhatsApp Chat', 'igxhealth-core' ),
+                'title'  => esc_html__( 'WhatsApp Chat', 'eventsbyrsquare-core' ),
                 'id'     => 'whatsapp-chat',
-                'desc'   => esc_html__( 'WhatsApp Chat settings.', 'igxhealth-core' ),
+                'desc'   => esc_html__( 'WhatsApp Chat settings.', 'eventsbyrsquare-core' ),
                 'icon'   => 'el el-phone-alt',
                 'fields' => [
                     [
                         'id'                => 'enable_whatsapp_chat',
                         'type'              => 'switch',
-                        'title'             => esc_html__( 'Enable WhatsApp Chat', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on the frontend.', 'igxhealth-core' ),
-                        'subtitle'          => esc_html__( 'Enable WhatsApp Chat', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Enable WhatsApp Chat', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on the frontend.', 'eventsbyrsquare-core' ),
+                        'subtitle'          => esc_html__( 'Enable WhatsApp Chat', 'eventsbyrsquare-core' ),
                         'on'                => 'Yes',
                         'off'               => 'No',
                         'default'           => true,
@@ -115,24 +139,24 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                     [
                         'id'                => 'whatsapp_number',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'WhatsApp Number', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'WhatsApp number like that 919806886806 (with country code but without any plus, preceding zero, hyphen, brackets, space)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Number', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'WhatsApp number like that 919806886806 (with country code but without any plus, preceding zero, hyphen, brackets, space)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                         'validate_callback' => [$this, 'validateSingleNumeric']
                     ],
                     [
                         'id'                => 'whatsapp_default_message',
                         'type'              => 'textarea',
-                        'title'             => esc_html__( 'WhatsApp Default Message', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enter the default message.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Default Message', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enter the default message.', 'eventsbyrsquare-core' ),
                         'default'           => 'I\'m inquiring about a Edenbrooks listing'
                     ],
                     [
                         'id'                => 'whatsapp_icon_dimensions',
                         'type'              => 'dimensions',
                         'units'             => array('px', 'em'),
-                        'title'             => esc_html__( 'WhatsApp Chat Icon Dimension', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enter the width and height for the WhatsApp chat icon.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Chat Icon Dimension', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enter the width and height for the WhatsApp chat icon.', 'eventsbyrsquare-core' ),
                         'default'           => array(
                             'width'     => '60',
                             'height'    => '60',
@@ -143,8 +167,8 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                         'id'                => 'whatsapp_icon_left_offset',
                         'type'              => 'dimensions',
                         'units'             => array('px'),
-                        'title'             => esc_html__( 'WhatsApp Chat Icon Right Offset', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enter the distance at which the WhatsApp icon will be pushed from the right', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Chat Icon Right Offset', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enter the distance at which the WhatsApp icon will be pushed from the right', 'eventsbyrsquare-core' ),
                         'width'             => true,
                         'height'            => false,
                         'mode'           => array(
@@ -159,8 +183,8 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                         'id'                => 'whatsapp_icon_left_bottom',
                         'type'              => 'dimensions',
                         'units'             => array('px'),
-                        'title'             => esc_html__( 'WhatsApp Chat Icon Bottom Offset', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enter the distance at which the WhatsApp icon will be pushed from the bottom', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Chat Icon Bottom Offset', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enter the distance at which the WhatsApp icon will be pushed from the bottom', 'eventsbyrsquare-core' ),
                         'width'             => true,
                         'height'            => false,
                         'mode'           => array(
@@ -180,8 +204,8 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                     [
                         'id'                => 'whatsapp_chat_display_desktop',
                         'type'              => 'switch',
-                        'title'             => esc_html__( 'Show WhatsApp Chat On Desktop?', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on desktop screens.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Show WhatsApp Chat On Desktop?', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on desktop screens.', 'eventsbyrsquare-core' ),
                         'on'                => 'Yes',
                         'off'               => 'No',
                         'default'           => true,
@@ -190,8 +214,8 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                     [
                         'id'                => 'whatsapp_chat_display_tablet',
                         'type'              => 'switch',
-                        'title'             => esc_html__( 'Show WhatsApp Chat On Tablet?', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on tablet screens.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Show WhatsApp Chat On Tablet?', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on tablet screens.', 'eventsbyrsquare-core' ),
                         'on'                => 'Yes',
                         'off'               => 'No',
                         'default'           => true,
@@ -200,8 +224,8 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
                     [
                         'id'                => 'whatsapp_chat_display_mobile',
                         'type'              => 'switch',
-                        'title'             => esc_html__( 'Show WhatsApp Chat On Mobile?', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on mobile screens.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Show WhatsApp Chat On Mobile?', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Enable the option to display whatsapp chat icon on mobile screens.', 'eventsbyrsquare-core' ),
                         'on'                => 'Yes',
                         'off'               => 'No',
                         'default'           => true,
@@ -216,31 +240,31 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
             ]);
 
             \Redux::set_section($this->optionKey, [
-                'title'  => esc_html__( 'Header & Footer Scripts', 'igxhealth-core' ),
+                'title'  => esc_html__( 'Header & Footer Scripts', 'eventsbyrsquare-core' ),
                 'id'     => 'header-footer-scripts',
                 'icon'   => 'el el-website',
                 'fields' => [
                     [
                         'id'                => 'header_scripts',
                         'type'              => 'ace_editor',
-                        'title'             => esc_html__( 'Header Scripts', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'These scripts will be printed in the `<head>` section.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Header Scripts', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'These scripts will be printed in the `<head>` section.', 'eventsbyrsquare-core' ),
                         'mode'              => 'html',
                         'theme'             => 'monokai',
                     ],
                     [
                         'id'                => 'body_scripts',
                         'type'              => 'ace_editor',
-                        'title'             => esc_html__( 'After Body Tag Scripts', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'These scripts will be printed just below the opening `<body>` tag.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'After Body Tag Scripts', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'These scripts will be printed just below the opening `<body>` tag.', 'eventsbyrsquare-core' ),
                         'mode'              => 'html',
                         'theme'             => 'monokai',
                     ],
                     [
                         'id'                => 'footer_scripts',
                         'type'              => 'ace_editor',
-                        'title'             => esc_html__( 'Footer Scripts', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'These scripts will be printed above the closing `</body>` tag.', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Footer Scripts', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'These scripts will be printed above the closing `</body>` tag.', 'eventsbyrsquare-core' ),
                         'mode'              => 'html',
                         'theme'             => 'monokai',
                     ],
@@ -248,75 +272,101 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
             ]);
 
             \Redux::set_section($this->optionKey, [
-                'title'  => esc_html__( 'Social Media Links', 'igxhealth-core' ),
+                'title'  => esc_html__( 'Social Media Links', 'eventsbyrsquare-core' ),
                 'id'     => 'social-media-links',
                 'icon'   => 'el el-link',
                 'fields' => [
                     [
                         'id'                => 'facebook_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Facebook Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Facebook Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Facebook Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Facebook Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'twitter_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Twitter Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Twitter Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Twitter Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Twitter Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'instagram_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Instagram Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Instagram Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Instagram Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Instagram Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'google_plus_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Google+ Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Google+ Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Google+ Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Google+ Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'linkedin_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'LinkedIn Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'LinkedIn Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'LinkedIn Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'LinkedIn Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'youtube_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'YouTube Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'YouTube Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'YouTube Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'YouTube Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'pinerest_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Pinerest Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Pinerest Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Pinerest Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Pinerest Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'whatsapp_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'WhatsApp Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'WhatsApp Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'WhatsApp Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'WhatsApp Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                     [
                         'id'                => 'tiktok_link',
                         'type'              => 'text',
-                        'title'             => esc_html__( 'Tiktok Link', 'igxhealth-core' ),
-                        'desc'              => esc_html__( 'Tiktok Social Media Icon Link. (must include http:// or https://)', 'igxhealth-core' ),
+                        'title'             => esc_html__( 'Tiktok Link', 'eventsbyrsquare-core' ),
+                        'desc'              => esc_html__( 'Tiktok Social Media Icon Link. (must include http:// or https://)', 'eventsbyrsquare-core' ),
                         'default'           => '',
                     ],
                 ]
             ]);
+        }
+
+        /**
+         * Get all testimonail taxonomy for dropdown options
+         *
+         * @return array
+         */
+        private function getReuseablePostTypeOptions() : array
+        {
+            $options = array();
+            $args = array(
+                'post_type'         => 'icore_reuseable',
+                'posts_per_page'    => -1,
+                'post_status'       => 'publish',
+                'fields'            => 'ids'
+            );
+
+            $custom_posts = get_posts($args);
+
+            if (!empty($custom_posts)) {
+                foreach ($custom_posts as $postId) {
+                    $options[$postId] = get_the_title($postId);
+                }
+            }
+
+            return $options;
         }
 
         /**
@@ -415,17 +465,17 @@ if ( ! class_exists('ReduxFrameworkSettings') ) {
         {
             return [
                 'opt_name'                  => $this->optionKey,
-                'display_name'              => esc_html__( 'Igxtelle Health Global Settings', 'igxhealth-core' ),
+                'display_name'              => esc_html__( 'Events By Rsquare Global Settings', 'eventsbyrsquare-core' ),
                 'display_version'           => $this->version,
                 'menu_type'                 => 'menu',
                 'page_priority'             => 2,
                 'page_permissions'          => 'manage_options',
                 'allow_sub_menu'            => false,
-                'page_slug'                 => 'igxhealth-global-settings',
+                'page_slug'                 => 'eventsbyrsquare-global-settings',
                 'open_expanded'             => false,
                 'global_variable'           => $this->optionKey,
-                'menu_title'                => esc_html__( 'IGXHealth Options', 'igxhealth-core' ),
-                'page_title'                => esc_html__( 'Igxtelle Health Options', 'igxhealth-core' ),
+                'menu_title'                => esc_html__( 'EventsByRsquare Options', 'eventsbyrsquare-core' ),
+                'page_title'                => esc_html__( 'EventsByRsquare Options', 'eventsbyrsquare-core' ),
                 'disable_google_fonts_link' => false,
                 'admin_bar'                 => false,
                 'dev_mode'                  => false,

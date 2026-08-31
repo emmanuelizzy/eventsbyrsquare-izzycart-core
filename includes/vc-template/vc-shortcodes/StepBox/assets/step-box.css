@@ -1,0 +1,274 @@
+.icore-step-box__inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  counter-reset: counter-01;
+}
+
+@media (max-width: 767px) {
+  .icore-step-box__inner {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    gap: 40px;
+  }
+}
+
+.icore-step-box-content-item {
+  z-index: 2;
+  -webkit-box-pack: inherit;
+      -ms-flex-pack: inherit;
+          justify-content: inherit;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  position: relative;
+  text-align: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 340px;
+  margin: 0 auto;
+}
+
+.icore-step-box-content-media-group {
+  display: -ms-grid;
+  display: grid;
+  place-items: center;
+  height: clamp(100px, 126.685px, 140px);
+  width: 100%;
+  border-radius: 20px;
+  -webkit-box-pack: inherit;
+      -ms-flex-pack: inherit;
+          justify-content: inherit;
+  z-index: 5;
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.icore-step-box-content-media-group:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 70%;
+  margin: auto;
+  width: 100%;
+  height: 1px;
+  background-image: -webkit-gradient(linear, left top, right top, color-stop(50%, #cba84e), color-stop(0, rgba(121, 235, 147, 0)));
+  background-image: linear-gradient(90deg, #cba84e 50%, rgba(121, 235, 147, 0) 0);
+  background-size: 20px 1px, 0px 0px, 0px 0px, 0px 0px;
+  background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  -webkit-animation: icore-running-lines 5s infinite linear;
+          animation: icore-running-lines 5s infinite linear;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  z-index: -1;
+}
+
+@media (max-width: 767px) {
+  .icore-step-box-content-media-group:before {
+    display: none !important;
+  }
+}
+
+.icore-step-box-content-media-group:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 114%;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--the7-accent-color);
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  z-index: -1;
+  background-color: #FFFFFF;
+  border-radius: 2.5em;
+}
+
+@media (max-width: 767px) {
+  .icore-step-box-content-media-group:after {
+    display: none !important;
+  }
+}
+
+.icore-step-box-content-image-wrapper {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.icore-step-box-content-image-wrapper:before {
+  backdrop-filter: blur(10px);
+  background: var(--the7-accent-color);
+  border: 2px solid #ffffff;
+  border-radius: 5px;
+  bottom: -12px;
+  color: #ffffff;
+  content: "0" counter(counter-01);
+  counter-increment: counter-01;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px;
+  position: absolute;
+  z-index: 1;
+}
+
+.icore-step-box-content-icon-wrapper, .icore-step-box-content-icon {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-pack: inherit;
+      -ms-flex-pack: inherit;
+          justify-content: inherit;
+}
+
+.icore-step-box-content-icon span {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  font-size: 2rem;
+  height: 1em;
+  line-height: 1;
+  padding: 5px;
+  position: relative;
+  text-align: center;
+  vertical-align: top;
+  width: 1em;
+  z-index: 0;
+  color: inherit;
+  font-size: inherit;
+  height: 1em;
+  width: 1em;
+  font-size: clamp(60px, 73.3424px, 80px);
+  color: #FFFFFF;
+  -webkit-filter: drop-shadow(0 0 30px var(--the7-accent-color));
+          filter: drop-shadow(0 0 30px var(--the7-accent-color));
+  -webkit-transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+  transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.icore-step-box-content-icon span svg {
+  fill: currentColor;
+  height: 1em;
+  width: 1em;
+  overflow: visible;
+}
+
+.icore-step-box-content-media-group > div {
+  -ms-grid-row: 1;
+  grid-area: 1 / -1;
+}
+
+.icore-step-box-content-media-group > div:not(:last-child) {
+  margin-bottom: 0;
+}
+
+.icore-step-box-content-image-wrapper {
+  background: var(--the7-accent-color);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: inherit;
+      -ms-flex-pack: inherit;
+          justify-content: inherit;
+  width: clamp(100px, 126.685px, 140px);
+  -webkit-transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+  transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.icore-step-box-content-image {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+}
+
+.icore-step-box-content-image img {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0;
+  -webkit-transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+  transition: 375ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.icore-step-box-content-detail-group {
+  position: relative;
+}
+
+.icore-step-box-content-title {
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.icore-step-box-content-title h5 {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 0px;
+  margin-bottom: 0;
+  text-transform: none;
+  color: #000000;
+}
+
+.icore-step-box-content-description {
+  position: relative;
+  z-index: 0;
+}
+
+.icore-step-box-content-description p {
+  margin-bottom: 0;
+}
+
+.icore-step-box-content-item:last-child .icore-step-box-content-media-group:before, .icore-step-box-content-item:last-child .icore-step-box-content-media-group:after {
+  display: none;
+}
+
+.icore-step-box-content-item:hover .icore-step-box-content-media-group .icore-step-box-content-image-wrapper .icore-step-box-content-image > img {
+  opacity: 0.2;
+}
+
+@-webkit-keyframes icore-running-lines {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 100px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+}
+
+@keyframes icore-running-lines {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 100px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+}

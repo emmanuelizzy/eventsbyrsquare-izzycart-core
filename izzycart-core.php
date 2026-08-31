@@ -4,13 +4,13 @@
 */
 
 /*
-Plugin Name: Igxtelle Health Core
-Description: This is a custom Igxtelle Health functions plugin. This plugin contains custom post types, elements for WPBakery Page Builder, and other advanced features.
+Plugin Name: Events By Rsquare Core
+Description: This is a custom Events By Rsquare functions plugin. This plugin contains custom post types, elements for WPBakery Page Builder, and other advanced features.
 Author: Izzycart
 Author URI: https://fiverr.com/izzycart
 Version: 1.0.0
 License: GPLv2 or later
-Text Domain: igxtelle-health-core
+Text Domain: eventsbyrsquare-core
 */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,7 +26,7 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
 
         private $version = '1.0.0';
 
-        private $pluginName = 'IgxHealth';
+        private $pluginName = 'EventsByRsquare';
 
         /**
          * Holds Enqueue Instance
@@ -139,9 +139,11 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
 
         public function onPluginsLoadedHook()
         {
-            $plugin_path = plugin_dir_path( __FILE__ );
-            require_once $plugin_path . 'includes/core/ReduxFrameworkSettings.php';
-            ReduxFrameworkSettings::make()->register();
+            add_action('init', function() {
+                $plugin_path = plugin_dir_path( __FILE__ );
+                require_once $plugin_path . 'includes/core/ReduxFrameworkSettings.php';
+                ReduxFrameworkSettings::make()->register();
+            }, 5);
         }
 
 		/**
@@ -152,7 +154,7 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
 		 * @return array
 		 */
 		public function plugin_version_in_body_class( $classes ) {
-			$classes[] = "igxhealth-core-v{$this->version}";
+			$classes[] = "eventsbyrsquare-core-v{$this->version}";
 
 			return $classes;
 		}
@@ -163,7 +165,7 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
 		 * @since 1.1.1
 		 */
 		public function load_plugin_textdomain() {
-			load_plugin_textdomain( 'igxtelle-health-core', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+			load_plugin_textdomain( 'eventsbyrsquare-core', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 		}
 
 		/**
@@ -228,7 +230,10 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
          */
         public function siteLogoUrl(): string
         {
-            return site_url('/');
+            $config = ICoreConfig();
+            $url = $config->email_logo['url'] ?? '';
+
+            return $url;
         }
 
         /**

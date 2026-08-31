@@ -54,43 +54,43 @@ if( ! class_exists('ICoreTeamCard') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'iCore Team Card', 'igxhealth-core' ),
+                'name'                      => __( 'iCore Team Card', 'eventsbyrsquare-core' ),
                 'description'               => 'Add icore team card to page',
                 'params'                    => $this->loadParam(function() {
-                    $this->addDropdownParam(__('Team Member', 'igxhealth-core'), 'team_id', $this->getTeamMemberOptions(), '', [
+                    $this->addDropdownParam(__('Team Member', 'eventsbyrsquare-core'), 'team_id', $this->getTeamMemberOptions(), '', [
                         'admin_label' => true,
-                        'description' => sprintf(__( 'This requires DT Teams module to work properly. %s', 'igxhealth-core' ), $this->futherQuestion ),
+                        'description' => sprintf(__( 'This requires DT Teams module to work properly. %s', 'eventsbyrsquare-core' ), $this->futherQuestion ),
                     ]);
 
-                    $this->addCheckboxParam(__( 'Show Button', 'igxhealth-core'), 'enable_button', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__( 'Show Button', 'eventsbyrsquare-core'), 'enable_button', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '', [
-                        'description' => __('Detemine if you want to allow the click option that show the button option on the card.', 'igxhealth-core')
+                        'description' => __('Detemine if you want to allow the click option that show the button option on the card.', 'eventsbyrsquare-core')
                     ]);
 
                     // Color Group Settings
-                    $this->addColorParam(__('Card Scheme Color', 'igxhealth-core'), 'card_scheme_color', '#024BA4', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Card Scheme Color', 'eventsbyrsquare-core'), 'card_scheme_color', '#024BA4', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Card Image Tint Color', 'igxhealth-core'), 'card_image_tint_color', '#024BA4', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Card Image Tint Color', 'eventsbyrsquare-core'), 'card_image_tint_color', '#024BA4', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Card Clip Background Color', 'igxhealth-core'), 'card_clip_color', '#f9fbff', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Card Clip Background Color', 'eventsbyrsquare-core'), 'card_clip_color', '#f9fbff', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Team Name Color', 'igxhealth-core'), 'team_name_color', '#FFFFFF', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Team Name Color', 'eventsbyrsquare-core'), 'team_name_color', '#FFFFFF', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addColorParam(__('Team Position Color', 'igxhealth-core'), 'team_position_color', '#FFFFFF', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addColorParam(__('Team Position Color', 'eventsbyrsquare-core'), 'team_position_color', '#FFFFFF', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
-                    $this->addTextParam(__('Card overlay background color', 'igxhealth-core'), 'card_overlay_bg_color', 'linear-gradient(180deg, rgba(0, 0, 0, 0) 55.91%, #000000 100%)', [
-                        'group' => __('Color', 'igxhealth-core')
+                    $this->addTextParam(__('Card overlay background color', 'eventsbyrsquare-core'), 'card_overlay_bg_color', 'linear-gradient(180deg, rgba(0, 0, 0, 0) 55.91%, #000000 100%)', [
+                        'group' => __('Color', 'eventsbyrsquare-core')
                     ]);
 
                 }),
@@ -162,7 +162,7 @@ if( ! class_exists('ICoreTeamCard') ) {
                 </div>
             <?php else : ?>
                 <div class="icore-team-card-empty-container">
-                    <span class="icore-team-card-empty__text"><?php echo __('Team member not found.', 'igxhealth-core'); ?></span>
+                    <span class="icore-team-card-empty__text"><?php echo __('Team member not found.', 'eventsbyrsquare-core'); ?></span>
                 </div>
             <?php endif; ?>
             <?php

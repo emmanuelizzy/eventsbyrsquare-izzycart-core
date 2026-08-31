@@ -52,12 +52,12 @@ if( ! class_exists('WorkshopCard') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'iCore Workshop Card', 'igxhealth-core' ),
+                'name'                      => __( 'iCore Workshop Card', 'eventsbyrsquare-core' ),
                 'description'               => 'Add icore workshop card to page',
                 'params'                    => $this->loadParam(function() {
-                    $this->addDropdownParam(__('Team Member', 'igxhealth-core'), 'project_id', $this->getProjectMemberOptions(), '', [
+                    $this->addDropdownParam(__('Team Member', 'eventsbyrsquare-core'), 'project_id', $this->getProjectMemberOptions(), '', [
                         'admin_label' => true,
-                        'description' => sprintf(__( 'This requires DT Portfolio module to work properly. %s', 'igxhealth-core' ), $this->futherQuestion ),
+                        'description' => sprintf(__( 'This requires DT Portfolio module to work properly. %s', 'eventsbyrsquare-core' ), $this->futherQuestion ),
                     ]);
                 }),
             ]);
@@ -114,7 +114,7 @@ if( ! class_exists('WorkshopCard') ) {
                 </div>
             <?php else : ?>
                 <div class="icore-workshop-card-empty-container">
-                    <span class="icore-workshop-card-empty__text"><?php echo __('Workshop not found.', 'igxhealth-core'); ?></span>
+                    <span class="icore-workshop-card-empty__text"><?php echo __('Workshop not found.', 'eventsbyrsquare-core'); ?></span>
                 </div>
             <?php endif; ?>
             <?php

@@ -46,11 +46,11 @@ if( ! class_exists('ICoreWidgetTitle') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Widget Title', 'igxhealth-core' ),
+                'name'                      => __( 'Widget Title', 'eventsbyrsquare-core' ),
                 'description'               => 'Add widget title to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addTextParam(__('Text', 'igxhealth-core'), 'title', '', ['admin_label' => true]);
+                    $this->addTextParam(__('Text', 'eventsbyrsquare-core'), 'title', '', ['admin_label' => true]);
 
                     // Styling Group Settings
                     $this->addSectionIdParam();

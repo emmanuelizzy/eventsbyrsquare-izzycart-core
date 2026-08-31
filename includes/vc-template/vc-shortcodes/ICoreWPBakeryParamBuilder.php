@@ -239,10 +239,10 @@ trait ICoreWPBakeryParamBuilder
         $this->paramBuilder[] = array_merge([
             'type'          => $type,
             'class'         => '',
-            'heading'       => __( 'Field title', 'igxhealth-core' ),
+            'heading'       => __( 'Field title', 'eventsbyrsquare-core' ),
             'param_name'    => $paramName,
             'admin_label'   => false,
-            'group'         => __('General', 'igxhealth-core'),
+            'group'         => __('General', 'eventsbyrsquare-core'),
         ], $params);
         return $this;
     }
@@ -298,6 +298,31 @@ trait ICoreWPBakeryParamBuilder
     }
 
     /**
+     * Add Ace Editor Textarea param
+     *
+     * @param string $title
+     * @param string $value
+     * @param array $options
+     * @return ICoreWPBakeryShortcode|ICoreWPBakeryShortCodesContainer
+     */
+    protected function addTextareaAceParam(string $title, string $value = '', array $options = [])
+    {
+        $mode = $options['mode'] ?? $options['settings']['mode'] ?? 'html';
+        unset($options['mode']);
+
+        $options['settings'] = array_merge(
+            ['mode' => $mode],
+            $options['settings'] ?? []
+        );
+
+        return $this->addParam('textarea_ace', 'content', array_merge([
+            'heading' => $title,
+            'value'   => $value,
+            'holder'  => 'div',
+        ], $options));
+    }
+
+    /**
      * Add Link param
      *
      * @param string $title
@@ -326,7 +351,7 @@ trait ICoreWPBakeryParamBuilder
     protected function addNumberParam(
         string $title,
         string $paramKey,
-        int $value,
+        int|float $value,
         int $min,
         int $max,
         string $suffix = 'px',
@@ -338,7 +363,7 @@ trait ICoreWPBakeryParamBuilder
             'value'     => $value,
             'min'       => $min,
             'max'       => $max,
-            'suffix'    => __($suffix, 'igxhealth-core'),
+            'suffix'    => __($suffix, 'eventsbyrsquare-core'),
         ], $options));
     }
 
@@ -423,7 +448,7 @@ trait ICoreWPBakeryParamBuilder
         return $this->addParam('ic_font_sizer', $paramKey, array_merge([
             'heading'       => $title,
             'value'         => $value,
-            'description'   => __('Set the font size, line height and font weight for this params.', 'igxhealth-core')
+            'description'   => __('Set the font size, line height and font weight for this params.', 'eventsbyrsquare-core')
         ], $options));
     }
 
@@ -485,15 +510,63 @@ trait ICoreWPBakeryParamBuilder
     ) {
 
         return $this->addDropdownParam($title, $paramKey, [
-            __('100', 'igxhealth-core')   => 100,
-            __('200', 'igxhealth-core')   => 200,
-            __('300', 'igxhealth-core')   => 300,
-            __('400', 'igxhealth-core')   => 400,
-            __('500', 'igxhealth-core')   => 500,
-            __('600', 'igxhealth-core')   => 600,
-            __('700', 'igxhealth-core')   => 700,
-            __('800', 'igxhealth-core')   => 800,
-            __('900', 'igxhealth-core')   => 900,
+            __('100', 'eventsbyrsquare-core')   => 100,
+            __('200', 'eventsbyrsquare-core')   => 200,
+            __('300', 'eventsbyrsquare-core')   => 300,
+            __('400', 'eventsbyrsquare-core')   => 400,
+            __('500', 'eventsbyrsquare-core')   => 500,
+            __('600', 'eventsbyrsquare-core')   => 600,
+            __('700', 'eventsbyrsquare-core')   => 700,
+            __('800', 'eventsbyrsquare-core')   => 800,
+            __('900', 'eventsbyrsquare-core')   => 900,
+        ], $default, $options);
+    }
+
+    /**
+     * Add background size params.
+     *
+     * @param string $title
+     * @param string $paramKey
+     * @param string $default
+     * @param array $options
+     * @return ICoreWPBakeryShortcode|ICoreWPBakeryShortCodesContainer
+     */
+    protected function addBackgroundSizeParam(
+        string $title,
+        string $paramKey,
+        string $default,
+        array $options = []
+    ) {
+
+        return $this->addDropdownParam($title, $paramKey, [
+            __('Auto', 'eventsbyrsquare-core')    => 'auto',
+            __('Cover', 'eventsbyrsquare-core')   => 'cover',
+            __('Contain', 'eventsbyrsquare-core') => 'contain',
+            __('Inherit', 'eventsbyrsquare-core') => 'inherit',
+        ], $default, $options);
+    }
+
+    /**
+     * Add background repeat params.
+     *
+     * @param string $title
+     * @param string $paramKey
+     * @param string $default
+     * @param array $options
+     * @return ICoreWPBakeryShortcode|ICoreWPBakeryShortCodesContainer
+     */
+    protected function addBackgroundRepeatParam(
+        string $title,
+        string $paramKey,
+        string $default,
+        array $options = []
+    ) {
+
+        return $this->addDropdownParam($title, $paramKey, [
+            __('No Repeat', 'eventsbyrsquare-core') => 'no-repeat',
+            __('Repeat', 'eventsbyrsquare-core')    => 'repeat',
+            __('Repeat-X', 'eventsbyrsquare-core')  => 'repeat-x',
+            __('Repeat-Y', 'eventsbyrsquare-core')  => 'repeat-y',
         ], $default, $options);
     }
 
@@ -514,9 +587,9 @@ trait ICoreWPBakeryParamBuilder
     ) {
 
         return $this->addDropdownParam($title, $paramKey, [
-            __('Left', 'igxhealth-core')   => 'left',
-            __('Center', 'igxhealth-core') => 'center',
-            __('Right', 'igxhealth-core')  => 'right',
+            __('Left', 'eventsbyrsquare-core')   => 'left',
+            __('Center', 'eventsbyrsquare-core') => 'center',
+            __('Right', 'eventsbyrsquare-core')  => 'right',
         ], $default, $options);
     }
 
@@ -537,10 +610,10 @@ trait ICoreWPBakeryParamBuilder
     ) {
 
         return $this->addDropdownParam($title, $paramKey, [
-            __('Left', 'igxhealth-core')     => 'left',
-            __('Center', 'igxhealth-core')   => 'center',
-            __('Right', 'igxhealth-core')    => 'right',
-            __('Justify', 'igxhealth-core')  => 'justify',
+            __('Left', 'eventsbyrsquare-core')     => 'left',
+            __('Center', 'eventsbyrsquare-core')   => 'center',
+            __('Right', 'eventsbyrsquare-core')    => 'right',
+            __('Justify', 'eventsbyrsquare-core')  => 'justify',
         ], $default, $options);
     }
 
@@ -643,12 +716,12 @@ trait ICoreWPBakeryParamBuilder
     protected function addSectionIdParam(string $value = '', array $options = [])
     {
         return $this->addTextParam(
-            __('Section ID', 'igxhealth-core'),
+            __('Section ID', 'eventsbyrsquare-core'),
             'section_id',
             $value,
             array_merge([
-                'group'         => __('Styling', 'igxhealth-core'),
-                'description'   => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'igxhealth-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
+                'group'         => __('Styling', 'eventsbyrsquare-core'),
+                'description'   => sprintf(__( 'Enter row ID (Note: make sure it is unique and valid according to %1sw3c specification%2s).', 'eventsbyrsquare-core' ), '<a href="http://www.w3schools.com/tags/att_global_id.asp" target="_blank">', '</a>' )
             ], $options)
         );
     }
@@ -663,12 +736,12 @@ trait ICoreWPBakeryParamBuilder
     protected function addExtraCssParam(string $value = '', array $options = [])
     {
         return $this->addTextParam(
-            __('Extra class name', 'igxhealth-core'),
+            __('Extra class name', 'eventsbyrsquare-core'),
             'extracss',
             $value,
             array_merge([
-                'group'         => __('Styling', 'igxhealth-core'),
-                'description'   => __('If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.', 'igxhealth-core')
+                'group'         => __('Styling', 'eventsbyrsquare-core'),
+                'description'   => __('If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.', 'eventsbyrsquare-core')
             ], $options)
         );
     }
@@ -681,8 +754,8 @@ trait ICoreWPBakeryParamBuilder
     protected function addDesignOptionParam()
     {
         return $this->addParam('css_editor', 'css', [
-            'heading'   => __('CSS', 'igxhealth-core' ),
-            'group'     => __('Design options', 'igxhealth-core'),
+            'heading'   => __('CSS', 'eventsbyrsquare-core' ),
+            'group'     => __('Design options', 'eventsbyrsquare-core'),
         ]);
     }
 }

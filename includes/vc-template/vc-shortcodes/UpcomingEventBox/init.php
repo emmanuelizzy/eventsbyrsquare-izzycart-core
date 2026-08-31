@@ -12,7 +12,7 @@ if( ! class_exists('UpcomingEventBox') ) {
             return [
                 'bg_image'                  => '',
                 'show_heading'              => '_yes',
-                'heading_text'              => __('Upcoming Conference', 'igxhealth-core'),
+                'heading_text'              => __('Upcoming Conference', 'eventsbyrsquare-core'),
                 'event_date'                => '2025/04/01',
                 'title'                     => '',
                 'location'                  => 'Kenya',
@@ -20,7 +20,7 @@ if( ! class_exists('UpcomingEventBox') ) {
                 'border_radius'             => 20,
                 'enable_link'               => '',
                 'link'                      => '',
-                'button_text'               => __('Become A Partner/Sponsor', 'igxhealth-core'),
+                'button_text'               => __('Become A Partner/Sponsor', 'eventsbyrsquare-core'),
                 'clipper_width'             => 300,
 
                 'overlay_color'             => 'rgba(0,0,0,0.8)',
@@ -67,82 +67,82 @@ if( ! class_exists('UpcomingEventBox') ) {
             }
 
             $this->vcMapper([
-                'name'                      => __( 'Upcoming Event Box', 'igxhealth-core' ),
+                'name'                      => __( 'Upcoming Event Box', 'eventsbyrsquare-core' ),
                 'description'               => 'Add upcoming event box element to page',
                 'params'                    => $this->loadParam(function() {
                     // General Group Settings
-                    $this->addImageParam(__('Background Image', 'igxhealth-core'), 'bg_image', '', [
+                    $this->addImageParam(__('Background Image', 'eventsbyrsquare-core'), 'bg_image', '', [
                         'admin_label'   => false,
                         'holder'        => 'img',
                         'class'         => 'icore_attach_image',
                     ]);
 
-                    $this->addCheckboxParam(__('Show heading', 'igxhealth-core'), 'show_heading', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Show heading', 'eventsbyrsquare-core'), 'show_heading', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '_yes');
 
-                    $this->addTextParam(__('Heading', 'igxhealth-core'), 'heading_text', __('Upcoming Conference', 'igxhealth-core'), [
+                    $this->addTextParam(__('Heading', 'eventsbyrsquare-core'), 'heading_text', __('Upcoming Conference', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'show_heading',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Event Date', 'igxhealth-core'), 'event_date', '2025/04/01', [
+                    $this->addTextParam(__('Event Date', 'eventsbyrsquare-core'), 'event_date', '2025/04/01', [
                         'admin_label'   => false,
                     ]);
 
-                    $this->addTextParam(__('Title', 'igxhealth-core'), 'title', '', [
+                    $this->addTextParam(__('Title', 'eventsbyrsquare-core'), 'title', '', [
                         'holder'        => 'div',
                         'admin_label'   => false,
                         'class'         => 'icore_sc-item_heading',
                     ]);
 
-                    $this->addTextareaParam(__('Location', 'igxhealth-core'), 'location', 'Kenya', [
-                        'description' => __('Provide the location for the event.', 'igxhealth-core'),
+                    $this->addTextareaParam(__('Location', 'eventsbyrsquare-core'), 'location', 'Kenya', [
+                        'description' => __('Provide the location for the event.', 'eventsbyrsquare-core'),
                         'holder'        => 'div',
                         'admin_label'   => false,
                         'class'         => 'icore_sc-item_description',
                     ]);
 
-                    $this->addNumberParam(__('Box Min. Height', 'igxhealth-core'), 'min_height', 620, 200, 1000, 'px');
+                    $this->addNumberParam(__('Box Min. Height', 'eventsbyrsquare-core'), 'min_height', 620, 200, 1000, 'px');
 
-                    $this->addNumberParam(__('Box Border Radius', 'igxhealth-core'), 'border_radius', 20, 0, 100, 'px');
+                    $this->addNumberParam(__('Box Border Radius', 'eventsbyrsquare-core'), 'border_radius', 20, 0, 100, 'px');
 
-                    $this->addSeparator(__('Links & Button', 'igxhealth-core'));
+                    $this->addSeparator(__('Links & Button', 'eventsbyrsquare-core'));
 
-                    $this->addCheckboxParam(__('Enable link', 'igxhealth-core'), 'enable_link', [
-                        __('Yes', 'igxhealth-core') => '_yes',
+                    $this->addCheckboxParam(__('Enable link', 'eventsbyrsquare-core'), 'enable_link', [
+                        __('Yes', 'eventsbyrsquare-core') => '_yes',
                     ], '');
 
-                    $this->addLinkParam(__('URL (Link)', 'igxhealth-core'), 'link', '', [
+                    $this->addLinkParam(__('URL (Link)', 'eventsbyrsquare-core'), 'link', '', [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addTextParam(__('Button Text', 'igxhealth-core'), 'button_text', __('Become A Partner/Sponsor', 'igxhealth-core'), [
+                    $this->addTextParam(__('Button Text', 'eventsbyrsquare-core'), 'button_text', __('Become A Partner/Sponsor', 'eventsbyrsquare-core'), [
                         'dependency'    => [
                             'element'   => 'enable_link',
                             'value'     => ['_yes'],
                         ]
                     ]);
 
-                    $this->addSeparator(__('Clipper Settings', 'igxhealth-core'));
+                    $this->addSeparator(__('Clipper Settings', 'eventsbyrsquare-core'));
 
-                    $this->addNumberParam(__('Clipper width', 'igxhealth-core'), 'clipper_width', 300, 50, 1000, 'px');
+                    $this->addNumberParam(__('Clipper width', 'eventsbyrsquare-core'), 'clipper_width', 300, 50, 1000, 'px');
 
 
 
                     // Color Group Settings
-                    $this->addColorParam(__('Overlay color', 'igxhealth-core'), 'overlay_color', 'rgba(0,0,0,0.8)', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Overlay color', 'eventsbyrsquare-core'), 'overlay_color', 'rgba(0,0,0,0.8)', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Title color', 'igxhealth-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Title color', 'eventsbyrsquare-core'), 'text_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Content color', 'igxhealth-core'), 'content_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Content color', 'eventsbyrsquare-core'), 'content_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
-                    $this->addColorParam(__('Heading color', 'igxhealth-core'), 'heading_color', '#FFFFFF', ['group' => __('Color', 'igxhealth-core')]);
+                    $this->addColorParam(__('Heading color', 'eventsbyrsquare-core'), 'heading_color', '#FFFFFF', ['group' => __('Color', 'eventsbyrsquare-core')]);
 
 
                     // Styling Group Settings

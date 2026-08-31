@@ -32,7 +32,7 @@ if( ! class_exists('ICoreConfig') ) {
          */
         public function __construct()
         {
-            $options = get_option('igxhealth_global_config');
+            $options = get_option('eventsbyrsquare_global_config');
             if ( is_array($options) && count($options) > 0 ) {
                 unset($options['last_tab']);
 
