@@ -8,7 +8,7 @@ Plugin Name: Events By Rsquare Core
 Description: This is a custom Events By Rsquare functions plugin. This plugin contains custom post types, elements for WPBakery Page Builder, and other advanced features.
 Author: Izzycart
 Author URI: https://fiverr.com/izzycart
-Version: 1.0.0
+Version: 1.0.1
 License: GPLv2 or later
 Text Domain: eventsbyrsquare-core
 */
@@ -24,7 +24,7 @@ if ( ! class_exists( 'IzzycartCore' ) ) {
 
 	final class IzzycartCore {
 
-        private $version = '1.0.0';
+        private $version = '1.0.1';
 
         private $pluginName = 'EventsByRsquare';
 

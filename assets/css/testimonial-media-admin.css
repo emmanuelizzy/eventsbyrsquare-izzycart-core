@@ -1,0 +1,20 @@
+.icore-tm-help {
+    color: #646970;
+    max-width: 720px;
+}
+
+.icore-tm-group {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #dcdcde;
+}
+
+.icore-tm-media-label {
+    display: inline-block;
+    margin: 6px 0 10px;
+    color: #1d2327;
+}
+
+#icore_testimonial_type {
+    min-width: 220px;
+}

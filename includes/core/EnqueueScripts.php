@@ -42,6 +42,7 @@ if ( ! class_exists('EnqueueScripts') ) {
             add_action( 'wp_enqueue_scripts', array($this, 'registerFontAwesomeCss') );
 
             add_action( 'wp_enqueue_scripts', array($this, 'registerSlickJs') );
+            add_action( 'wp_enqueue_scripts', array($this, 'registerPlyrAndWavesurfer') );
             add_action( 'wp_enqueue_scripts', array($this, 'registerICoreApp') );
             add_action( 'wp_enqueue_scripts', array($this, 'registerIziToastJS') );
 
@@ -111,7 +112,7 @@ if ( ! class_exists('EnqueueScripts') ) {
             wp_enqueue_script(
                 "{$this->prefix}-app-js",
                 IzzycartCore()->plugin_url() . "assets/js/icore-app{$this->assetType()}.js",
-                array('jquery', "{$this->prefix}_lenis-js"), '1.0.0', true
+                array('jquery', "{$this->prefix}_lenis-js"), '1.0.1', true
             );
 
             wp_localize_script("{$this->prefix}-app-js", 'iCoreAppJs', array(
@@ -119,6 +120,40 @@ if ( ! class_exists('EnqueueScripts') ) {
                 'is_mobile'     => wp_is_mobile(),
                 'ajax_url'      => admin_url('admin-ajax.php')
             ));
+        }
+
+        /**
+         * Register Plyr and WaveSurfer for the testimonial overlays.
+         */
+        public function registerPlyrAndWavesurfer()
+        {
+            wp_register_style(
+                "{$this->prefix}-plyr-css",
+                IzzycartCore()->plugin_url() . 'lib/plyr/plyr.min.css',
+                [],
+                '3.7.8',
+                'all'
+            );
+
+            wp_register_script(
+                "{$this->prefix}-plyr-js",
+                IzzycartCore()->plugin_url() . 'lib/plyr/plyr.min.js',
+                [],
+                '3.7.8',
+                true
+            );
+
+            wp_register_script(
+                "{$this->prefix}-wavesurfer-js",
+                IzzycartCore()->plugin_url() . 'lib/wavesurfer/wavesurfer.min.js',
+                [],
+                '7.12.11',
+                true
+            );
+
+            wp_localize_script("{$this->prefix}-plyr-js", 'iCoreTestimonialSlider', [
+                'plyrIconUrl' => IzzycartCore()->plugin_url() . 'lib/plyr/plyr.svg',
+            ]);
         }
 
         /**
@@ -159,7 +194,7 @@ if ( ! class_exists('EnqueueScripts') ) {
                 array(
                     "the7-css-vars",
                     "dt-custom",
-                ), '1.0.0', 'all'
+                ), '1.0.1', 'all'
             );
         }
 

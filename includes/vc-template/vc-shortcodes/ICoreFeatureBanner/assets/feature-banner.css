@@ -1,0 +1,270 @@
+.icore-feature-banner {
+  position: relative;
+  width: 100%;
+  height: var(--icore-fb-height);
+  border-radius: var(--icore-fb-border-rtl) var(--icore-fb-border-rtr) var(--icore-fb-border-rbr) var(--icore-fb-border-rbl);
+  overflow: hidden;
+}
+
+.icore-feature-banner-container {
+  position: relative;
+  width: 100%;
+}
+
+.icore-feature-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.icore-feature-banner__media .icore-feature-banner__img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: var(--icore-fb-image-bg-size);
+     object-fit: var(--icore-fb-image-bg-size);
+  -o-object-position: var(--icore-fb-image-bg-pos);
+     object-position: var(--icore-fb-image-bg-pos);
+  display: block;
+}
+
+.icore-feature-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.icore-feature-banner__bleed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--icore-fb-bleed-height);
+  background: -webkit-gradient(linear, left bottom, left top, from(var(--icore-fb-bleed-start)), to(var(--icore-fb-bleed-end)));
+  background: linear-gradient(to top, var(--icore-fb-bleed-start), var(--icore-fb-bleed-end));
+  z-index: 0;
+  pointer-events: none;
+}
+
+.icore-feature-banner__label {
+  position: absolute;
+  left: var(--icore-fb-label-left);
+  bottom: var(--icore-fb-label-bottom);
+  z-index: 1;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-style: normal;
+  font-weight: var(--icore-fb-label-weight);
+  font-size: var(--icore-fb-label-size);
+  line-height: var(--icore-fb-label-lh);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--icore-fb-label-color);
+}
+
+.icore-feature-banner__trigger {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4vw, 40px);
+  z-index: 1;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  border: none;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  outline: none !important;
+  font-family: "DM Sans", Helvetica, Arial, Verdana, sans-serif !important;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 130%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  -webkit-transition: -webkit-transform 0.25s ease-in-out, -webkit-box-shadow 0.25s ease-in-out;
+  transition: -webkit-transform 0.25s ease-in-out, -webkit-box-shadow 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out, -webkit-transform 0.25s ease-in-out, -webkit-box-shadow 0.25s ease-in-out;
+}
+
+.icore-feature-banner__trigger:focus, .icore-feature-banner__trigger:focus-visible, .icore-feature-banner__trigger:active {
+  outline: none !important;
+  -webkit-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.icore-feature-banner__trigger:hover:not(:disabled) {
+  -webkit-transform: translateX(-50%) translateY(-2px);
+          transform: translateX(-50%) translateY(-2px);
+  -webkit-box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.icore-feature-banner__trigger--disabled, .icore-feature-banner__trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icore-feature-banner__trigger-text {
+  color: inherit;
+}
+
+.icore-feature-banner__trigger-arrow {
+  font-size: 16px;
+  line-height: 1;
+  -webkit-transition: -webkit-transform 0.25s ease-in-out;
+  transition: -webkit-transform 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out, -webkit-transform 0.25s ease-in-out;
+}
+
+.icore-feature-banner__trigger--has-arrow:hover:not(:disabled) .icore-feature-banner__trigger-arrow {
+  -webkit-transform: translateX(4px);
+          transform: translateX(4px);
+}
+
+@media (max-width: 767px) {
+  .icore-feature-banner__overlay {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+    -webkit-box-align: stretch;
+        -ms-flex-align: stretch;
+            align-items: stretch;
+    padding: 0 16px 16px;
+    gap: 10px;
+  }
+  .icore-feature-banner__label {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    -ms-flex-item-align: start;
+        align-self: flex-start;
+    max-width: 100%;
+  }
+  .icore-feature-banner__trigger {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    -webkit-transform: none;
+            transform: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 16px;
+    gap: 8px;
+    text-align: center;
+    white-space: normal;
+  }
+  .icore-feature-banner__trigger:hover:not(:disabled) {
+    -webkit-transform: translateY(-2px);
+            transform: translateY(-2px);
+  }
+  .icore-feature-banner__trigger-text {
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+            flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .icore-feature-banner__trigger-arrow {
+    -ms-flex-negative: 0;
+        flex-shrink: 0;
+  }
+  .icore-feature-banner__trigger--has-arrow:hover:not(:disabled) .icore-feature-banner__trigger-arrow {
+    -webkit-transform: translateX(4px);
+            transform: translateX(4px);
+  }
+}
+
+@media (max-width: 479px) {
+  .icore-feature-banner__trigger {
+    padding: 11px 14px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    gap: 6px;
+  }
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__inner {
+  position: relative;
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__close {
+  --close-btn-size: 40px;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 99993;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__close-btn {
+  width: var(--close-btn-size);
+  height: var(--close-btn-size);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  outline: none !important;
+  -webkit-transition: -webkit-transform 0.2s ease-in-out, -webkit-box-shadow 0.2s ease-in-out;
+  transition: -webkit-transform 0.2s ease-in-out, -webkit-box-shadow 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, -webkit-transform 0.2s ease-in-out, -webkit-box-shadow 0.2s ease-in-out;
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__close-btn:hover {
+  background-color: #FFFFFF;
+  -webkit-transform: scale(1.05);
+          transform: scale(1.05);
+  -webkit-box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__close-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.icore-feature-banner-modal-wrap .icore-eventsbyrsquare-popup-modal__content {
+  padding: var(--icore-fb-modal-pt, 0) var(--icore-fb-modal-pr, 0) var(--icore-fb-modal-pb, 0) var(--icore-fb-modal-pl, 0);
+  overflow-y: auto;
+  max-height: 100vh;
+}
