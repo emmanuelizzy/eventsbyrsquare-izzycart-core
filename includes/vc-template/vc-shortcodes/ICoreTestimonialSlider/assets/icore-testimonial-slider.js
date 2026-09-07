@@ -12,16 +12,49 @@ function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" 
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 var PLAY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 var PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
-function parsePayload(slide) {
-  var raw = slide.getAttribute('data-testimonial-payload');
+function isPhoneViewport() {
+  return window.matchMedia('(max-width: 767px)').matches;
+}
+function resolveSlide(slide, root) {
+  if (!slide || !root || !slide.classList.contains('slick-cloned')) {
+    return slide;
+  }
+  var index = slide.getAttribute('data-slide-index');
+  if (index == null) {
+    return slide;
+  }
+  return root.querySelector(".icore-testimonial-slider__slide[data-slide-index=\"".concat(index, "\"]:not(.slick-cloned)")) || slide;
+}
+var footerTranscripts = null;
+function readFooterTranscripts() {
+  if (footerTranscripts) {
+    return footerTranscripts;
+  }
+  var el = document.getElementById('icore-ts-transcripts');
+  if (!el || !el.textContent) {
+    footerTranscripts = {};
+    return footerTranscripts;
+  }
+  try {
+    footerTranscripts = JSON.parse(el.textContent) || {};
+  } catch (error) {
+    footerTranscripts = {};
+  }
+  return footerTranscripts;
+}
+function parsePayload(slide, root) {
+  var source = resolveSlide(slide, root);
+  var raw = source === null || source === void 0 ? void 0 : source.getAttribute('data-testimonial-payload');
   if (!raw) {
     return null;
   }
   try {
     var payload = JSON.parse(raw);
-    var transcriptEl = slide.querySelector('.icore-ts-transcript-data');
-    if (transcriptEl) {
-      payload.transcript = transcriptEl.value || '';
+    payload.transcript = payload.transcript || '';
+    if (!payload.transcript) {
+      var id = source.getAttribute('data-testimonial-id');
+      var map = readFooterTranscripts();
+      payload.transcript = id && (map[id] || map[Number(id)]) || '';
     }
     return payload;
   } catch (error) {
@@ -170,7 +203,7 @@ function resumeLenis() {
 }
 var ICoreTestimonialSlider = /*#__PURE__*/function () {
   function ICoreTestimonialSlider(root) {
-    var _this$overlayHost, _this$overlayHost2, _this$overlayHost3;
+    var _this$overlayHost, _this$overlayHost2, _this$overlayHost3, _this$overlayHost4;
     _classCallCheck(this, ICoreTestimonialSlider);
     this.root = root;
     this.track = root.querySelector('.icore-testimonial-slider__track');
@@ -186,8 +219,9 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
     this.slickReady = false;
     this.overlayHost = document.querySelector('[data-icore-ts-overlays]');
     this.videoOverlay = ((_this$overlayHost = this.overlayHost) === null || _this$overlayHost === void 0 ? void 0 : _this$overlayHost.querySelector('[data-ts-overlay="video"]')) || null;
-    this.whatsappOverlay = ((_this$overlayHost2 = this.overlayHost) === null || _this$overlayHost2 === void 0 ? void 0 : _this$overlayHost2.querySelector('[data-ts-overlay="whatsapp"]')) || null;
-    this.audioSheet = ((_this$overlayHost3 = this.overlayHost) === null || _this$overlayHost3 === void 0 ? void 0 : _this$overlayHost3.querySelector('[data-ts-overlay="audio"]')) || null;
+    this.imageOverlay = ((_this$overlayHost2 = this.overlayHost) === null || _this$overlayHost2 === void 0 ? void 0 : _this$overlayHost2.querySelector('[data-ts-overlay="image"]')) || null;
+    this.whatsappOverlay = ((_this$overlayHost3 = this.overlayHost) === null || _this$overlayHost3 === void 0 ? void 0 : _this$overlayHost3.querySelector('[data-ts-overlay="whatsapp"]')) || null;
+    this.audioSheet = ((_this$overlayHost4 = this.overlayHost) === null || _this$overlayHost4 === void 0 ? void 0 : _this$overlayHost4.querySelector('[data-ts-overlay="audio"]')) || null;
     this.initCarousel();
     this.bindSlider();
     this.bindOverlays();
@@ -233,7 +267,7 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
         }
         event.preventDefault();
         var slide = button.closest('.icore-testimonial-slider__slide');
-        var payload = slide ? parsePayload(slide) : null;
+        var payload = slide ? parsePayload(slide, _this.root) : null;
         var type = button.getAttribute('data-testimonial-open');
         if (!payload || !type) {
           return;
@@ -311,6 +345,7 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
         (_ICoreTestimonialSlid3 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid3 === void 0 || _ICoreTestimonialSlid3.toggleAudio();
       });
       this.bindSheetDrag();
+      this.bindVideoSheet();
     }
   }, {
     key: "bindSheetDrag",
@@ -362,13 +397,152 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
       });
     }
   }, {
+    key: "bindVideoSheet",
+    value: function bindVideoSheet() {
+      var overlay = this.videoOverlay;
+      var aside = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('[data-ts-video-sheet]');
+      var peek = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('[data-ts-video-peek]');
+      var handle = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('[data-ts-video-handle]');
+      var player = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('.icore-ts-video__player');
+      if (!overlay || !aside || !peek) {
+        return;
+      }
+      var startY = 0;
+      var offsetY = 0;
+      var dragging = false;
+      var didDrag = false;
+      peek.addEventListener('click', function (event) {
+        var _ICoreTestimonialSlid6;
+        if (!isPhoneViewport() || aside.hidden) {
+          return;
+        }
+        if (didDrag) {
+          didDrag = false;
+          event.preventDefault();
+          return;
+        }
+        if (aside.classList.contains('is-expanded')) {
+          var _ICoreTestimonialSlid5;
+          (_ICoreTestimonialSlid5 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid5 === void 0 || _ICoreTestimonialSlid5.collapseVideoSheet();
+          return;
+        }
+        (_ICoreTestimonialSlid6 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid6 === void 0 || _ICoreTestimonialSlid6.expandVideoSheet();
+      });
+      peek.addEventListener('keydown', function (event) {
+        var _ICoreTestimonialSlid8;
+        if (!isPhoneViewport() || aside.hidden) {
+          return;
+        }
+        if (event.key !== 'Enter' && event.key !== ' ') {
+          return;
+        }
+        event.preventDefault();
+        if (aside.classList.contains('is-expanded')) {
+          var _ICoreTestimonialSlid7;
+          (_ICoreTestimonialSlid7 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid7 === void 0 || _ICoreTestimonialSlid7.collapseVideoSheet();
+          return;
+        }
+        (_ICoreTestimonialSlid8 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid8 === void 0 || _ICoreTestimonialSlid8.expandVideoSheet();
+      });
+      player === null || player === void 0 || player.addEventListener('pointerdown', function (event) {
+        var _ICoreTestimonialSlid9;
+        if (!isPhoneViewport() || aside.hidden || !aside.classList.contains('is-expanded')) {
+          return;
+        }
+        if (event.target.closest('.plyr__controls, .plyr__control')) {
+          return;
+        }
+        (_ICoreTestimonialSlid9 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid9 === void 0 || _ICoreTestimonialSlid9.collapseVideoSheet();
+      });
+      if (!handle) {
+        return;
+      }
+      var onMove = function onMove(event) {
+        if (!dragging) {
+          return;
+        }
+        offsetY = Math.max(0, event.clientY - startY);
+        aside.style.transform = "translateY(".concat(offsetY, "px)");
+      };
+      var _onUp2 = function onUp() {
+        if (!dragging) {
+          return;
+        }
+        dragging = false;
+        aside.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', _onUp2);
+        window.removeEventListener('pointercancel', _onUp2);
+        if (offsetY > 10) {
+          didDrag = true;
+        }
+        if (offsetY > 80) {
+          var _ICoreTestimonialSlid10;
+          (_ICoreTestimonialSlid10 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid10 === void 0 || _ICoreTestimonialSlid10.collapseVideoSheet();
+          return;
+        }
+        aside.style.transform = '';
+      };
+      handle.addEventListener('pointerdown', function (event) {
+        if (!isPhoneViewport() || aside.hidden || !aside.classList.contains('is-expanded') || event.button !== 0) {
+          return;
+        }
+        dragging = true;
+        startY = event.clientY;
+        offsetY = 0;
+        aside.classList.add('is-dragging');
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', _onUp2);
+        window.addEventListener('pointercancel', _onUp2);
+      });
+    }
+  }, {
+    key: "expandVideoSheet",
+    value: function expandVideoSheet() {
+      var _this$videoOverlay, _this$videoOverlay2;
+      var aside = (_this$videoOverlay = this.videoOverlay) === null || _this$videoOverlay === void 0 ? void 0 : _this$videoOverlay.querySelector('[data-ts-video-sheet]');
+      var peek = (_this$videoOverlay2 = this.videoOverlay) === null || _this$videoOverlay2 === void 0 ? void 0 : _this$videoOverlay2.querySelector('[data-ts-video-peek]');
+      if (!aside || aside.hidden) {
+        return;
+      }
+      aside.classList.add('is-expanded');
+      aside.style.transform = '';
+      peek === null || peek === void 0 || peek.setAttribute('aria-expanded', 'true');
+    }
+  }, {
+    key: "collapseVideoSheet",
+    value: function collapseVideoSheet() {
+      var _this$videoOverlay3, _this$videoOverlay4;
+      var aside = (_this$videoOverlay3 = this.videoOverlay) === null || _this$videoOverlay3 === void 0 ? void 0 : _this$videoOverlay3.querySelector('[data-ts-video-sheet]');
+      var peek = (_this$videoOverlay4 = this.videoOverlay) === null || _this$videoOverlay4 === void 0 ? void 0 : _this$videoOverlay4.querySelector('[data-ts-video-peek]');
+      if (!aside) {
+        return;
+      }
+      aside.classList.remove('is-expanded', 'is-dragging');
+      aside.style.transform = '';
+      peek === null || peek === void 0 || peek.setAttribute('aria-expanded', 'false');
+    }
+  }, {
+    key: "resetVideoSheet",
+    value: function resetVideoSheet() {
+      var overlay = this.videoOverlay;
+      var aside = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('[data-ts-video-sheet]');
+      this.collapseVideoSheet();
+      overlay === null || overlay === void 0 || overlay.classList.remove('has-video-sheet');
+      if (aside) {
+        aside.hidden = false;
+      }
+    }
+  }, {
     key: "openOverlay",
     value: function openOverlay(type, payload) {
-      var _ICoreTestimonialSlid5;
-      (_ICoreTestimonialSlid5 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid5 === void 0 || _ICoreTestimonialSlid5.closeOverlays(true);
+      var _ICoreTestimonialSlid11;
+      (_ICoreTestimonialSlid11 = ICoreTestimonialSlider.active) === null || _ICoreTestimonialSlid11 === void 0 || _ICoreTestimonialSlid11.closeOverlays(true);
       ICoreTestimonialSlider.active = this;
       if (type === 'video') {
         this.openVideo(payload);
+      } else if (type === 'image') {
+        this.openImage(payload);
       } else if (type === 'whatsapp') {
         this.openWhatsApp(payload);
       } else if (type === 'audio') {
@@ -385,7 +559,26 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
         return;
       }
       overlay.querySelector('[data-ts-video-author]').textContent = payload.author || '';
-      renderTranscriptCues(overlay.querySelector('[data-ts-video-transcript]'), parseTranscriptCues(payload.transcript), function (time) {
+      var cues = parseTranscriptCues(payload.transcript);
+      var aside = overlay.querySelector('[data-ts-video-sheet]');
+      var peek = overlay.querySelector('[data-ts-video-peek]');
+      var phone = isPhoneViewport();
+      this.collapseVideoSheet();
+      if (aside) {
+        aside.hidden = phone && !cues.length;
+        overlay.classList.toggle('has-video-sheet', phone && cues.length > 0);
+      }
+      if (peek) {
+        peek.setAttribute('aria-expanded', 'false');
+        if (phone && cues.length) {
+          peek.setAttribute('role', 'button');
+          peek.tabIndex = 0;
+        } else {
+          peek.removeAttribute('role');
+          peek.removeAttribute('tabindex');
+        }
+      }
+      renderTranscriptCues(overlay.querySelector('[data-ts-video-transcript]'), cues, function (time) {
         return _this2.seekTo(time);
       }, overlay.querySelector('[data-ts-video-empty]'));
       this.syncVideoLayout({
@@ -437,9 +630,9 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
   }, {
     key: "syncVideoLayout",
     value: function syncVideoLayout(fallback) {
-      var _this$videoOverlay, _this$plyr, _this$videoOverlay2;
-      var dialog = (_this$videoOverlay = this.videoOverlay) === null || _this$videoOverlay === void 0 ? void 0 : _this$videoOverlay.querySelector('.icore-ts-video');
-      var media = ((_this$plyr = this.plyr) === null || _this$plyr === void 0 ? void 0 : _this$plyr.media) || ((_this$videoOverlay2 = this.videoOverlay) === null || _this$videoOverlay2 === void 0 ? void 0 : _this$videoOverlay2.querySelector('.icore-ts-video__el'));
+      var _this$videoOverlay5, _this$plyr, _this$videoOverlay6;
+      var dialog = (_this$videoOverlay5 = this.videoOverlay) === null || _this$videoOverlay5 === void 0 ? void 0 : _this$videoOverlay5.querySelector('.icore-ts-video');
+      var media = ((_this$plyr = this.plyr) === null || _this$plyr === void 0 ? void 0 : _this$plyr.media) || ((_this$videoOverlay6 = this.videoOverlay) === null || _this$videoOverlay6 === void 0 ? void 0 : _this$videoOverlay6.querySelector('.icore-ts-video__el'));
       if (!dialog) {
         return;
       }
@@ -451,6 +644,30 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
       var portrait = width < height;
       dialog.classList.toggle('is-portrait', portrait);
       dialog.classList.toggle('is-landscape', !portrait);
+    }
+  }, {
+    key: "openImage",
+    value: function openImage(payload) {
+      var overlay = this.imageOverlay;
+      var img = overlay === null || overlay === void 0 ? void 0 : overlay.querySelector('[data-ts-image]');
+      if (!overlay || !img || !payload.mediaUrl) {
+        return;
+      }
+      img.src = payload.mediaUrl;
+      img.alt = payload.mediaAlt || payload.author || '';
+      overlay.hidden = false;
+      this.activeOverlay = overlay;
+      this.lockPage();
+    }
+  }, {
+    key: "resetImageOverlay",
+    value: function resetImageOverlay() {
+      var _this$imageOverlay;
+      var img = (_this$imageOverlay = this.imageOverlay) === null || _this$imageOverlay === void 0 ? void 0 : _this$imageOverlay.querySelector('[data-ts-image]');
+      if (img) {
+        img.removeAttribute('src');
+        img.alt = '';
+      }
     }
   }, {
     key: "openWhatsApp",
@@ -496,7 +713,10 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
       var name = payload.author || '';
       sheet.querySelector('[data-ts-audio-author]').textContent = name;
       sheet.querySelector('[data-ts-audio-initial]').textContent = initialFromName(name);
-      renderTranscriptCues(sheet.querySelector('[data-ts-audio-transcript]'), parseTranscriptCues(payload.transcript), function (time) {
+      var cues = parseTranscriptCues(payload.transcript);
+      var panel = sheet.querySelector('.icore-ts-sheet__panel');
+      panel === null || panel === void 0 || panel.classList.toggle('has-transcript', cues.length > 0);
+      renderTranscriptCues(sheet.querySelector('[data-ts-audio-transcript]'), cues, function (time) {
         return _this3.seekTo(time);
       });
       sheet.hidden = false;
@@ -647,13 +867,13 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
         }
       }
       if (this.activeOverlay === this.videoOverlay) {
-        var _this$videoOverlay3;
+        var _this$videoOverlay7;
         if (this.plyr) {
           this.plyr.currentTime = seconds;
           this.plyr.play();
           return;
         }
-        var video = (_this$videoOverlay3 = this.videoOverlay) === null || _this$videoOverlay3 === void 0 ? void 0 : _this$videoOverlay3.querySelector('.icore-ts-video__el');
+        var video = (_this$videoOverlay7 = this.videoOverlay) === null || _this$videoOverlay7 === void 0 ? void 0 : _this$videoOverlay7.querySelector('.icore-ts-video__el');
         if (video) {
           video.currentTime = seconds;
           video.play();
@@ -673,18 +893,21 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
   }, {
     key: "closeOverlays",
     value: function closeOverlays() {
-      var _this$videoOverlay4,
+      var _this$videoOverlay8,
         _this4 = this;
       var keepLock = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       if (this.plyr) {
         this.plyr.pause();
       }
-      var video = (_this$videoOverlay4 = this.videoOverlay) === null || _this$videoOverlay4 === void 0 ? void 0 : _this$videoOverlay4.querySelector('.icore-ts-video__el');
+      var video = (_this$videoOverlay8 = this.videoOverlay) === null || _this$videoOverlay8 === void 0 ? void 0 : _this$videoOverlay8.querySelector('.icore-ts-video__el');
       if (video && !this.plyr) {
         video.pause();
       }
       this.destroyAudio();
+      this.resetVideoSheet();
+      this.resetImageOverlay();
       this.videoOverlay && (this.videoOverlay.hidden = true);
+      this.imageOverlay && (this.imageOverlay.hidden = true);
       this.whatsappOverlay && (this.whatsappOverlay.hidden = true);
       var finish = function finish() {
         _this4.activeOverlay = null;
@@ -716,7 +939,7 @@ var ICoreTestimonialSlider = /*#__PURE__*/function () {
       }
       var hide = function hide() {
         panel.style.transform = '';
-        panel.classList.remove('is-open', 'is-dragging');
+        panel.classList.remove('is-open', 'is-dragging', 'has-transcript');
         backdrop === null || backdrop === void 0 || backdrop.classList.remove('is-visible');
         sheet.hidden = true;
         onDone();

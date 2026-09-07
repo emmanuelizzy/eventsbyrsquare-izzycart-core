@@ -15,6 +15,11 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
         private static bool $overlaysQueued = false;
 
         /**
+         * @var array<int, string>
+         */
+        private static array $footerTranscripts = [];
+
+        /**
          * {@inheritDoc}
          */
         public function setUpAtts(): array
@@ -55,7 +60,7 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                 $this->prefix . '_icore_testimonial_slider',
                 $this->vcAssetUrl('icore-testimonial-slider.min.css'),
                 [],
-                '1.2.9'
+                '1.3.7'
             );
 
             wp_register_script(
@@ -68,7 +73,7 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                     $this->prefix . '-plyr-js',
                     $this->prefix . '-wavesurfer-js',
                 ],
-                '1.2.9',
+                '1.3.7',
                 true
             );
 
@@ -341,6 +346,21 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
         public function printFooterOverlays(): void
         {
             echo $this->renderOverlays();
+            $this->printFooterTranscripts();
+        }
+
+        private function printFooterTranscripts(): void
+        {
+            if ( empty(self::$footerTranscripts) ) {
+                return;
+            }
+
+            $json = wp_json_encode(
+                self::$footerTranscripts,
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+            );
+
+            echo '<script type="application/json" id="icore-ts-transcripts">' . $json . '</script>';
         }
 
         /**
@@ -397,6 +417,8 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                     'media_height'=> $mediaSize['height'],
                     'duration'   => $this->getAttachmentDuration($mediaId),
                     'transcript' => (string) get_post_meta($post->ID, TestimonialMediaOptions::META_TRANSCRIPT, true),
+                    'link_label' => (string) get_post_meta($post->ID, TestimonialMediaOptions::META_LINK_LABEL, true),
+                    'media_alt'  => $mediaId ? (string) get_post_meta($mediaId, '_wp_attachment_image_alt', true) : '',
                     'wa_name'    => (string) get_post_meta($post->ID, TestimonialMediaOptions::META_WA_NAME, true),
                     'wa_message' => (string) get_post_meta($post->ID, TestimonialMediaOptions::META_WA_MESSAGE, true),
                     'wa_reply'   => (string) get_post_meta($post->ID, TestimonialMediaOptions::META_WA_REPLY, true),
@@ -452,6 +474,12 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
         private function renderSlide(array $item, int $index): string
         {
             $type = $item['type'];
+            $postId = (int) ($item['id'] ?? 0);
+
+            if ( $type !== 'quote' && $postId > 0 && $item['transcript'] !== '' ) {
+                self::$footerTranscripts[$postId] = (string) $item['transcript'];
+            }
+
             $payload = wp_json_encode([
                 'type'     => $type,
                 'author'   => $item['author'],
@@ -463,7 +491,10 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                 'waName'   => $item['wa_name'] ?: $item['author'],
                 'waMessage'=> $item['wa_message'],
                 'waReply'  => $item['wa_reply'],
-            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                'transcript' => $item['transcript'],
+                'linkLabel' => $item['link_label'],
+                'mediaAlt' => $item['media_alt'] ?? '',
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
             ob_start();
             ?>
@@ -471,6 +502,7 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                 class="icore-testimonial-slider__slide<?php echo $index === 0 ? ' is-active' : ''; ?>"
                 data-slide-index="<?php echo esc_attr((string) $index); ?>"
                 <?php if ( $type !== 'quote' ) : ?>
+                    data-testimonial-id="<?php echo esc_attr((string) $postId); ?>"
                     data-testimonial-payload="<?php echo esc_attr((string) $payload); ?>"
                 <?php endif; ?>
             >
@@ -479,9 +511,6 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                     <p class="icore-testimonial-slider__author"><?php echo esc_html($item['author']); ?><?php echo $item['position'] ? ', ' . esc_html($item['position']) : ''; ?></p>
                     <?php echo $this->renderTypeLink($item); ?>
                 </div>
-                <?php if ( $type !== 'quote' && $item['transcript'] !== '' ) : ?>
-                    <textarea class="icore-ts-transcript-data" hidden><?php echo esc_textarea($item['transcript']); ?></textarea>
-                <?php endif; ?>
             </div>
             <?php
             return ob_get_clean();
@@ -513,6 +542,14 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                 $icon = $this->playIcon();
             }
 
+            if ( $type === 'image' ) {
+                $label = trim((string) ($item['link_label'] ?? ''));
+                if ( $label === '' ) {
+                    $label = __('View gift note', 'eventsbyrsquare-core');
+                }
+                $icon = $this->photoIcon();
+            }
+
             ob_start();
             ?>
             <button type="button" class="icore-testimonial-slider__type-link" data-testimonial-open="<?php echo esc_attr($type); ?>">
@@ -537,15 +574,30 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                     <div class="icore-ts-video__player">
                         <video class="icore-ts-video__el" playsinline controls></video>
                     </div>
-                    <div class="icore-ts-video__aside">
-                        <p class="icore-ts-video__author" data-ts-video-author></p>
-                        <p class="icore-ts-video__label"><?php echo esc_html__('Video testimonial', 'eventsbyrsquare-core'); ?></p>
-                        <p class="icore-ts-video__transcript-label"><?php echo esc_html__('Transcript', 'eventsbyrsquare-core'); ?></p>
+                    <div class="icore-ts-video__aside" data-ts-video-sheet>
+                        <div class="icore-ts-video__peek" data-ts-video-peek aria-expanded="false">
+                            <span class="icore-ts-video__handle" data-ts-video-handle aria-hidden="true"></span>
+                            <p class="icore-ts-video__author" data-ts-video-author></p>
+                            <p class="icore-ts-video__label"><?php echo esc_html__('Video testimonial', 'eventsbyrsquare-core'); ?></p>
+                            <p class="icore-ts-video__transcript-label"><?php echo esc_html__('Transcript', 'eventsbyrsquare-core'); ?></p>
+                        </div>
                         <div class="icore-ts-video__transcript" data-ts-video-transcript></div>
                         <div class="icore-ts-video__empty" data-ts-video-empty hidden>
                             <p class="icore-ts-video__empty-title"><?php echo esc_html__('No transcript', 'eventsbyrsquare-core'); ?></p>
                             <p class="icore-ts-video__empty-copy"><?php echo esc_html__('A written transcript is not available for this video.', 'eventsbyrsquare-core'); ?></p>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="icore-ts-overlay icore-ts-overlay--image" data-ts-overlay="image" hidden>
+                <div class="icore-ts-overlay__backdrop" data-ts-close></div>
+                <div class="icore-ts-image" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr__('Image testimonial', 'eventsbyrsquare-core'); ?>">
+                    <button type="button" class="icore-ts-overlay__close icore-ts-overlay__close--light" data-ts-close aria-label="<?php echo esc_attr__('Close', 'eventsbyrsquare-core'); ?>">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                    <div class="icore-ts-image__stage">
+                        <img class="icore-ts-image__el" data-ts-image alt="">
                     </div>
                 </div>
             </div>
@@ -587,7 +639,7 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                                     </div>
                                     <div
                                         class="icore-ts-phone__thread"
-                                        style="--icore-wa-doodle: url('<?php echo esc_url(IzzycartCore()->plugin_url() . 'images/icore-wa-doodle.svg'); ?>')"
+                                        style="--icore-wa-doodle: url('<?php echo esc_url(IzzycartCore()->plugin_url() . 'images/icore-wa-doodle.png?ver=1.3.7'); ?>')"
                                     >
                                         <div class="icore-ts-phone__bubble icore-ts-phone__bubble--in" data-ts-wa-message></div>
                                         <div class="icore-ts-phone__bubble icore-ts-phone__bubble--out" data-ts-wa-reply hidden></div>
@@ -607,7 +659,6 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
                             </div>
                         </div>
                     </div>
-                    <p class="icore-ts-whatsapp__caption"><?php echo esc_html__('WhatsApp message · name masked', 'eventsbyrsquare-core'); ?></p>
                 </div>
             </div>
 
@@ -742,17 +793,22 @@ if ( ! class_exists('ICoreTestimonialSlider') ) {
 
         private function whatsappIcon(): string
         {
-            return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>';
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7.25361 18.4944L7.97834 18.917C9.18909 19.623 10.5651 20 12.001 20C16.4193 20 20.001 16.4183 20.001 12C20.001 7.58172 16.4193 4 12.001 4C7.5827 4 4.00098 7.58172 4.00098 12C4.00098 13.4363 4.37821 14.8128 5.08466 16.0238L5.50704 16.7478L4.85355 19.1494L7.25361 18.4944ZM2.00516 22L3.35712 17.0315C2.49494 15.5536 2.00098 13.8345 2.00098 12C2.00098 6.47715 6.47813 2 12.001 2C17.5238 2 22.001 6.47715 22.001 12C22.001 17.5228 17.5238 22 12.001 22C10.1671 22 8.44851 21.5064 6.97086 20.6447L2.00516 22ZM8.39232 7.30833C8.5262 7.29892 8.66053 7.29748 8.79459 7.30402C8.84875 7.30758 8.90265 7.31384 8.95659 7.32007C9.11585 7.33846 9.29098 7.43545 9.34986 7.56894C9.64818 8.24536 9.93764 8.92565 10.2182 9.60963C10.2801 9.76062 10.2428 9.95633 10.125 10.1457C10.0652 10.2428 9.97128 10.379 9.86248 10.5183C9.74939 10.663 9.50599 10.9291 9.50599 10.9291C9.50599 10.9291 9.40738 11.0473 9.44455 11.1944C9.45903 11.25 9.50521 11.331 9.54708 11.3991C9.57027 11.4368 9.5918 11.4705 9.60577 11.4938C9.86169 11.9211 10.2057 12.3543 10.6259 12.7616C10.7463 12.8783 10.8631 12.9974 10.9887 13.108C11.457 13.5209 11.9868 13.8583 12.559 14.1082L12.5641 14.1105C12.6486 14.1469 12.692 14.1668 12.8157 14.2193C12.8781 14.2457 12.9419 14.2685 13.0074 14.2858C13.0311 14.292 13.0554 14.2955 13.0798 14.2972C13.2415 14.3069 13.335 14.2032 13.3749 14.1555C14.0984 13.279 14.1646 13.2218 14.1696 13.2222V13.2238C14.2647 13.1236 14.4142 13.0888 14.5476 13.097C14.6085 13.1007 14.6691 13.1124 14.7245 13.1377C15.2563 13.3803 16.1258 13.7587 16.1258 13.7587L16.7073 14.0201C16.8047 14.0671 16.8936 14.1778 16.8979 14.2854C16.9005 14.3523 16.9077 14.4603 16.8838 14.6579C16.8525 14.9166 16.7738 15.2281 16.6956 15.3913C16.6406 15.5058 16.5694 15.6074 16.4866 15.6934C16.3743 15.81 16.2909 15.8808 16.1559 15.9814C16.0737 16.0426 16.0311 16.0714 16.0311 16.0714C15.8922 16.159 15.8139 16.2028 15.6484 16.2909C15.391 16.428 15.1066 16.5068 14.8153 16.5218C14.6296 16.5313 14.4444 16.5447 14.2589 16.5347C14.2507 16.5342 13.6907 16.4482 13.6907 16.4482C12.2688 16.0742 10.9538 15.3736 9.85034 14.402C9.62473 14.2034 9.4155 13.9885 9.20194 13.7759C8.31288 12.8908 7.63982 11.9364 7.23169 11.0336C7.03043 10.5884 6.90299 10.1116 6.90098 9.62098C6.89729 9.01405 7.09599 8.4232 7.46569 7.94186C7.53857 7.84697 7.60774 7.74855 7.72709 7.63586C7.85348 7.51651 7.93392 7.45244 8.02057 7.40811C8.13607 7.34902 8.26293 7.31742 8.39232 7.30833Z"/></svg>';
         }
 
         private function micIcon(): string
         {
-            return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
         }
 
         private function playIcon(): string
         {
-            return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.6v6.8L16.2 12 10 8.6z" fill="currentColor"/></svg>';
+        }
+
+        private function photoIcon(): string
+        {
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor" stroke="none"/><path d="m21 15-4.5-4.5L9 18"/></svg>';
         }
     }
 

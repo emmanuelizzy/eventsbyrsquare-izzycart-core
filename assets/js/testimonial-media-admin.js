@@ -1,39 +1,58 @@
 (function ($) {
+    function currentType() {
+        return $('#icore_testimonial_type').val() || 'quote';
+    }
+
     function syncGroups() {
-        var type = $('#icore_testimonial_type').val() || 'quote';
+        var type = currentType();
 
         $('.icore-tm-group').each(function () {
             var types = ($(this).data('types') || '').toString().split(',');
             $(this).toggle(types.indexOf(type) !== -1);
         });
+
+        syncSelectLabel();
+    }
+
+    function syncSelectLabel() {
+        var $btn = $('#icore_testimonial_media_select');
+
+        if (!$btn.length) {
+            return;
+        }
+
+        $btn.text(currentType() === 'image' ? 'Select image' : 'Select audio or video');
     }
 
     function bindMediaPicker() {
-        var frame;
+        var frames = {};
 
         $('#icore_testimonial_media_select').on('click', function (event) {
             event.preventDefault();
 
-            if (frame) {
-                frame.open();
+            var isImage = currentType() === 'image';
+            var key = isImage ? 'image' : 'av';
+
+            if (frames[key]) {
+                frames[key].open();
                 return;
             }
 
-            frame = wp.media({
-                title: 'Select audio or video',
+            frames[key] = wp.media({
+                title: isImage ? 'Select image' : 'Select audio or video',
                 button: { text: 'Use this file' },
-                library: { type: ['audio', 'video'] },
+                library: { type: isImage ? ['image'] : ['audio', 'video'] },
                 multiple: false,
             });
 
-            frame.on('select', function () {
-                var attachment = frame.state().get('selection').first().toJSON();
+            frames[key].on('select', function () {
+                var attachment = frames[key].state().get('selection').first().toJSON();
                 $('#icore_testimonial_media_id').val(attachment.id);
                 $('#icore_testimonial_media_label').text(attachment.filename + ' — ' + attachment.url);
                 $('#icore_testimonial_media_clear').show();
             });
 
-            frame.open();
+            frames[key].open();
         });
 
         $('#icore_testimonial_media_clear').on('click', function (event) {

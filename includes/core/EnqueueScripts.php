@@ -104,7 +104,7 @@ if ( ! class_exists('EnqueueScripts') ) {
             wp_enqueue_style(
                 "{$this->prefix}-app",
                 IzzycartCore()->plugin_url() . "assets/css/icore-app/icore-app{$this->assetType()}.css",
-                array("{$this->prefix}-fontawesome"), '1.0.0', 'all'
+                array("{$this->prefix}-fontawesome"), '1.0.4', 'all'
             );
 
             $this->registerLenisAndGSAP();
@@ -112,7 +112,7 @@ if ( ! class_exists('EnqueueScripts') ) {
             wp_enqueue_script(
                 "{$this->prefix}-app-js",
                 IzzycartCore()->plugin_url() . "assets/js/icore-app{$this->assetType()}.js",
-                array('jquery', "{$this->prefix}_lenis-js"), '1.0.1', true
+                array('jquery', "{$this->prefix}_lenis-js"), '1.0.4', true
             );
 
             wp_localize_script("{$this->prefix}-app-js", 'iCoreAppJs', array(
@@ -194,7 +194,7 @@ if ( ! class_exists('EnqueueScripts') ) {
                 array(
                     "the7-css-vars",
                     "dt-custom",
-                ), '1.0.1', 'all'
+                ), '1.0.4', 'all'
             );
         }
 
@@ -221,7 +221,7 @@ if ( ! class_exists('EnqueueScripts') ) {
             wp_enqueue_style(
                 "{$this->prefix}-admin-css",
                 IzzycartCore()->plugin_url() . "assets/css/admincss{$this->assetType()}.css",
-                array(), '1.0.1', 'all'
+                array(), '1.0.4', 'all'
             );
         }
 
